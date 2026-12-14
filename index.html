@@ -482,6 +482,7 @@
       currentQuestion: null,
       pageCache: new Map(),
       rolesCache: new Map(),
+      relatedCache: new Map(),
       usedAnimeIds: new Set(),
       usedCharIds: new Set(),
       preloadedQuestion: null,
@@ -589,15 +590,52 @@
       return filtered;
     }
 
+    async function fetchRelatedList(animeId) {
+      if (state.relatedCache.has(animeId)) {
+        return state.relatedCache.get(animeId);
+      }
+      const relUrl = `${API_BASE}/api/animes/${animeId}/related`;
+      const relList = await fetchJson(relUrl);
+      const parsed = Array.isArray(relList) ? relList : [];
+      state.relatedCache.set(animeId, parsed);
+      return parsed;
+    }
+
     async function tryFetchRelatedAnime(seedAnime) {
       try {
-        const relUrl = `${API_BASE}/api/animes/${seedAnime.id}/related`;
-        const relList = await fetchJson(relUrl);
-        if (!Array.isArray(relList) || relList.length === 0) return null;
+        const relList = await fetchRelatedList(seedAnime.id);
+        if (relList.length === 0) return null;
 
         const candidates = relList
           .map(r => r && r.anime)
           .filter(a => a && isGoodAnime(a) && !state.usedAnimeIds.has(a.id));
+
+        if (candidates.length === 0) return null;
+        return candidates[randInt(0, candidates.length - 1)];
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // Для постерных вопросов: если у тайтла есть связанные сезоны/фильмы/OVA/спешлы,
+    // подбираем 1 родственный тайтл из этой же франшизы в качестве умной обманки
+    async function tryPickFranchiseDistractor(targetAnime) {
+      try {
+        const relList = await fetchRelatedList(targetAnime.id);
+        if (relList.length === 0) return null;
+
+        const targetTitle = getDisplayTitle(targetAnime);
+        const candidates = relList
+          .map(r => r && r.anime)
+          .filter(a => {
+            if (!a || !a.id || a.id === targetAnime.id) return false;
+            if (!isValidImage(a.image)) return false;
+            const kind = a.kind || "";
+            if (!["tv", "movie", "ova", "ona", "special"].includes(kind)) return false;
+            // Исключаем дубли с абсолютно идентичным названием
+            if (getDisplayTitle(a) === targetTitle) return false;
+            return true;
+          });
 
         if (candidates.length === 0) return null;
         return candidates[randInt(0, candidates.length - 1)];
@@ -716,9 +754,15 @@
         const distractorSource = distinctFranchise.length >= 3 ? distinctFranchise : neighborPool;
         const wrongAnimes = shuffle(distractorSource).slice(0, 3);
 
-        // 1. Угадай аниме по постеру
+        // 1. Угадай аниме по постеру (с подмешиванием 1 родственного тайтла из франшизы, если он есть)
         if (qType === "poster_anime") {
-          const options = shuffle([target, ...wrongAnimes]).map(item => ({
+          let finalWrong = wrongAnimes;
+          const franchiseDecoy = await tryPickFranchiseDistractor(target);
+          if (franchiseDecoy) {
+            finalWrong = [franchiseDecoy, ...wrongAnimes.slice(0, 2)];
+          }
+
+          const options = shuffle([target, ...finalWrong]).map(item => ({
             title: getDisplayTitle(item),
             subtitle: getSubTitle(item),
             isCorrect: item.id === target.id
