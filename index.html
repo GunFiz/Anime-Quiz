@@ -890,7 +890,7 @@
       jojo: {
         name: "JoJo's Bizarre Adventure",
         badge: "ゴゴゴゴ",
-        bg: "./backgrounds/jojo.jpg",
+        bg: "./backgrounds/jojo.webp",
         labels: ["Раунд:", "Счёт:", "Серия:"],
         okText: "YES! YES! YES!",
         errText: "To Be Continued...",
@@ -908,7 +908,7 @@
       umamusume: {
         name: "Umamusume: Pretty Derby",
         badge: "URA FINALE",
-        bg: "./backgrounds/umamusume.jpg",
+        bg: "./backgrounds/umamusume.webp",
         labels: ["Забег:", "Очки:", "Серия:"],
         okText: "Финиш первым!",
         errText: "Сход с дистанции",
@@ -917,7 +917,7 @@
       bebop: {
         name: "Cowboy Bebop",
         badge: "3, 2, 1, LET'S JAM",
-        bg: "./backgrounds/bebop.jpg",
+        bg: "./backgrounds/bebop.webp",
         labels: ["Сессия:", "Вулонги:", "Серия:"],
         okText: "BANG.",
         errText: "Мимо цели...",
@@ -926,7 +926,7 @@
       steinsgate: {
         name: "Steins;Gate",
         badge: "1.048596%",
-        bg: "./backgrounds/steinsgate.jpg",
+        bg: "./backgrounds/steinsgate.webp",
         labels: ["Мир:", "Счёт:", "Серия:"],
         okText: "El Psy Kongroo!",
         errText: "Сдвиг мировой линии...",
@@ -935,7 +935,7 @@
       nhk: {
         name: "Добро пожаловать в NHK",
         badge: "N.H.K.",
-        bg: "./backgrounds/nhk.jpg",
+        bg: "./backgrounds/nhk.webp",
         labels: ["День:", "Счёт:", "Серия:"],
         okText: "Заговор раскрыт!",
         errText: "Это происки N.H.K.!",
@@ -953,7 +953,7 @@
       lp: {
         name: "Linkin Park AMV",
         badge: "AMV 2007",
-        bg: "./backgrounds/lp.jpg",
+        bg: "./backgrounds/lp.webp",
         labels: ["Трек:", "Счёт:", "Серия:"],
         okText: "In The End — в точку!",
         errText: "I've become so numb...",
@@ -1105,8 +1105,25 @@
         };
         preloader.onerror = () => {
           if (state.currentTheme !== themeKey) return;
-          bgArt.classList.remove("active");
-          document.body.classList.remove("has-art");
+          if (theme.bg.endsWith(".webp")) {
+            const fallbackUrl = theme.bg.replace(/\.webp$/, ".jpg");
+            const fbLoader = new Image();
+            fbLoader.onload = () => {
+              if (state.currentTheme !== themeKey) return;
+              bgArt.style.backgroundImage = `url("${fallbackUrl}")`;
+              bgArt.classList.add("active");
+              document.body.classList.add("has-art");
+            };
+            fbLoader.onerror = () => {
+              if (state.currentTheme !== themeKey) return;
+              bgArt.classList.remove("active");
+              document.body.classList.remove("has-art");
+            };
+            fbLoader.src = fallbackUrl;
+          } else {
+            bgArt.classList.remove("active");
+            document.body.classList.remove("has-art");
+          }
         };
         preloader.src = theme.bg;
       }
