@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Аниме-квиз (Shikimori)</title>
+  <title>Аниме-квиз</title>
   <style>
     * {
       box-sizing: border-box;
@@ -43,16 +43,10 @@
       border-bottom: 1px solid #2a3142;
     }
 
-    .title-group h1 {
+    .header h1 {
       font-size: 18px;
       font-weight: 600;
       color: #ffffff;
-    }
-
-    .title-group .subtitle {
-      font-size: 12px;
-      color: #8f9bb3;
-      margin-top: 2px;
     }
 
     .stats {
@@ -74,47 +68,6 @@
       margin-left: 4px;
     }
 
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      font-size: 13px;
-    }
-
-    .mode-switch {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mode-btn {
-      background-color: #222938;
-      color: #b8c2d6;
-      border: 1px solid #2f384c;
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background-color: #2f6feb;
-      color: #ffffff;
-      border-color: #2f6feb;
-      font-weight: 500;
-    }
-
-    .tier-badge {
-      font-size: 12px;
-      color: #9aa6bf;
-      background-color: #202634;
-      border: 1px solid #2c3547;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
     .quiz-grid {
       display: flex;
       gap: 22px;
@@ -122,34 +75,25 @@
     }
 
     .poster-col {
-      flex: 0 0 auto;
+      flex: 0 0 225px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background-color: #12151c;
-      border: 1px solid #262d3d;
-      border-radius: 8px;
-      padding: 10px;
-      min-width: 225px;
-      min-height: 318px;
-      justify-content: center;
     }
 
     .poster-col img {
       display: block;
-      width: auto;
-      height: auto;
-      max-width: 240px;
-      max-height: 340px;
-      border-radius: 4px;
+      width: 225px;
+      height: 318px;
+      object-fit: cover;
+      border-radius: 6px;
     }
 
     .poster-meta {
       margin-top: 8px;
-      font-size: 11px;
-      color: #7d89a1;
+      font-size: 12px;
+      color: #8f9bb3;
       text-align: center;
-      max-width: 225px;
     }
 
     .question-col {
@@ -297,11 +241,13 @@
     @media (max-width: 640px) {
       .quiz-grid {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
       }
       .poster-col {
-        min-width: 0;
-        min-height: 240px;
+        flex: none;
+      }
+      .question-col {
+        width: 100%;
       }
     }
   </style>
@@ -309,23 +255,12 @@
 <body>
   <div class="app">
     <div class="header">
-      <div class="title-group">
-        <h1>Аниме-квиз</h1>
-        <div class="subtitle">Пул: 150 стр. Shikimori (TV, Movie, OVA, ONA + связанные)</div>
-      </div>
+      <h1>Аниме-квиз</h1>
       <div class="stats">
         <div class="stat-item"><span>Раунд:</span><strong id="statRound">1</strong></div>
         <div class="stat-item"><span>Счёт:</span><strong id="statScore">0</strong></div>
         <div class="stat-item"><span>Серия:</span><strong id="statStreak">0</strong></div>
       </div>
-    </div>
-
-    <div class="controls-bar">
-      <div class="mode-switch">
-        <button class="mode-btn active" id="modeAnime" onclick="setMode('anime')">По постеру аниме</button>
-        <button class="mode-btn" id="modeChar" onclick="setMode('character')">По персонажу</button>
-      </div>
-      <div class="tier-badge" id="tierBadge">Загрузка пула...</div>
     </div>
 
     <div id="statusBox" class="status-box">Загружаем тайтлы с Shikimori...</div>
@@ -337,7 +272,7 @@
       </div>
 
       <div class="question-col">
-        <div class="prompt-text" id="promptText">Угадай аниме по постеру:</div>
+        <div class="prompt-text" id="promptText"></div>
         <div class="options-list" id="optionsList"></div>
 
         <div class="feedback-box" id="feedbackBox">
@@ -356,16 +291,22 @@
 
     // 5 тиров распределения по 150 страницам (20% / 32% / 26% / 15% / 7%)
     const TIERS = [
-      { name: "Тир 1 · База (стр. 1–16)", minPage: 1, maxPage: 16, weight: 20 },
-      { name: "Тир 2 · Хиты и классика (стр. 17–40)", minPage: 17, maxPage: 40, weight: 32 },
-      { name: "Тир 3 · Крепкие тайтлы (стр. 41–75)", minPage: 41, maxPage: 75, weight: 26 },
-      { name: "Тир 4 · Нишевое (стр. 76–115)", minPage: 76, maxPage: 115, weight: 15 },
-      { name: "Тир 5 · Редкие находки (стр. 116–150)", minPage: 116, maxPage: 150, weight: 7 }
+      { minPage: 1, maxPage: 16, weight: 20 },
+      { minPage: 17, maxPage: 40, weight: 32 },
+      { minPage: 41, maxPage: 75, weight: 26 },
+      { minPage: 76, maxPage: 115, weight: 15 },
+      { minPage: 116, maxPage: 150, weight: 7 }
     ];
 
-    // Белый список известных ONA с китайским происхождением, чтобы не резать годноту
+    // Равновероятный рандом среди типов вопросов:
+    // 1) poster_anime — Угадай аниме по постеру
+    // 2) char_anime — Из какого аниме этот персонаж?
+    // 3) char_name — Как зовут этого персонажа?
+    // 4) odd_char — Найди лишнего персонажа (3 из одного аниме, 1 из другого)
+    const QUESTION_TYPES = ["poster_anime", "char_anime", "char_name", "odd_char"];
+
     const WHITELIST_IDS = new Set([
-      44074, // Shiguang Dailiren (Агент времени)
+      44074, // Shiguang Dailiren
       49413, // Shiguang Dailiren 2
       56752, // Shiguang Dailiren: Yingdu Pian
       39198, // Mo Dao Zu Shi
@@ -373,7 +314,6 @@
       41223  // Wu Liuqi
     ]);
 
-    // Типичные маркеры китайского 3D-конвейера (дунхуа)
     const DONGHUA_3D_PATTERNS = [
       /\bdouluo\b/i, /\bwu dong\b/i, /\bwan jie\b/i, /\byao shen\b/i,
       /\bxian ni\b/i, /\bfanren xiuxian\b/i, /\btunshi xingkong\b/i,
@@ -383,12 +323,12 @@
     ];
 
     let state = {
-      mode: "anime",
       round: 1,
       score: 0,
       streak: 0,
       answered: false,
       pageCache: new Map(),
+      rolesCache: new Map(),
       usedAnimeIds: new Set(),
       usedCharIds: new Set(),
       preloadedQuestion: null,
@@ -409,25 +349,26 @@
     }
 
     function pickTier() {
-      const roll = Math.random() * 100;
+      const total = TIERS.reduce((s, x) => s + x.weight, 0);
+      const roll = Math.random() * total;
       let acc = 0;
-      for (const tier of TIERS) {
-        acc += tier.weight;
-        if (roll < acc) return tier;
+      for (const item of TIERS) {
+        acc += item.weight;
+        if (roll < acc) return item;
       }
       return TIERS[TIERS.length - 1];
     }
 
     function isValidImage(imgObj) {
       if (!imgObj) return false;
-      const url = imgObj.preview || imgObj.original || "";
+      const url = imgObj.original || imgObj.preview || "";
       if (!url) return false;
       if (url.includes("missing_")) return false;
       return true;
     }
 
     function resolveImageUrl(imgObj) {
-      const raw = imgObj.preview || imgObj.original || "";
+      const raw = imgObj.original || imgObj.preview || "";
       if (!raw) return "";
       return raw.startsWith("http") ? raw : API_BASE + raw;
     }
@@ -476,9 +417,7 @@
 
     async function fetchJson(url) {
       const resp = await fetch(url, {
-        headers: {
-          "Accept": "application/json"
-        }
+        headers: { "Accept": "application/json" }
       });
       if (!resp.ok) {
         throw new Error("HTTP " + resp.status);
@@ -497,7 +436,6 @@
       return filtered;
     }
 
-    // Подтягиваем связанный тайтл (сиквел / спин-офф / OVA), чтобы ловить вещи уровня Разблюто
     async function tryFetchRelatedAnime(seedAnime) {
       try {
         const relUrl = `${API_BASE}/api/animes/${seedAnime.id}/related`;
@@ -510,17 +448,20 @@
 
         if (candidates.length === 0) return null;
         return candidates[randInt(0, candidates.length - 1)];
-      } catch (e) {
+      } catch (_) {
         return null;
       }
     }
 
     async function fetchCharactersForAnime(animeId) {
+      if (state.rolesCache.has(animeId)) {
+        return state.rolesCache.get(animeId);
+      }
       const url = `${API_BASE}/api/animes/${animeId}/roles`;
       const roles = await fetchJson(url);
       if (!Array.isArray(roles)) return [];
 
-      return roles
+      const parsed = roles
         .filter(r => r && r.character && isValidImage(r.character.image))
         .map(r => {
           const isMain = Array.isArray(r.roles) && r.roles.includes("Main");
@@ -533,10 +474,37 @@
           };
         })
         .sort((a, b) => (b.isMain ? 1 : 0) - (a.isMain ? 1 : 0));
+
+      state.rolesCache.set(animeId, parsed);
+      return parsed;
     }
 
-    async function buildQuestion(mode) {
-      for (let attempt = 0; attempt < 6; attempt++) {
+    async function getNeighborAnimes(page, excludeId, minCount = 6) {
+      const pool = [];
+      const neighborPages = [
+        page,
+        Math.max(1, page - randInt(1, 5)),
+        Math.min(MAX_PAGES, page + randInt(1, 5)),
+        Math.max(1, page - randInt(6, 12)),
+        Math.min(MAX_PAGES, page + randInt(6, 12))
+      ];
+
+      for (const p of neighborPages) {
+        try {
+          const items = await fetchAnimePage(p);
+          for (const item of items) {
+            if (item.id !== excludeId && !pool.some(x => x.id === item.id)) {
+              pool.push(item);
+            }
+          }
+        } catch (_) {}
+        if (pool.length >= minCount) break;
+      }
+      return pool;
+    }
+
+    async function buildQuestion() {
+      for (let attempt = 0; attempt < 8; attempt++) {
         const tier = pickTier();
         const page = randInt(tier.minPage, tier.maxPage);
         let list = await fetchAnimePage(page);
@@ -550,87 +518,156 @@
         if (unused.length === 0) unused = list;
 
         let target = unused[randInt(0, unused.length - 1)];
-        let sourceLabel = tier.name;
 
-        // С вероятностью 20% берём связанный тайтл от популярного/среднего (стр. 1–75)
+        // С вероятностью 20% подцепляем связанный тайтл от популярного/среднего
         if (tier.maxPage <= 75 && Math.random() < 0.20) {
           const related = await tryFetchRelatedAnime(target);
           if (related) {
             target = related;
-            sourceLabel = `Связанный тайтл · от «${getDisplayTitle(unused[0])}»`;
           }
         }
 
-        // Собираем 3 дистрактора с близкой популярности
-        const distractorPool = [];
-        const neighborPages = [
-          page,
-          Math.max(1, page - randInt(1, 5)),
-          Math.min(MAX_PAGES, page + randInt(1, 5))
-        ];
-
-        for (const p of neighborPages) {
-          try {
-            const pItems = await fetchAnimePage(p);
-            for (const item of pItems) {
-              if (item.id !== target.id && !distractorPool.some(x => x.id === item.id)) {
-                distractorPool.push(item);
-              }
-            }
-          } catch (_) {}
-          if (distractorPool.length >= 12) break;
-        }
-
-        if (distractorPool.length < 3) continue;
+        const qType = QUESTION_TYPES[randInt(0, QUESTION_TYPES.length - 1)];
+        const neighborPool = await getNeighborAnimes(page, target.id, 10);
+        if (neighborPool.length < 3) continue;
 
         const targetKey = getBaseFranchiseKey(target);
-        const distinctFranchise = distractorPool.filter(x => getBaseFranchiseKey(x) !== targetKey);
-        const sourceForWrong = distinctFranchise.length >= 3 ? distinctFranchise : distractorPool;
-        const wrongOptions = shuffle(sourceForWrong).slice(0, 3);
+        const distinctFranchise = neighborPool.filter(x => getBaseFranchiseKey(x) !== targetKey);
+        const distractorSource = distinctFranchise.length >= 3 ? distinctFranchise : neighborPool;
+        const wrongAnimes = shuffle(distractorSource).slice(0, 3);
 
-        if (mode === "anime") {
-          const options = shuffle([target, ...wrongOptions]).map(item => ({
-            id: item.id,
+        // 1. Угадай аниме по постеру
+        if (qType === "poster_anime") {
+          const options = shuffle([target, ...wrongAnimes]).map(item => ({
             title: getDisplayTitle(item),
             subtitle: getSubTitle(item),
             isCorrect: item.id === target.id
           }));
 
           return {
-            mode: "anime",
             anime: target,
             imageUrl: resolveImageUrl(target.image),
+            meta: `Оценка: ${target.score || "—"}`,
             prompt: "Угадай аниме по постеру:",
-            meta: `${(target.kind || "").toUpperCase()} · Оценка: ${target.score || "—"}`,
-            tierLabel: sourceLabel,
             options
           };
-        } else {
-          // Режим по персонажу
-          const chars = await fetchCharactersForAnime(target.id);
-          const freshChars = chars.filter(c => !state.usedCharIds.has(c.id));
-          const poolChars = freshChars.length > 0 ? freshChars : chars;
-          if (poolChars.length === 0) continue;
+        }
 
-          // Берём из топ-6 персонажей тайтла, чтобы не попадались совсем массовки
-          const topSlice = poolChars.slice(0, Math.min(6, poolChars.length));
+        // 2. Из какого аниме этот персонаж?
+        if (qType === "char_anime") {
+          const chars = await fetchCharactersForAnime(target.id);
+          const fresh = chars.filter(c => !state.usedCharIds.has(c.id));
+          const pool = fresh.length > 0 ? fresh : chars;
+          if (pool.length === 0) continue;
+
+          const topSlice = pool.slice(0, Math.min(6, pool.length));
           const chosenChar = topSlice[randInt(0, topSlice.length - 1)];
 
-          const options = shuffle([target, ...wrongOptions]).map(item => ({
-            id: item.id,
+          const options = shuffle([target, ...wrongAnimes]).map(item => ({
             title: getDisplayTitle(item),
             subtitle: getSubTitle(item),
             isCorrect: item.id === target.id
           }));
 
           return {
-            mode: "character",
             anime: target,
             character: chosenChar,
             imageUrl: chosenChar.image,
+            meta: "",
             prompt: "Из какого аниме этот персонаж?",
-            meta: chosenChar.name + (chosenChar.romaji && chosenChar.romaji !== chosenChar.name ? ` (${chosenChar.romaji})` : ""),
-            tierLabel: sourceLabel,
+            options
+          };
+        }
+
+        // 3. Как зовут этого персонажа?
+        if (qType === "char_name") {
+          const chars = await fetchCharactersForAnime(target.id);
+          const fresh = chars.filter(c => !state.usedCharIds.has(c.id));
+          const pool = fresh.length > 0 ? fresh : chars;
+          if (pool.length === 0) continue;
+
+          const topSlice = pool.slice(0, Math.min(6, pool.length));
+          const chosenChar = topSlice[randInt(0, topSlice.length - 1)];
+
+          const wrongChars = [];
+          for (const c of chars) {
+            if (c.id !== chosenChar.id && c.name !== chosenChar.name) {
+              wrongChars.push(c);
+            }
+            if (wrongChars.length >= 3) break;
+          }
+
+          if (wrongChars.length < 3) {
+            for (const otherAnime of wrongAnimes) {
+              const otherChars = await fetchCharactersForAnime(otherAnime.id);
+              for (const c of otherChars.slice(0, 4)) {
+                if (c.id !== chosenChar.id && !wrongChars.some(x => x.name === c.name)) {
+                  wrongChars.push(c);
+                }
+                if (wrongChars.length >= 3) break;
+              }
+              if (wrongChars.length >= 3) break;
+            }
+          }
+
+          if (wrongChars.length < 3) continue;
+
+          const options = shuffle([chosenChar, ...wrongChars.slice(0, 3)]).map(c => ({
+            title: c.name,
+            subtitle: (c.romaji && c.romaji !== c.name) ? c.romaji : "",
+            isCorrect: c.id === chosenChar.id
+          }));
+
+          return {
+            anime: target,
+            character: chosenChar,
+            imageUrl: chosenChar.image,
+            meta: "",
+            prompt: `Как зовут этого персонажа? (${getDisplayTitle(target)})`,
+            options
+          };
+        }
+
+        // 4. Найди лишнего персонажа (3 из одного аниме, 1 из другого)
+        if (qType === "odd_char") {
+          const mainChars = await fetchCharactersForAnime(target.id);
+          if (mainChars.length < 3) continue;
+
+          const threeFromTarget = shuffle(mainChars.slice(0, Math.min(8, mainChars.length))).slice(0, 3);
+          if (threeFromTarget.length < 3) continue;
+
+          let oddChar = null;
+          let oddAnime = null;
+          for (const otherAnime of wrongAnimes) {
+            const otherChars = await fetchCharactersForAnime(otherAnime.id);
+            if (otherChars.length > 0) {
+              oddChar = otherChars[randInt(0, Math.min(4, otherChars.length - 1))];
+              oddAnime = otherAnime;
+              break;
+            }
+          }
+          if (!oddChar || !oddAnime) continue;
+
+          const options = shuffle([
+            {
+              title: oddChar.name,
+              subtitle: (oddChar.romaji && oddChar.romaji !== oddChar.name) ? oddChar.romaji : "",
+              isCorrect: true
+            },
+            ...threeFromTarget.map(c => ({
+              title: c.name,
+              subtitle: (c.romaji && c.romaji !== c.name) ? c.romaji : "",
+              isCorrect: false
+            }))
+          ]);
+
+          return {
+            anime: target,
+            character: oddChar,
+            imageUrl: resolveImageUrl(target.image),
+            meta: `Оценка: ${target.score || "—"}`,
+            prompt: `Кто из этих персонажей НЕ из аниме «${getDisplayTitle(target)}»?`,
+            extraFeedback: `Лишний: ${oddChar.name} — из «${getDisplayTitle(oddAnime)}».`,
             options
           };
         }
@@ -645,9 +682,16 @@
         state.usedCharIds.add(q.character.id);
       }
 
-      document.getElementById("tierBadge").textContent = q.tierLabel;
       document.getElementById("promptText").textContent = q.prompt;
-      document.getElementById("posterMeta").textContent = q.meta;
+
+      const metaEl = document.getElementById("posterMeta");
+      if (q.meta) {
+        metaEl.textContent = q.meta;
+        metaEl.style.display = "block";
+      } else {
+        metaEl.textContent = "";
+        metaEl.style.display = "none";
+      }
 
       const img = document.getElementById("questionImage");
       img.src = q.imageUrl;
@@ -701,11 +745,11 @@
       const animeUrl = `${API_BASE}${q.anime.url || ("/animes/" + q.anime.id)}`;
       const title = escapeHtml(getDisplayTitle(q.anime));
       const sub = getSubTitle(q.anime) ? ` (${escapeHtml(getSubTitle(q.anime))})` : "";
-      const kind = (q.anime.kind || "").toUpperCase();
       const score = q.anime.score || "—";
+      const extra = q.extraFeedback ? `${escapeHtml(q.extraFeedback)} ` : "";
 
       document.getElementById("feedbackDetails").innerHTML =
-        `Ответ: <a href="${animeUrl}" target="_blank" rel="noopener noreferrer">${title}${sub}</a> · ${kind} · Рейтинг: ${score}`;
+        `${extra}Тайтл: <a href="${animeUrl}" target="_blank" rel="noopener noreferrer">${title}${sub}</a> · Рейтинг: ${score}`;
 
       document.getElementById("feedbackBox").classList.add("visible");
     }
@@ -726,7 +770,7 @@
 
     async function preloadNext() {
       try {
-        state.preloadedQuestion = await buildQuestion(state.mode);
+        state.preloadedQuestion = await buildQuestion();
       } catch (_) {
         state.preloadedQuestion = null;
       }
@@ -741,7 +785,7 @@
         updateStats();
       }
 
-      if (state.preloadedQuestion && state.preloadedQuestion.mode === state.mode) {
+      if (state.preloadedQuestion) {
         const q = state.preloadedQuestion;
         state.preloadedQuestion = null;
         renderQuestion(q);
@@ -753,10 +797,10 @@
       document.getElementById("quizArea").style.display = "none";
       const statusBox = document.getElementById("statusBox");
       statusBox.style.display = "block";
-      statusBox.innerHTML = "Подбираем тайтл с Shikimori...";
+      statusBox.innerHTML = "Подбираем вопрос с Shikimori...";
 
       try {
-        const q = await buildQuestion(state.mode);
+        const q = await buildQuestion();
         renderQuestion(q);
         state.isLoading = false;
         preloadNext();
@@ -771,18 +815,6 @@
       loadRound(false);
     }
 
-    function setMode(newMode) {
-      if (state.mode === newMode) return;
-      state.mode = newMode;
-      state.preloadedQuestion = null;
-
-      document.getElementById("modeAnime").classList.toggle("active", newMode === "anime");
-      document.getElementById("modeChar").classList.toggle("active", newMode === "character");
-
-      loadRound(true);
-    }
-
-    // Старт сразу с первого раунда по общей 5-тировой сетке
     loadRound(true);
   </script>
 </body>
