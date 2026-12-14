@@ -89,7 +89,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(10, 12, 18, 0.35) 0%, rgba(10, 12, 18, 0.72) 100%);
+      background: radial-gradient(circle at center, rgba(8, 10, 15, 0.16) 0%, rgba(8, 10, 15, 0.28) 100%);
       opacity: 0;
       transition: opacity 0.35s ease;
     }
@@ -98,31 +98,31 @@
       opacity: 1;
     }
 
-    /* --- ТЕМЫ --- */
+    /* --- ТЕМЫ (Glassmorphism) --- */
 
     /* 1. JoJo (ko no dio da / za warudo) */
     body[data-theme="jojo"] {
       --bg-color: #160a24;
-      --card-bg: rgba(24, 12, 40, 0.90);
-      --card-border: #eab308;
+      --card-bg: rgba(24, 12, 42, 0.56);
+      --card-border: rgba(250, 204, 21, 0.75);
       --card-top: #facc15;
-      --card-radius: 4px;
-      --card-shadow: 8px 8px 0px rgba(234, 179, 8, 0.45), 0 20px 50px rgba(0, 0, 0, 0.75);
-      --divider: rgba(234, 179, 8, 0.35);
-      --text-main: #fdf4ff;
+      --card-radius: 6px;
+      --card-shadow: 8px 8px 0px rgba(234, 179, 8, 0.42), 0 24px 60px rgba(0, 0, 0, 0.65);
+      --divider: rgba(250, 204, 21, 0.32);
+      --text-main: #ffffff;
       --text-title: #fde047;
-      --text-muted: #d8b4fe;
+      --text-muted: #e9d5ff;
       --accent: #d946ef;
       --accent-hover: #e879f9;
       --dot-color: #facc15;
-      --stat-bg: rgba(36, 15, 58, 0.9);
-      --opt-bg: rgba(39, 18, 64, 0.92);
-      --opt-hover: rgba(66, 28, 105, 0.96);
-      --opt-border: rgba(234, 179, 8, 0.45);
-      --opt-radius: 4px;
+      --stat-bg: rgba(28, 12, 48, 0.54);
+      --opt-bg: rgba(34, 16, 58, 0.55);
+      --opt-hover: rgba(62, 26, 102, 0.72);
+      --opt-border: rgba(250, 204, 21, 0.42);
+      --opt-radius: 5px;
       --num-bg: #eab308;
       --num-radius: 2px;
-      --fb-bg: rgba(20, 9, 34, 0.95);
+      --fb-bg: rgba(20, 9, 36, 0.68);
     }
     body[data-theme="jojo"] .opt-num {
       color: #160a24;
@@ -133,33 +133,30 @@
       display: inline-block;
       transform: rotate(-45deg);
     }
-    body[data-theme="jojo"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(20, 8, 34, 0.48) 0%, rgba(12, 4, 22, 0.78) 100%);
-    }
 
     /* 2. Evangelion / NERV (nerv / shiji / asuka) */
     body[data-theme="eva"] {
       --bg-color: #111317;
-      --card-bg: rgba(18, 21, 26, 0.91);
-      --card-border: #e11d48;
+      --card-bg: rgba(16, 19, 24, 0.55);
+      --card-border: rgba(225, 29, 72, 0.75);
       --card-top: #f97316;
-      --card-radius: 2px;
-      --card-shadow: 0 0 0 1px rgba(249, 115, 22, 0.3), 0 20px 50px rgba(0, 0, 0, 0.8);
-      --divider: rgba(225, 29, 72, 0.4);
-      --text-main: #f1f5f9;
+      --card-radius: 4px;
+      --card-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35), 0 24px 60px rgba(0, 0, 0, 0.7);
+      --divider: rgba(225, 29, 72, 0.36);
+      --text-main: #f8fafc;
       --text-title: #fb923c;
-      --text-muted: #94a3b8;
+      --text-muted: #cbd5e1;
       --accent: #e11d48;
       --accent-hover: #f43f5e;
       --dot-color: #f97316;
-      --stat-bg: rgba(12, 14, 18, 0.92);
-      --opt-bg: rgba(26, 30, 38, 0.9);
-      --opt-hover: rgba(45, 24, 32, 0.95);
-      --opt-border: rgba(249, 115, 22, 0.35);
-      --opt-radius: 2px;
-      --num-bg: #1e1014;
+      --stat-bg: rgba(12, 14, 18, 0.56);
+      --opt-bg: rgba(22, 26, 34, 0.54);
+      --opt-hover: rgba(48, 22, 30, 0.72);
+      --opt-border: rgba(249, 115, 22, 0.38);
+      --opt-radius: 3px;
+      --num-bg: rgba(34, 14, 20, 0.75);
       --num-radius: 2px;
-      --fb-bg: rgba(12, 14, 18, 0.95);
+      --fb-bg: rgba(12, 14, 18, 0.68);
     }
     body[data-theme="eva"] .stat-item strong,
     body[data-theme="eva"] .opt-num {
@@ -168,237 +165,210 @@
     body[data-theme="eva"] .app {
       clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
     }
-    body[data-theme="eva"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(14, 16, 20, 0.28) 0%, rgba(10, 11, 15, 0.62) 100%);
-    }
 
     /* 3. Umamusume (umamusume / mambo / agnes) */
     body[data-theme="umamusume"] {
       --bg-color: #0e241b;
-      --card-bg: rgba(15, 34, 28, 0.92);
-      --card-border: #34d399;
+      --card-bg: rgba(12, 32, 26, 0.62);
+      --card-border: rgba(52, 211, 153, 0.75);
       --card-top: #fbbf24;
       --card-radius: 18px;
-      --card-shadow: 0 18px 46px rgba(6, 24, 18, 0.75);
-      --divider: rgba(52, 211, 153, 0.3);
-      --text-main: #ecfdf5;
+      --card-shadow: 0 24px 60px rgba(4, 20, 14, 0.65);
+      --divider: rgba(52, 211, 153, 0.32);
+      --text-main: #ffffff;
       --text-title: #ffffff;
-      --text-muted: #a7f3d0;
+      --text-muted: #d1fae5;
       --accent: #10b981;
       --accent-hover: #34d399;
       --dot-color: #fbbf24;
-      --stat-bg: rgba(10, 26, 21, 0.9);
-      --opt-bg: rgba(20, 46, 38, 0.9);
-      --opt-hover: rgba(28, 64, 53, 0.96);
-      --opt-border: rgba(251, 191, 36, 0.35);
+      --stat-bg: rgba(10, 26, 21, 0.58);
+      --opt-bg: rgba(16, 42, 34, 0.58);
+      --opt-hover: rgba(24, 62, 50, 0.76);
+      --opt-border: rgba(251, 191, 36, 0.42);
       --opt-radius: 12px;
-      --num-bg: #064e3b;
+      --num-bg: rgba(6, 78, 59, 0.8);
       --num-radius: 50%;
-      --fb-bg: rgba(10, 25, 20, 0.95);
-    }
-    body[data-theme="umamusume"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(10, 28, 22, 0.52) 0%, rgba(8, 22, 17, 0.80) 100%);
+      --fb-bg: rgba(10, 25, 20, 0.72);
     }
 
     /* 4. Cowboy Bebop (bang / space cowboy / bebop) */
     body[data-theme="bebop"] {
       --bg-color: #0b0d14;
-      --card-bg: rgba(13, 16, 24, 0.90);
-      --card-border: #f59e0b;
+      --card-bg: rgba(12, 16, 26, 0.54);
+      --card-border: rgba(245, 158, 11, 0.75);
       --card-top: #dc2626;
-      --card-radius: 6px;
-      --card-shadow: -6px 6px 0px rgba(220, 38, 38, 0.4), 0 20px 50px rgba(0, 0, 0, 0.8);
-      --divider: rgba(245, 158, 11, 0.3);
-      --text-main: #f8fafc;
+      --card-radius: 8px;
+      --card-shadow: -6px 6px 0px rgba(220, 38, 38, 0.4), 0 24px 60px rgba(0, 0, 0, 0.68);
+      --divider: rgba(245, 158, 11, 0.32);
+      --text-main: #ffffff;
       --text-title: #fbbf24;
-      --text-muted: #cbd5e1;
+      --text-muted: #e2e8f0;
       --accent: #d97706;
       --accent-hover: #f59e0b;
       --dot-color: #dc2626;
-      --stat-bg: rgba(18, 22, 33, 0.9);
-      --opt-bg: rgba(22, 27, 40, 0.9);
-      --opt-hover: rgba(36, 42, 60, 0.96);
-      --opt-border: rgba(245, 158, 11, 0.35);
+      --stat-bg: rgba(16, 20, 32, 0.55);
+      --opt-bg: rgba(20, 26, 40, 0.54);
+      --opt-hover: rgba(34, 42, 62, 0.72);
+      --opt-border: rgba(245, 158, 11, 0.38);
       --opt-radius: 6px;
-      --num-bg: #1e2436;
+      --num-bg: rgba(30, 36, 54, 0.78);
       --num-radius: 4px;
-      --fb-bg: rgba(10, 12, 18, 0.95);
-    }
-    body[data-theme="bebop"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(10, 12, 18, 0.35) 0%, rgba(6, 8, 14, 0.68) 100%);
+      --fb-bg: rgba(10, 12, 18, 0.68);
     }
 
     /* 5. Steins;Gate (el psy kongroo / el psy congroo / tuturu) */
     body[data-theme="steinsgate"] {
       --bg-color: #111618;
-      --card-bg: rgba(18, 24, 26, 0.92);
-      --card-border: #f59e0b;
+      --card-bg: rgba(16, 22, 25, 0.58);
+      --card-border: rgba(245, 158, 11, 0.75);
       --card-top: #38bdf8;
-      --card-radius: 8px;
-      --card-shadow: 0 0 28px rgba(245, 158, 11, 0.16), 0 20px 48px rgba(0, 0, 0, 0.78);
-      --divider: rgba(245, 158, 11, 0.32);
-      --text-main: #f1f5f9;
+      --card-radius: 10px;
+      --card-shadow: 0 0 32px rgba(245, 158, 11, 0.2), 0 24px 60px rgba(0, 0, 0, 0.68);
+      --divider: rgba(245, 158, 11, 0.34);
+      --text-main: #ffffff;
       --text-title: #fcd34d;
-      --text-muted: #94a3b8;
+      --text-muted: #cbd5e1;
       --accent: #d97706;
       --accent-hover: #f59e0b;
       --dot-color: #38bdf8;
-      --stat-bg: rgba(13, 18, 20, 0.92);
-      --opt-bg: rgba(25, 33, 36, 0.9);
-      --opt-hover: rgba(38, 48, 52, 0.96);
-      --opt-border: rgba(245, 158, 11, 0.32);
-      --opt-radius: 6px;
-      --num-bg: #1c1917;
+      --stat-bg: rgba(12, 18, 20, 0.56);
+      --opt-bg: rgba(22, 30, 34, 0.56);
+      --opt-hover: rgba(36, 48, 54, 0.74);
+      --opt-border: rgba(245, 158, 11, 0.36);
+      --opt-radius: 7px;
+      --num-bg: rgba(28, 25, 23, 0.78);
       --num-radius: 4px;
-      --fb-bg: rgba(13, 18, 20, 0.95);
+      --fb-bg: rgba(12, 18, 20, 0.70);
     }
     body[data-theme="steinsgate"] .stat-item strong {
       font-family: var(--font-mono);
       color: #fbbf24;
       text-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
     }
-    body[data-theme="steinsgate"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(14, 18, 20, 0.50) 0%, rgba(10, 14, 16, 0.78) 100%);
-    }
 
     /* 6. Welcome to the NHK (nhk / misaki) */
     body[data-theme="nhk"] {
       --bg-color: #1c1915;
-      --card-bg: rgba(28, 24, 20, 0.92);
-      --card-border: #a89984;
-      --card-top: #d6c5ad;
-      --card-radius: 6px;
-      --card-shadow: 0 18px 46px rgba(10, 8, 6, 0.78);
-      --divider: rgba(168, 153, 132, 0.32);
-      --text-main: #f5efe6;
-      --text-title: #efe4d2;
-      --text-muted: #c2b29b;
+      --card-bg: rgba(26, 22, 18, 0.58);
+      --card-border: rgba(214, 197, 173, 0.65);
+      --card-top: #e2d3bc;
+      --card-radius: 8px;
+      --card-shadow: 0 24px 60px rgba(10, 8, 6, 0.68);
+      --divider: rgba(214, 197, 173, 0.3);
+      --text-main: #faf6f0;
+      --text-title: #f5ebd9;
+      --text-muted: #dfd3c3;
       --accent: #8c785d;
       --accent-hover: #a69072;
       --dot-color: #e2d3bc;
-      --stat-bg: rgba(20, 17, 14, 0.9);
-      --opt-bg: rgba(38, 33, 27, 0.92);
-      --opt-hover: rgba(54, 47, 38, 0.96);
-      --opt-border: rgba(168, 153, 132, 0.35);
+      --stat-bg: rgba(20, 17, 14, 0.56);
+      --opt-bg: rgba(34, 29, 24, 0.56);
+      --opt-hover: rgba(52, 44, 36, 0.74);
+      --opt-border: rgba(214, 197, 173, 0.35);
       --opt-radius: 6px;
-      --num-bg: #241f1a;
+      --num-bg: rgba(36, 31, 26, 0.78);
       --num-radius: 4px;
-      --fb-bg: rgba(20, 17, 14, 0.95);
-    }
-    body[data-theme="nhk"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(24, 20, 16, 0.44) 0%, rgba(16, 13, 10, 0.74) 100%);
+      --fb-bg: rgba(20, 17, 14, 0.70);
     }
 
     /* 7. GTO (gto / onizuka) */
     body[data-theme="gto"] {
       --bg-color: #18130d;
-      --card-bg: rgba(24, 19, 14, 0.92);
-      --card-border: #facc15;
+      --card-bg: rgba(24, 18, 12, 0.58);
+      --card-border: rgba(250, 204, 21, 0.78);
       --card-top: #f97316;
-      --card-radius: 8px;
-      --card-shadow: 6px 6px 0px rgba(249, 115, 22, 0.4), 0 18px 46px rgba(0, 0, 0, 0.78);
-      --divider: rgba(250, 204, 21, 0.35);
-      --text-main: #fefce8;
+      --card-radius: 10px;
+      --card-shadow: 6px 6px 0px rgba(249, 115, 22, 0.42), 0 24px 60px rgba(0, 0, 0, 0.68);
+      --divider: rgba(250, 204, 21, 0.34);
+      --text-main: #ffffff;
       --text-title: #fde047;
-      --text-muted: #fde68a;
+      --text-muted: #fef08a;
       --accent: #ea580c;
       --accent-hover: #f97316;
       --dot-color: #facc15;
-      --stat-bg: rgba(18, 14, 10, 0.92);
-      --opt-bg: rgba(36, 28, 20, 0.92);
-      --opt-hover: rgba(54, 41, 28, 0.96);
-      --opt-border: rgba(250, 204, 21, 0.38);
-      --opt-radius: 6px;
-      --num-bg: #291d12;
+      --stat-bg: rgba(18, 14, 10, 0.56);
+      --opt-bg: rgba(34, 26, 18, 0.56);
+      --opt-hover: rgba(54, 40, 26, 0.74);
+      --opt-border: rgba(250, 204, 21, 0.4);
+      --opt-radius: 7px;
+      --num-bg: rgba(41, 29, 18, 0.8);
       --num-radius: 4px;
-      --fb-bg: rgba(18, 14, 10, 0.95);
-    }
-    body[data-theme="gto"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(20, 15, 10, 0.48) 0%, rgba(14, 10, 6, 0.78) 100%);
+      --fb-bg: rgba(18, 14, 10, 0.70);
     }
 
     /* 8. Linkin Park (linkin park / in the end / numb / faint) */
     body[data-theme="lp"] {
       --bg-color: #161414;
-      --card-bg: rgba(22, 20, 20, 0.92);
-      --card-border: #dc2626;
+      --card-bg: rgba(22, 19, 19, 0.60);
+      --card-border: rgba(220, 38, 38, 0.78);
       --card-top: #f5ebd6;
-      --card-radius: 6px;
-      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.82);
-      --divider: rgba(245, 235, 214, 0.24);
-      --text-main: #f5ebd6;
+      --card-radius: 8px;
+      --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      --divider: rgba(245, 235, 214, 0.28);
+      --text-main: #ffffff;
       --text-title: #fff8eb;
-      --text-muted: #d6c8b2;
+      --text-muted: #e7dcc8;
       --accent: #dc2626;
       --accent-hover: #ef4444;
       --dot-color: #dc2626;
-      --stat-bg: rgba(15, 13, 13, 0.92);
-      --opt-bg: rgba(34, 30, 30, 0.92);
-      --opt-hover: rgba(52, 34, 34, 0.96);
-      --opt-border: rgba(220, 38, 38, 0.42);
-      --opt-radius: 5px;
-      --num-bg: #291818;
+      --stat-bg: rgba(15, 13, 13, 0.58);
+      --opt-bg: rgba(32, 27, 27, 0.58);
+      --opt-hover: rgba(52, 32, 32, 0.76);
+      --opt-border: rgba(220, 38, 38, 0.44);
+      --opt-radius: 6px;
+      --num-bg: rgba(41, 24, 24, 0.8);
       --num-radius: 3px;
-      --fb-bg: rgba(15, 13, 13, 0.95);
-    }
-    body[data-theme="lp"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(18, 15, 15, 0.52) 0%, rgba(12, 10, 10, 0.80) 100%);
+      --fb-bg: rgba(15, 13, 13, 0.72);
     }
 
     /* 9. Soul Eater (soul eater / maka) */
     body[data-theme="souleater"] {
       --bg-color: #141614;
-      --card-bg: rgba(20, 23, 22, 0.92);
-      --card-border: #2dd4bf;
+      --card-bg: rgba(18, 22, 21, 0.58);
+      --card-border: rgba(45, 212, 191, 0.75);
       --card-top: #e11d48;
-      --card-radius: 10px;
-      --card-shadow: 0 0 24px rgba(45, 212, 191, 0.16), 0 18px 46px rgba(0, 0, 0, 0.78);
-      --divider: rgba(45, 212, 191, 0.3);
-      --text-main: #f0fdfa;
+      --card-radius: 12px;
+      --card-shadow: 0 0 28px rgba(45, 212, 191, 0.18), 0 24px 60px rgba(0, 0, 0, 0.68);
+      --divider: rgba(45, 212, 191, 0.32);
+      --text-main: #ffffff;
       --text-title: #5eead4;
-      --text-muted: #99f6e4;
+      --text-muted: #ccfbf1;
       --accent: #0d9488;
       --accent-hover: #14b8a6;
       --dot-color: #e11d48;
-      --stat-bg: rgba(14, 16, 15, 0.92);
-      --opt-bg: rgba(27, 32, 30, 0.92);
-      --opt-hover: rgba(35, 46, 44, 0.96);
-      --opt-border: rgba(45, 212, 191, 0.35);
+      --stat-bg: rgba(14, 16, 15, 0.56);
+      --opt-bg: rgba(24, 30, 28, 0.56);
+      --opt-hover: rgba(34, 46, 44, 0.74);
+      --opt-border: rgba(45, 212, 191, 0.38);
       --opt-radius: 8px;
-      --num-bg: #132a27;
+      --num-bg: rgba(19, 42, 39, 0.8);
       --num-radius: 6px;
-      --fb-bg: rgba(14, 16, 15, 0.95);
-    }
-    body[data-theme="souleater"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(16, 18, 17, 0.44) 0%, rgba(10, 12, 11, 0.74) 100%);
+      --fb-bg: rgba(14, 16, 15, 0.70);
     }
 
     /* 10. Hentai / Cultured (hentai) */
     body[data-theme="hentai"] {
       --bg-color: #08080a;
-      --card-bg: rgba(18, 12, 18, 0.88);
-      --card-border: #f43f5e;
+      --card-bg: rgba(20, 12, 20, 0.54);
+      --card-border: rgba(244, 63, 94, 0.78);
       --card-top: #fbbf24;
       --card-radius: 16px;
-      --card-shadow: 0 0 32px rgba(244, 63, 94, 0.25), 0 20px 50px rgba(0, 0, 0, 0.85);
+      --card-shadow: 0 0 36px rgba(244, 63, 94, 0.28), 0 24px 60px rgba(0, 0, 0, 0.75);
       --divider: rgba(244, 63, 94, 0.35);
-      --text-main: #fff1f2;
+      --text-main: #ffffff;
       --text-title: #fda4af;
-      --text-muted: #fecdd3;
+      --text-muted: #ffe4e6;
       --accent: #e11d48;
       --accent-hover: #f43f5e;
       --dot-color: #fbbf24;
-      --stat-bg: rgba(26, 14, 22, 0.9);
-      --opt-bg: rgba(32, 18, 28, 0.9);
-      --opt-hover: rgba(52, 24, 42, 0.95);
-      --opt-border: rgba(244, 63, 94, 0.4);
+      --stat-bg: rgba(26, 14, 22, 0.55);
+      --opt-bg: rgba(32, 18, 28, 0.54);
+      --opt-hover: rgba(54, 24, 44, 0.72);
+      --opt-border: rgba(244, 63, 94, 0.42);
       --opt-radius: 12px;
-      --num-bg: #3b1224;
+      --num-bg: rgba(59, 18, 36, 0.8);
       --num-radius: 50%;
-      --fb-bg: rgba(20, 12, 18, 0.95);
-    }
-    body[data-theme="hentai"] .bg-vignette {
-      background: radial-gradient(circle at center, rgba(8, 8, 10, 0.12) 0%, rgba(8, 8, 10, 0.42) 100%);
+      --fb-bg: rgba(20, 12, 18, 0.68);
     }
 
     /* --- ОСНОВНОЙ КАРКАС --- */
@@ -413,13 +383,20 @@
       border-top: 3px solid var(--card-top);
       border-radius: var(--card-radius);
       padding: 24px 26px;
-      box-shadow: var(--card-shadow);
+      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
     }
 
-    @supports (backdrop-filter: blur(8px)) {
+    @supports (backdrop-filter: blur(18px)) {
       .app {
-        backdrop-filter: blur(8px);
+        backdrop-filter: blur(18px) saturate(145%);
+        -webkit-backdrop-filter: blur(18px) saturate(145%);
+      }
+      .option-btn,
+      .stat-item,
+      .feedback-box {
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
       }
     }
 
