@@ -443,11 +443,11 @@
 
     // 5 тиров распределения по 150 страницам (20% / 32% / 26% / 15% / 7%)
     const TIERS = [
-      { minPage: 1, maxPage: 16, weight: 20 },
-      { minPage: 17, maxPage: 40, weight: 32 },
-      { minPage: 41, maxPage: 75, weight: 26 },
-      { minPage: 76, maxPage: 115, weight: 15 },
-      { minPage: 116, maxPage: 150, weight: 7 }
+      { minPage: 1, maxPage: 16, weight: 25 },
+      { minPage: 17, maxPage: 40, weight: 35 },
+      { minPage: 41, maxPage: 75, weight: 24 },
+      { minPage: 76, maxPage: 115, weight: 11 },
+      { minPage: 116, maxPage: 150, weight: 5 }
     ];
 
     // Равновероятный рандом среди типов вопросов:
@@ -656,6 +656,33 @@
       return pool;
     }
 
+    function pickCharacterForTier(chars, page) {
+      const fresh = chars.filter(c => !state.usedCharIds.has(c.id));
+      const basePool = fresh.length > 0 ? fresh : chars;
+      if (basePool.length === 0) return null;
+
+      const mainChars = basePool.filter(c => c.isMain);
+
+      if (page > 75) {
+        // Для нишевых и редких тайтлов берём только главных героев (Main), либо первых 2 в списке
+        const strictPool = mainChars.length > 0 ? mainChars : basePool.slice(0, Math.min(2, basePool.length));
+        return strictPool[randInt(0, strictPool.length - 1)];
+      }
+
+      if (page > 40) {
+        // Для среднего эшелона — в 80% случаев Main, иначе топ-3
+        if (mainChars.length > 0 && Math.random() < 0.80) {
+          return mainChars[randInt(0, mainChars.length - 1)];
+        }
+        const midPool = basePool.slice(0, Math.min(3, basePool.length));
+        return midPool[randInt(0, midPool.length - 1)];
+      }
+
+      // Для популярных тайтлов (1–40 стр.) берём из топ-6 (главные + яркие второстепенные)
+      const topSlice = basePool.slice(0, Math.min(6, basePool.length));
+      return topSlice[randInt(0, topSlice.length - 1)];
+    }
+
     async function buildQuestion() {
       for (let attempt = 0; attempt < 8; attempt++) {
         const tier = pickTier();
@@ -709,12 +736,8 @@
         // 2. Из какого аниме этот персонаж?
         if (qType === "char_anime") {
           const chars = await fetchCharactersForAnime(target.id);
-          const fresh = chars.filter(c => !state.usedCharIds.has(c.id));
-          const pool = fresh.length > 0 ? fresh : chars;
-          if (pool.length === 0) continue;
-
-          const topSlice = pool.slice(0, Math.min(6, pool.length));
-          const chosenChar = topSlice[randInt(0, topSlice.length - 1)];
+          const chosenChar = pickCharacterForTier(chars, page);
+          if (!chosenChar) continue;
 
           const options = shuffle([target, ...wrongAnimes]).map(item => ({
             title: getDisplayTitle(item),
@@ -735,12 +758,8 @@
         // 3. Как зовут этого персонажа?
         if (qType === "char_name") {
           const chars = await fetchCharactersForAnime(target.id);
-          const fresh = chars.filter(c => !state.usedCharIds.has(c.id));
-          const pool = fresh.length > 0 ? fresh : chars;
-          if (pool.length === 0) continue;
-
-          const topSlice = pool.slice(0, Math.min(6, pool.length));
-          const chosenChar = topSlice[randInt(0, topSlice.length - 1)];
+          const chosenChar = pickCharacterForTier(chars, page);
+          if (!chosenChar) continue;
 
           const wrongChars = [];
           for (const c of chars) {
