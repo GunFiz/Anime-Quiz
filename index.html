@@ -769,6 +769,21 @@
       cursor: pointer;
     }
 
+    /* Плавная шторка затемнения для бесшовной смены темы и подгрузки фона */
+    .theme-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: #07090d;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .theme-curtain.active {
+      opacity: 0.94;
+    }
+
     /* Всплывающее уведомление при открытии пасхалки */
     .toast {
       position: fixed;
@@ -868,6 +883,8 @@
       </div>
     </div>
   </div>
+
+  <div class="theme-curtain" id="themeCurtain"></div>
 
   <div class="toast" id="toastBox">
     <strong id="toastTitle"></strong>
@@ -1066,10 +1083,54 @@
       toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
     }
 
-    function applyTheme(themeKey, silent = false) {
+    let themeTransitionId = 0;
+
+    function preloadThemeImage(url) {
+      return new Promise((resolve) => {
+        if (!url) {
+          resolve(null);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => {
+          if (url.endsWith(".webp")) {
+            const fbUrl = url.replace(/\.webp$/, ".jpg");
+            const fbImg = new Image();
+            fbImg.onload = () => resolve(fbUrl);
+            fbImg.onerror = () => resolve(null);
+            fbImg.src = fbUrl;
+          } else {
+            resolve(null);
+          }
+        };
+        img.src = url;
+      });
+    }
+
+    async function applyTheme(themeKey, silent = false) {
       const theme = THEMES[themeKey] || THEMES.default;
+      const transitionId = ++themeTransitionId;
       state.currentTheme = themeKey;
 
+      const curtain = document.getElementById("themeCurtain");
+      const bgArt = document.getElementById("bgArt");
+
+      // Запускаем плавное затемнение экрана и одновременно грузим фон
+      curtain.classList.add("active");
+
+      const minFadePromise = new Promise(r => setTimeout(r, 270));
+      const maxWaitPromise = new Promise(r => setTimeout(() => r("timeout"), 1800));
+      const imagePromise = preloadThemeImage(theme.bg);
+
+      const [loadedUrl] = await Promise.all([
+        Promise.race([imagePromise, maxWaitPromise]),
+        minFadePromise
+      ]);
+
+      if (transitionId !== themeTransitionId) return;
+
+      // Применяем палитру, бейджи и подписи карточки под прикрытием темноты
       if (themeKey === "default") {
         delete document.body.dataset.theme;
       } else {
@@ -1077,7 +1138,6 @@
         state.unlockedThemes.add(themeKey);
       }
 
-      // Обновляем бейдж и подписи интерфейса
       const badgeEl = document.getElementById("themeBadge");
       if (theme.badge) {
         badgeEl.textContent = theme.badge;
@@ -1093,43 +1153,29 @@
       document.getElementById("nextBtn").textContent = theme.nextText;
       document.getElementById("unlockedCounter").textContent = `Темы: ${state.unlockedThemes.size} / 10`;
 
-      // Предзагрузка и плавная установка фоновой картинки
-      const bgArt = document.getElementById("bgArt");
       if (!theme.bg) {
         bgArt.classList.remove("active");
         document.body.classList.remove("has-art");
+      } else if (loadedUrl && loadedUrl !== "timeout") {
+        bgArt.style.backgroundImage = `url("${loadedUrl}")`;
+        bgArt.classList.add("active");
+        document.body.classList.add("has-art");
       } else {
-        const preloader = new Image();
-        preloader.onload = () => {
-          if (state.currentTheme !== themeKey) return;
-          bgArt.style.backgroundImage = `url("${theme.bg}")`;
+        bgArt.classList.remove("active");
+        document.body.classList.remove("has-art");
+        // Если картинка грузится дольше 1.8 сек, догрузим её мягко в фоне
+        imagePromise.then((lateUrl) => {
+          if (transitionId !== themeTransitionId || !lateUrl) return;
+          bgArt.style.backgroundImage = `url("${lateUrl}")`;
           bgArt.classList.add("active");
           document.body.classList.add("has-art");
-        };
-        preloader.onerror = () => {
-          if (state.currentTheme !== themeKey) return;
-          if (theme.bg.endsWith(".webp")) {
-            const fallbackUrl = theme.bg.replace(/\.webp$/, ".jpg");
-            const fbLoader = new Image();
-            fbLoader.onload = () => {
-              if (state.currentTheme !== themeKey) return;
-              bgArt.style.backgroundImage = `url("${fallbackUrl}")`;
-              bgArt.classList.add("active");
-              document.body.classList.add("has-art");
-            };
-            fbLoader.onerror = () => {
-              if (state.currentTheme !== themeKey) return;
-              bgArt.classList.remove("active");
-              document.body.classList.remove("has-art");
-            };
-            fbLoader.src = fallbackUrl;
-          } else {
-            bgArt.classList.remove("active");
-            document.body.classList.remove("has-art");
-          }
-        };
-        preloader.src = theme.bg;
+        });
       }
+
+      // Плавно проявляем обновлённую сцену
+      requestAnimationFrame(() => {
+        curtain.classList.remove("active");
+      });
 
       if (!silent) {
         if (themeKey === "default") {
