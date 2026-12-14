@@ -11,37 +11,411 @@
       padding: 0;
     }
 
+    :root {
+      --bg-color: #0d1017;
+      --bg-overlay: radial-gradient(circle at 18% 18%, rgba(88, 101, 242, 0.16) 0%, transparent 46%),
+                    radial-gradient(circle at 84% 82%, rgba(235, 87, 130, 0.12) 0%, transparent 48%);
+      --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23252e42' stroke-width='1' stroke-opacity='0.6'%3E%3Ccircle cx='0' cy='40' r='38'/%3E%3Ccircle cx='0' cy='40' r='28'/%3E%3Ccircle cx='0' cy='40' r='18'/%3E%3Ccircle cx='80' cy='40' r='38'/%3E%3Ccircle cx='80' cy='40' r='28'/%3E%3Ccircle cx='80' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='0' r='38'/%3E%3Ccircle cx='40' cy='0' r='28'/%3E%3Ccircle cx='40' cy='0' r='18'/%3E%3C/g%3E%3C/svg%3E");
+      --card-bg: rgba(22, 27, 38, 0.90);
+      --card-border: #2b354b;
+      --card-top: #5865f2;
+      --card-radius: 14px;
+      --card-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      --divider: #263045;
+      --text-main: #edf1f8;
+      --text-title: #ffffff;
+      --text-muted: #8b98b3;
+      --accent: #5865f2;
+      --accent-hover: #6875f5;
+      --dot-color: #eb5782;
+      --stat-bg: rgba(16, 20, 29, 0.85);
+      --opt-bg: #1e2534;
+      --opt-hover: #252e42;
+      --opt-border: #2d374d;
+      --opt-radius: 9px;
+      --num-bg: #131823;
+      --num-radius: 6px;
+      --fb-bg: #111520;
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      color: #edf1f8;
+      font-family: var(--font-main);
+      color: var(--text-main);
+      background-color: var(--bg-color);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
       line-height: 1.45;
-      /* Сбалансированный лёгкий фон: мягкие радиальные блики + японский геометрический узор сэйгайха */
-      background-color: #0d1017;
-      background-image:
-        radial-gradient(circle at 18% 18%, rgba(88, 101, 242, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 84% 82%, rgba(235, 87, 130, 0.12) 0%, transparent 48%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23252e42' stroke-width='1' stroke-opacity='0.6'%3E%3Ccircle cx='0' cy='40' r='38'/%3E%3Ccircle cx='0' cy='40' r='28'/%3E%3Ccircle cx='0' cy='40' r='18'/%3E%3Ccircle cx='80' cy='40' r='38'/%3E%3Ccircle cx='80' cy='40' r='28'/%3E%3Ccircle cx='80' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='0' r='38'/%3E%3Ccircle cx='40' cy='0' r='28'/%3E%3Ccircle cx='40' cy='0' r='18'/%3E%3C/g%3E%3C/svg%3E");
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.25s ease;
     }
+
+    /* Фоновый слой для кастомных изображений и градиентов */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg-color);
+      background-image: var(--bg-overlay), var(--bg-pattern);
+      background-size: auto, auto;
+      background-position: center;
+      transition: opacity 0.35s ease;
+    }
+
+    .bg-art {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .bg-art.active {
+      opacity: 1;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(10, 12, 18, 0.35) 0%, rgba(10, 12, 18, 0.72) 100%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    body.has-art .bg-vignette {
+      opacity: 1;
+    }
+
+    /* --- ТЕМЫ --- */
+
+    /* 1. JoJo (ko no dio da / za warudo) */
+    body[data-theme="jojo"] {
+      --bg-color: #160a24;
+      --card-bg: rgba(24, 12, 40, 0.90);
+      --card-border: #eab308;
+      --card-top: #facc15;
+      --card-radius: 4px;
+      --card-shadow: 8px 8px 0px rgba(234, 179, 8, 0.45), 0 20px 50px rgba(0, 0, 0, 0.75);
+      --divider: rgba(234, 179, 8, 0.35);
+      --text-main: #fdf4ff;
+      --text-title: #fde047;
+      --text-muted: #d8b4fe;
+      --accent: #d946ef;
+      --accent-hover: #e879f9;
+      --dot-color: #facc15;
+      --stat-bg: rgba(36, 15, 58, 0.9);
+      --opt-bg: rgba(39, 18, 64, 0.92);
+      --opt-hover: rgba(66, 28, 105, 0.96);
+      --opt-border: rgba(234, 179, 8, 0.45);
+      --opt-radius: 4px;
+      --num-bg: #eab308;
+      --num-radius: 2px;
+      --fb-bg: rgba(20, 9, 34, 0.95);
+    }
+    body[data-theme="jojo"] .opt-num {
+      color: #160a24;
+      transform: rotate(45deg);
+      border-color: #fef08a;
+    }
+    body[data-theme="jojo"] .opt-num span {
+      display: inline-block;
+      transform: rotate(-45deg);
+    }
+    body[data-theme="jojo"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(20, 8, 34, 0.48) 0%, rgba(12, 4, 22, 0.78) 100%);
+    }
+
+    /* 2. Evangelion / NERV (nerv / shiji / asuka) */
+    body[data-theme="eva"] {
+      --bg-color: #111317;
+      --card-bg: rgba(18, 21, 26, 0.91);
+      --card-border: #e11d48;
+      --card-top: #f97316;
+      --card-radius: 2px;
+      --card-shadow: 0 0 0 1px rgba(249, 115, 22, 0.3), 0 20px 50px rgba(0, 0, 0, 0.8);
+      --divider: rgba(225, 29, 72, 0.4);
+      --text-main: #f1f5f9;
+      --text-title: #fb923c;
+      --text-muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --dot-color: #f97316;
+      --stat-bg: rgba(12, 14, 18, 0.92);
+      --opt-bg: rgba(26, 30, 38, 0.9);
+      --opt-hover: rgba(45, 24, 32, 0.95);
+      --opt-border: rgba(249, 115, 22, 0.35);
+      --opt-radius: 2px;
+      --num-bg: #1e1014;
+      --num-radius: 2px;
+      --fb-bg: rgba(12, 14, 18, 0.95);
+    }
+    body[data-theme="eva"] .stat-item strong,
+    body[data-theme="eva"] .opt-num {
+      font-family: var(--font-mono);
+    }
+    body[data-theme="eva"] .app {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    }
+    body[data-theme="eva"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(14, 16, 20, 0.28) 0%, rgba(10, 11, 15, 0.62) 100%);
+    }
+
+    /* 3. Umamusume (umamusume / mambo / agnes) */
+    body[data-theme="umamusume"] {
+      --bg-color: #0e241b;
+      --card-bg: rgba(15, 34, 28, 0.92);
+      --card-border: #34d399;
+      --card-top: #fbbf24;
+      --card-radius: 18px;
+      --card-shadow: 0 18px 46px rgba(6, 24, 18, 0.75);
+      --divider: rgba(52, 211, 153, 0.3);
+      --text-main: #ecfdf5;
+      --text-title: #ffffff;
+      --text-muted: #a7f3d0;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --dot-color: #fbbf24;
+      --stat-bg: rgba(10, 26, 21, 0.9);
+      --opt-bg: rgba(20, 46, 38, 0.9);
+      --opt-hover: rgba(28, 64, 53, 0.96);
+      --opt-border: rgba(251, 191, 36, 0.35);
+      --opt-radius: 12px;
+      --num-bg: #064e3b;
+      --num-radius: 50%;
+      --fb-bg: rgba(10, 25, 20, 0.95);
+    }
+    body[data-theme="umamusume"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(10, 28, 22, 0.52) 0%, rgba(8, 22, 17, 0.80) 100%);
+    }
+
+    /* 4. Cowboy Bebop (bang / space cowboy / bebop) */
+    body[data-theme="bebop"] {
+      --bg-color: #0b0d14;
+      --card-bg: rgba(13, 16, 24, 0.90);
+      --card-border: #f59e0b;
+      --card-top: #dc2626;
+      --card-radius: 6px;
+      --card-shadow: -6px 6px 0px rgba(220, 38, 38, 0.4), 0 20px 50px rgba(0, 0, 0, 0.8);
+      --divider: rgba(245, 158, 11, 0.3);
+      --text-main: #f8fafc;
+      --text-title: #fbbf24;
+      --text-muted: #cbd5e1;
+      --accent: #d97706;
+      --accent-hover: #f59e0b;
+      --dot-color: #dc2626;
+      --stat-bg: rgba(18, 22, 33, 0.9);
+      --opt-bg: rgba(22, 27, 40, 0.9);
+      --opt-hover: rgba(36, 42, 60, 0.96);
+      --opt-border: rgba(245, 158, 11, 0.35);
+      --opt-radius: 6px;
+      --num-bg: #1e2436;
+      --num-radius: 4px;
+      --fb-bg: rgba(10, 12, 18, 0.95);
+    }
+    body[data-theme="bebop"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(10, 12, 18, 0.35) 0%, rgba(6, 8, 14, 0.68) 100%);
+    }
+
+    /* 5. Steins;Gate (el psy kongroo / el psy congroo / tuturu) */
+    body[data-theme="steinsgate"] {
+      --bg-color: #111618;
+      --card-bg: rgba(18, 24, 26, 0.92);
+      --card-border: #f59e0b;
+      --card-top: #38bdf8;
+      --card-radius: 8px;
+      --card-shadow: 0 0 28px rgba(245, 158, 11, 0.16), 0 20px 48px rgba(0, 0, 0, 0.78);
+      --divider: rgba(245, 158, 11, 0.32);
+      --text-main: #f1f5f9;
+      --text-title: #fcd34d;
+      --text-muted: #94a3b8;
+      --accent: #d97706;
+      --accent-hover: #f59e0b;
+      --dot-color: #38bdf8;
+      --stat-bg: rgba(13, 18, 20, 0.92);
+      --opt-bg: rgba(25, 33, 36, 0.9);
+      --opt-hover: rgba(38, 48, 52, 0.96);
+      --opt-border: rgba(245, 158, 11, 0.32);
+      --opt-radius: 6px;
+      --num-bg: #1c1917;
+      --num-radius: 4px;
+      --fb-bg: rgba(13, 18, 20, 0.95);
+    }
+    body[data-theme="steinsgate"] .stat-item strong {
+      font-family: var(--font-mono);
+      color: #fbbf24;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+    }
+    body[data-theme="steinsgate"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(14, 18, 20, 0.50) 0%, rgba(10, 14, 16, 0.78) 100%);
+    }
+
+    /* 6. Welcome to the NHK (nhk / misaki) */
+    body[data-theme="nhk"] {
+      --bg-color: #1c1915;
+      --card-bg: rgba(28, 24, 20, 0.92);
+      --card-border: #a89984;
+      --card-top: #d6c5ad;
+      --card-radius: 6px;
+      --card-shadow: 0 18px 46px rgba(10, 8, 6, 0.78);
+      --divider: rgba(168, 153, 132, 0.32);
+      --text-main: #f5efe6;
+      --text-title: #efe4d2;
+      --text-muted: #c2b29b;
+      --accent: #8c785d;
+      --accent-hover: #a69072;
+      --dot-color: #e2d3bc;
+      --stat-bg: rgba(20, 17, 14, 0.9);
+      --opt-bg: rgba(38, 33, 27, 0.92);
+      --opt-hover: rgba(54, 47, 38, 0.96);
+      --opt-border: rgba(168, 153, 132, 0.35);
+      --opt-radius: 6px;
+      --num-bg: #241f1a;
+      --num-radius: 4px;
+      --fb-bg: rgba(20, 17, 14, 0.95);
+    }
+    body[data-theme="nhk"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(24, 20, 16, 0.44) 0%, rgba(16, 13, 10, 0.74) 100%);
+    }
+
+    /* 7. GTO (gto / onizuka) */
+    body[data-theme="gto"] {
+      --bg-color: #18130d;
+      --card-bg: rgba(24, 19, 14, 0.92);
+      --card-border: #facc15;
+      --card-top: #f97316;
+      --card-radius: 8px;
+      --card-shadow: 6px 6px 0px rgba(249, 115, 22, 0.4), 0 18px 46px rgba(0, 0, 0, 0.78);
+      --divider: rgba(250, 204, 21, 0.35);
+      --text-main: #fefce8;
+      --text-title: #fde047;
+      --text-muted: #fde68a;
+      --accent: #ea580c;
+      --accent-hover: #f97316;
+      --dot-color: #facc15;
+      --stat-bg: rgba(18, 14, 10, 0.92);
+      --opt-bg: rgba(36, 28, 20, 0.92);
+      --opt-hover: rgba(54, 41, 28, 0.96);
+      --opt-border: rgba(250, 204, 21, 0.38);
+      --opt-radius: 6px;
+      --num-bg: #291d12;
+      --num-radius: 4px;
+      --fb-bg: rgba(18, 14, 10, 0.95);
+    }
+    body[data-theme="gto"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(20, 15, 10, 0.48) 0%, rgba(14, 10, 6, 0.78) 100%);
+    }
+
+    /* 8. Linkin Park (linkin park / in the end / numb / faint) */
+    body[data-theme="lp"] {
+      --bg-color: #161414;
+      --card-bg: rgba(22, 20, 20, 0.92);
+      --card-border: #dc2626;
+      --card-top: #f5ebd6;
+      --card-radius: 6px;
+      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.82);
+      --divider: rgba(245, 235, 214, 0.24);
+      --text-main: #f5ebd6;
+      --text-title: #fff8eb;
+      --text-muted: #d6c8b2;
+      --accent: #dc2626;
+      --accent-hover: #ef4444;
+      --dot-color: #dc2626;
+      --stat-bg: rgba(15, 13, 13, 0.92);
+      --opt-bg: rgba(34, 30, 30, 0.92);
+      --opt-hover: rgba(52, 34, 34, 0.96);
+      --opt-border: rgba(220, 38, 38, 0.42);
+      --opt-radius: 5px;
+      --num-bg: #291818;
+      --num-radius: 3px;
+      --fb-bg: rgba(15, 13, 13, 0.95);
+    }
+    body[data-theme="lp"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(18, 15, 15, 0.52) 0%, rgba(12, 10, 10, 0.80) 100%);
+    }
+
+    /* 9. Soul Eater (soul eater / maka) */
+    body[data-theme="souleater"] {
+      --bg-color: #141614;
+      --card-bg: rgba(20, 23, 22, 0.92);
+      --card-border: #2dd4bf;
+      --card-top: #e11d48;
+      --card-radius: 10px;
+      --card-shadow: 0 0 24px rgba(45, 212, 191, 0.16), 0 18px 46px rgba(0, 0, 0, 0.78);
+      --divider: rgba(45, 212, 191, 0.3);
+      --text-main: #f0fdfa;
+      --text-title: #5eead4;
+      --text-muted: #99f6e4;
+      --accent: #0d9488;
+      --accent-hover: #14b8a6;
+      --dot-color: #e11d48;
+      --stat-bg: rgba(14, 16, 15, 0.92);
+      --opt-bg: rgba(27, 32, 30, 0.92);
+      --opt-hover: rgba(35, 46, 44, 0.96);
+      --opt-border: rgba(45, 212, 191, 0.35);
+      --opt-radius: 8px;
+      --num-bg: #132a27;
+      --num-radius: 6px;
+      --fb-bg: rgba(14, 16, 15, 0.95);
+    }
+    body[data-theme="souleater"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(16, 18, 17, 0.44) 0%, rgba(10, 12, 11, 0.74) 100%);
+    }
+
+    /* 10. Hentai / Cultured (hentai) */
+    body[data-theme="hentai"] {
+      --bg-color: #08080a;
+      --card-bg: rgba(18, 12, 18, 0.88);
+      --card-border: #f43f5e;
+      --card-top: #fbbf24;
+      --card-radius: 16px;
+      --card-shadow: 0 0 32px rgba(244, 63, 94, 0.25), 0 20px 50px rgba(0, 0, 0, 0.85);
+      --divider: rgba(244, 63, 94, 0.35);
+      --text-main: #fff1f2;
+      --text-title: #fda4af;
+      --text-muted: #fecdd3;
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --dot-color: #fbbf24;
+      --stat-bg: rgba(26, 14, 22, 0.9);
+      --opt-bg: rgba(32, 18, 28, 0.9);
+      --opt-hover: rgba(52, 24, 42, 0.95);
+      --opt-border: rgba(244, 63, 94, 0.4);
+      --opt-radius: 12px;
+      --num-bg: #3b1224;
+      --num-radius: 50%;
+      --fb-bg: rgba(20, 12, 18, 0.95);
+    }
+    body[data-theme="hentai"] .bg-vignette {
+      background: radial-gradient(circle at center, rgba(8, 8, 10, 0.12) 0%, rgba(8, 8, 10, 0.42) 100%);
+    }
+
+    /* --- ОСНОВНОЙ КАРКАС --- */
 
     .app {
       width: 100%;
       max-width: 900px;
-      background-color: rgba(22, 27, 38, 0.92);
-      border: 1px solid #2b354b;
-      border-top: 2px solid #5865f2;
-      border-radius: 14px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--card-top);
+      border-radius: var(--card-radius);
       padding: 24px 26px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
     }
 
     @supports (backdrop-filter: blur(8px)) {
       .app {
-        background-color: rgba(22, 27, 38, 0.84);
         backdrop-filter: blur(8px);
       }
     }
@@ -54,7 +428,7 @@
       gap: 14px;
       padding-bottom: 16px;
       margin-bottom: 22px;
-      border-bottom: 1px solid #263045;
+      border-bottom: 1px solid var(--divider);
     }
 
     .brand {
@@ -67,15 +441,33 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background-color: #eb5782;
-      box-shadow: 0 0 10px rgba(235, 87, 130, 0.75);
+      background-color: var(--dot-color);
+      box-shadow: 0 0 10px var(--dot-color);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .header h1 {
       font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.2px;
-      color: #ffffff;
+      color: var(--text-title);
+    }
+
+    .theme-badge {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background-color: var(--stat-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-title);
+    }
+
+    .theme-badge.visible {
+      display: inline-block;
     }
 
     .stats {
@@ -85,31 +477,30 @@
     }
 
     .stat-item {
-      background-color: rgba(16, 20, 29, 0.85);
+      background-color: var(--stat-bg);
       padding: 7px 13px;
       border-radius: 8px;
-      border: 1px solid #263045;
+      border: 1px solid var(--divider);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
     .stat-item span {
-      color: #8b98b3;
+      color: var(--text-muted);
     }
 
     .stat-item strong {
-      color: #ffffff;
+      color: var(--text-title);
       font-size: 14px;
     }
 
     .stat-item.streak-hot {
-      border-color: rgba(235, 87, 130, 0.6);
-      background-color: rgba(45, 22, 34, 0.55);
+      border-color: var(--dot-color);
     }
 
     .stat-item.streak-hot strong {
-      color: #ff7aa2;
+      color: var(--dot-color);
     }
 
     @keyframes fadeSlideIn {
@@ -142,7 +533,8 @@
       width: 225px;
       height: 318px;
       object-fit: cover;
-      border-radius: 9px;
+      border-radius: var(--opt-radius);
+      border: 1px solid var(--divider);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
       background-color: #10141d;
       transition: opacity 0.2s ease;
@@ -152,9 +544,9 @@
       margin-top: 10px;
       font-size: 12px;
       font-weight: 500;
-      color: #9aa7c2;
-      background-color: #10141d;
-      border: 1px solid #242d40;
+      color: var(--text-muted);
+      background-color: var(--stat-bg);
+      border: 1px solid var(--divider);
       padding: 4px 12px;
       border-radius: 999px;
       text-align: center;
@@ -171,7 +563,7 @@
     .prompt-text {
       font-size: 17px;
       font-weight: 600;
-      color: #f2f5fc;
+      color: var(--text-title);
     }
 
     .options-list {
@@ -183,10 +575,10 @@
     .option-btn {
       width: 100%;
       text-align: left;
-      background-color: #1e2534;
-      color: #edf1f8;
-      border: 1px solid #2d374d;
-      border-radius: 9px;
+      background-color: var(--opt-bg);
+      color: var(--text-main);
+      border: 1px solid var(--opt-border);
+      border-radius: var(--opt-radius);
       padding: 12px 15px;
       font-size: 15px;
       cursor: pointer;
@@ -197,8 +589,8 @@
     }
 
     .option-btn:hover:not(:disabled) {
-      background-color: #252e42;
-      border-color: #5865f2;
+      background-color: var(--opt-hover);
+      border-color: var(--accent);
     }
 
     .option-btn:active:not(:disabled) {
@@ -212,10 +604,10 @@
     .opt-num {
       flex: 0 0 26px;
       height: 26px;
-      border-radius: 6px;
-      background-color: #131823;
-      border: 1px solid #2e384f;
-      color: #9aa7c2;
+      border-radius: var(--num-radius);
+      background-color: var(--num-bg);
+      border: 1px solid var(--opt-border);
+      color: var(--text-muted);
       font-size: 12px;
       font-weight: 700;
       display: flex;
@@ -225,8 +617,8 @@
     }
 
     .option-btn:hover:not(:disabled) .opt-num {
-      background-color: #5865f2;
-      border-color: #5865f2;
+      background-color: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
     }
 
@@ -243,7 +635,7 @@
 
     .option-btn .opt-sub {
       font-size: 12px;
-      color: #8b98b3;
+      color: var(--text-muted);
     }
 
     .option-btn.correct {
@@ -280,9 +672,9 @@
 
     .feedback-box {
       display: none;
-      background-color: #111520;
-      border: 1px solid #283145;
-      border-radius: 9px;
+      background-color: var(--fb-bg);
+      border: 1px solid var(--divider);
+      border-radius: var(--opt-radius);
       padding: 14px 16px;
       font-size: 14px;
       animation: fadeSlideIn 0.18s ease-out;
@@ -319,25 +711,21 @@
     }
 
     .feedback-details {
-      color: #9aa7c2;
+      color: var(--text-muted);
       font-size: 13px;
     }
 
     .feedback-details a {
-      color: #79a8ff;
-      text-decoration: none;
+      color: var(--text-title);
+      text-decoration: underline;
       font-weight: 500;
     }
 
-    .feedback-details a:hover {
-      text-decoration: underline;
-    }
-
     .next-btn {
-      background-color: #5865f2;
+      background-color: var(--accent);
       color: #ffffff;
       border: none;
-      border-radius: 8px;
+      border-radius: var(--opt-radius);
       padding: 10px 18px;
       font-size: 14px;
       font-weight: 600;
@@ -347,32 +735,66 @@
     }
 
     .next-btn:hover {
-      background-color: #6875f5;
+      background-color: var(--accent-hover);
     }
 
-    .hotkey-hint {
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-top: 2px;
       font-size: 11px;
-      color: #5e6b85;
-      text-align: right;
+      color: var(--text-muted);
+      opacity: 0.75;
     }
 
     .status-box {
       padding: 48px 16px;
       text-align: center;
-      color: #9aa7c2;
+      color: var(--text-muted);
       font-size: 15px;
     }
 
     .retry-btn {
       margin-top: 14px;
-      background-color: #222938;
-      color: #edf1f8;
-      border: 1px solid #354057;
+      background-color: var(--opt-bg);
+      color: var(--text-main);
+      border: 1px solid var(--opt-border);
       border-radius: 7px;
       padding: 9px 16px;
       font-size: 13px;
       cursor: pointer;
+    }
+
+    /* Всплывающее уведомление при открытии пасхалки */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--dot-color);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast strong {
+      display: block;
+      color: var(--text-title);
+      margin-bottom: 2px;
     }
 
     @media (max-width: 680px) {
@@ -389,23 +811,28 @@
       .question-col {
         width: 100%;
       }
-      .hotkey-hint {
+      .footer-bar {
         display: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="bg-layer"></div>
+  <div class="bg-art" id="bgArt"></div>
+  <div class="bg-vignette"></div>
+
   <div class="app">
     <div class="header">
       <div class="brand">
         <span class="brand-dot"></span>
-        <h1>Аниме-квиз</h1>
+        <h1 id="appTitle">Аниме-квиз</h1>
+        <span class="theme-badge" id="themeBadge"></span>
       </div>
       <div class="stats">
-        <div class="stat-item"><span>Раунд:</span><strong id="statRound">1</strong></div>
-        <div class="stat-item"><span>Счёт:</span><strong id="statScore">0</strong></div>
-        <div class="stat-item" id="streakBox"><span>Серия:</span><strong id="statStreak">0</strong></div>
+        <div class="stat-item"><span id="lblRound">Раунд:</span><strong id="statRound">1</strong></div>
+        <div class="stat-item"><span id="lblScore">Счёт:</span><strong id="statScore">0</strong></div>
+        <div class="stat-item" id="streakBox"><span id="lblStreak">Серия:</span><strong id="statStreak">0</strong></div>
       </div>
     </div>
 
@@ -431,9 +858,17 @@
           </div>
         </div>
 
-        <div class="hotkey-hint">Клавиши: 1–4 — ответ, Пробел / Enter — дальше</div>
+        <div class="footer-bar">
+          <span id="unlockedCounter">Темы: 0 / 10</span>
+          <span>Клавиши: 1–4 — ответ, Пробел / Enter — дальше</span>
+        </div>
       </div>
     </div>
+  </div>
+
+  <div class="toast" id="toastBox">
+    <strong id="toastTitle"></strong>
+    <span id="toastDesc"></span>
   </div>
 
   <script>
@@ -441,7 +876,142 @@
     const PAGE_LIMIT = 15;
     const MAX_PAGES = 150;
 
-    // 5 тиров распределения по 150 страницам (20% / 32% / 26% / 15% / 7%)
+    // Конфигурация тем и секретных кодов
+    const THEMES = {
+      default: {
+        name: "Стандарт",
+        badge: "",
+        bg: "",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "Верно!",
+        errText: "Неверно",
+        nextText: "Дальше →"
+      },
+      jojo: {
+        name: "JoJo's Bizarre Adventure",
+        badge: "ゴゴゴゴ",
+        bg: "./backgrounds/jojo.jpg",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "YES! YES! YES!",
+        errText: "To Be Continued...",
+        nextText: "Следующий ход →"
+      },
+      eva: {
+        name: "NERV // MAGI System",
+        badge: "MAGI-01",
+        bg: "./backgrounds/eva.webp",
+        labels: ["ФАЗА:", "СИНХР.:", "СЕРИЯ:"],
+        okText: "СИНХРОНИЗАЦИЯ 100%",
+        errText: "ОШИБКА // PATTERN BLUE",
+        nextText: "ПРОДОЛЖИТЬ →"
+      },
+      umamusume: {
+        name: "Umamusume: Pretty Derby",
+        badge: "URA FINALE",
+        bg: "./backgrounds/umamusume.jpg",
+        labels: ["Забег:", "Очки:", "Серия:"],
+        okText: "Финиш первым!",
+        errText: "Сход с дистанции",
+        nextText: "Следующий забег →"
+      },
+      bebop: {
+        name: "Cowboy Bebop",
+        badge: "3, 2, 1, LET'S JAM",
+        bg: "./backgrounds/bebop.jpg",
+        labels: ["Сессия:", "Вулонги:", "Серия:"],
+        okText: "BANG.",
+        errText: "Мимо цели...",
+        nextText: "See You Space Cowboy →"
+      },
+      steinsgate: {
+        name: "Steins;Gate",
+        badge: "1.048596%",
+        bg: "./backgrounds/steinsgate.jpg",
+        labels: ["Мир:", "Счёт:", "Серия:"],
+        okText: "El Psy Kongroo!",
+        errText: "Сдвиг мировой линии...",
+        nextText: "Дальше →"
+      },
+      nhk: {
+        name: "Добро пожаловать в NHK",
+        badge: "N.H.K.",
+        bg: "./backgrounds/nhk.jpg",
+        labels: ["День:", "Счёт:", "Серия:"],
+        okText: "Заговор раскрыт!",
+        errText: "Это происки N.H.K.!",
+        nextText: "Дальше →"
+      },
+      gto: {
+        name: "Great Teacher Onizuka",
+        badge: "22 ГОДА, ХОЛОСТ",
+        bg: "./backgrounds/gto.webp",
+        labels: ["Урок:", "Баллы:", "Серия:"],
+        okText: "Отлично, садись!",
+        errText: "Неуд! На пересдачу",
+        nextText: "Следующий урок →"
+      },
+      lp: {
+        name: "Linkin Park AMV",
+        badge: "AMV 2007",
+        bg: "./backgrounds/lp.jpg",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "In The End — в точку!",
+        errText: "I've become so numb...",
+        nextText: "Next Track →"
+      },
+      souleater: {
+        name: "Soul Eater",
+        badge: "ШИБУСЕН",
+        bg: "./backgrounds/souleater.webp",
+        labels: ["Душа:", "Счёт:", "Резонанс:"],
+        okText: "Резонанс душ!",
+        errText: "Глупец! (Excalibur)",
+        nextText: "Дальше →"
+      },
+      hentai: {
+        name: "Культурный режим",
+        badge: "18+ CULTURED",
+        bg: "./backgrounds/hentai.webp",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "Ах, как хорошо~",
+        errText: "Ямэтэ кудасай!",
+        nextText: "Ещё разик →"
+      }
+    };
+
+    // Словарь кодовых фраз (пробелы и регистр при вводе игнорируются)
+    const SECRET_CODES = {
+      konodioda: "jojo",
+      zawarudo: "jojo",
+      nerv: "eva",
+      shiji: "eva",
+      shinji: "eva",
+      asuka: "eva",
+      umamusume: "umamusume",
+      mambo: "umamusume",
+      agnes: "umamusume",
+      bang: "bebop",
+      spacecowboy: "bebop",
+      bebop: "bebop",
+      elpsykongroo: "steinsgate",
+      elpsycongroo: "steinsgate",
+      tuturu: "steinsgate",
+      nhk: "nhk",
+      misaki: "nhk",
+      gto: "gto",
+      onizuka: "gto",
+      linkinpark: "lp",
+      intheend: "lp",
+      numb: "lp",
+      faint: "lp",
+      souleater: "souleater",
+      maka: "souleater",
+      hentai: "hentai",
+      default: "default",
+      reset: "default"
+    };
+
+    // 5 тиров распределения по 150 страницам (25% / 35% / 24% / 11% / 5%)
     const TIERS = [
       { minPage: 1, maxPage: 16, weight: 25 },
       { minPage: 17, maxPage: 40, weight: 35 },
@@ -450,20 +1020,10 @@
       { minPage: 116, maxPage: 150, weight: 5 }
     ];
 
-    // Равновероятный рандом среди типов вопросов:
-    // 1) poster_anime — Угадай аниме по постеру
-    // 2) char_anime — Из какого аниме этот персонаж?
-    // 3) char_name — Как зовут этого персонажа?
-    // 4) odd_char — Найди лишнего персонажа (3 из одного аниме, 1 из другого)
     const QUESTION_TYPES = ["poster_anime", "char_anime", "char_name", "odd_char"];
 
     const WHITELIST_IDS = new Set([
-      44074, // Shiguang Dailiren
-      49413, // Shiguang Dailiren 2
-      56752, // Shiguang Dailiren: Yingdu Pian
-      39198, // Mo Dao Zu Shi
-      37208, // Quan Zhi Gao Shou
-      41223  // Wu Liuqi
+      44074, 49413, 56752, 39198, 37208, 41223
     ]);
 
     const DONGHUA_3D_PATTERNS = [
@@ -486,8 +1046,79 @@
       usedAnimeIds: new Set(),
       usedCharIds: new Set(),
       preloadedQuestion: null,
-      isLoading: false
+      isLoading: false,
+      currentTheme: "default",
+      unlockedThemes: new Set(),
+      keyBuffer: ""
     };
+
+    let toastTimer = null;
+
+    function showToast(title, desc) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastDesc").textContent = desc;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    function applyTheme(themeKey, silent = false) {
+      const theme = THEMES[themeKey] || THEMES.default;
+      state.currentTheme = themeKey;
+
+      if (themeKey === "default") {
+        delete document.body.dataset.theme;
+      } else {
+        document.body.dataset.theme = themeKey;
+        state.unlockedThemes.add(themeKey);
+      }
+
+      // Обновляем бейдж и подписи интерфейса
+      const badgeEl = document.getElementById("themeBadge");
+      if (theme.badge) {
+        badgeEl.textContent = theme.badge;
+        badgeEl.classList.add("visible");
+      } else {
+        badgeEl.textContent = "";
+        badgeEl.classList.remove("visible");
+      }
+
+      document.getElementById("lblRound").textContent = theme.labels[0];
+      document.getElementById("lblScore").textContent = theme.labels[1];
+      document.getElementById("lblStreak").textContent = theme.labels[2];
+      document.getElementById("nextBtn").textContent = theme.nextText;
+      document.getElementById("unlockedCounter").textContent = `Темы: ${state.unlockedThemes.size} / 10`;
+
+      // Предзагрузка и плавная установка фоновой картинки
+      const bgArt = document.getElementById("bgArt");
+      if (!theme.bg) {
+        bgArt.classList.remove("active");
+        document.body.classList.remove("has-art");
+      } else {
+        const preloader = new Image();
+        preloader.onload = () => {
+          if (state.currentTheme !== themeKey) return;
+          bgArt.style.backgroundImage = `url("${theme.bg}")`;
+          bgArt.classList.add("active");
+          document.body.classList.add("has-art");
+        };
+        preloader.onerror = () => {
+          if (state.currentTheme !== themeKey) return;
+          bgArt.classList.remove("active");
+          document.body.classList.remove("has-art");
+        };
+        preloader.src = theme.bg;
+      }
+
+      if (!silent) {
+        if (themeKey === "default") {
+          showToast("Тема сброшена", "Возврат к стандартному оформлению");
+        } else {
+          showToast(`Открыта тема: ${theme.name}`, `Разблокировано: ${state.unlockedThemes.size} из 10`);
+        }
+      }
+    }
 
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -617,8 +1248,6 @@
       }
     }
 
-    // Для постерных вопросов: если у тайтла есть связанные сезоны/фильмы/OVA/спешлы,
-    // подбираем 1 родственный тайтл из этой же франшизы в качестве умной обманки
     async function tryPickFranchiseDistractor(targetAnime) {
       try {
         const relList = await fetchRelatedList(targetAnime.id);
@@ -632,7 +1261,6 @@
             if (!isValidImage(a.image)) return false;
             const kind = a.kind || "";
             if (!["tv", "movie", "ova", "ona", "special"].includes(kind)) return false;
-            // Исключаем дубли с абсолютно идентичным названием
             if (getDisplayTitle(a) === targetTitle) return false;
             return true;
           });
@@ -702,13 +1330,11 @@
       const mainChars = basePool.filter(c => c.isMain);
 
       if (page > 75) {
-        // Для нишевых и редких тайтлов берём только главных героев (Main), либо первых 2 в списке
         const strictPool = mainChars.length > 0 ? mainChars : basePool.slice(0, Math.min(2, basePool.length));
         return strictPool[randInt(0, strictPool.length - 1)];
       }
 
       if (page > 40) {
-        // Для среднего эшелона — в 80% случаев Main, иначе топ-3
         if (mainChars.length > 0 && Math.random() < 0.80) {
           return mainChars[randInt(0, mainChars.length - 1)];
         }
@@ -716,7 +1342,6 @@
         return midPool[randInt(0, midPool.length - 1)];
       }
 
-      // Для популярных тайтлов (1–40 стр.) берём из топ-6 (главные + яркие второстепенные)
       const topSlice = basePool.slice(0, Math.min(6, basePool.length));
       return topSlice[randInt(0, topSlice.length - 1)];
     }
@@ -737,7 +1362,6 @@
 
         let target = unused[randInt(0, unused.length - 1)];
 
-        // С вероятностью 20% подцепляем связанный тайтл от популярного/среднего
         if (tier.maxPage <= 75 && Math.random() < 0.20) {
           const related = await tryFetchRelatedAnime(target);
           if (related) {
@@ -754,7 +1378,7 @@
         const distractorSource = distinctFranchise.length >= 3 ? distinctFranchise : neighborPool;
         const wrongAnimes = shuffle(distractorSource).slice(0, 3);
 
-        // 1. Угадай аниме по постеру (с подмешиванием 1 родственного тайтла из франшизы, если он есть)
+        // 1. Угадай аниме по постеру
         if (qType === "poster_anime") {
           let finalWrong = wrongAnimes;
           const franchiseDecoy = await tryPickFranchiseDistractor(target);
@@ -844,7 +1468,7 @@
           };
         }
 
-        // 4. Найди лишнего персонажа (3 из одного аниме, 1 из другого)
+        // 4. Найди лишнего персонажа
         if (qType === "odd_char") {
           const mainChars = await fetchCharactersForAnime(target.id);
           if (mainChars.length < 3) continue;
@@ -922,7 +1546,7 @@
         const btn = document.createElement("button");
         btn.className = "option-btn";
         btn.innerHTML =
-          `<span class="opt-num">${idx + 1}</span>` +
+          `<span class="opt-num"><span>${idx + 1}</span></span>` +
           `<span class="opt-text">` +
             `<span class="opt-title">${escapeHtml(opt.title)}</span>` +
             (opt.subtitle ? `<span class="opt-sub">${escapeHtml(opt.subtitle)}</span>` : "") +
@@ -953,16 +1577,17 @@
         }
       });
 
+      const theme = THEMES[state.currentTheme] || THEMES.default;
       const fbTitle = document.getElementById("feedbackTitle");
       if (chosenOpt.isCorrect) {
         state.score += 1;
         state.streak += 1;
-        fbTitle.textContent = "Верно!";
+        fbTitle.textContent = theme.okText;
         fbTitle.className = "feedback-title ok";
       } else {
         clickedBtn.classList.add("wrong");
         state.streak = 0;
-        fbTitle.textContent = "Неверно";
+        fbTitle.textContent = theme.errText;
         fbTitle.className = "feedback-title err";
       }
 
@@ -1044,8 +1669,22 @@
       loadRound(false);
     }
 
-    // Управление с клавиатуры (1–4 для выбора ответа, Пробел/Enter для следующего раунда)
+    // Обработка клавиатуры: 1-4 (ответ), Пробел/Enter (дальше) и ввод секретных кодов тем
     document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      // Собираем буквенный буфер для пасхалок (игнорируем пробелы и регистр)
+      if (e.key.length === 1 && /[a-zA-Zа-яА-ЯёЁ]/.test(e.key)) {
+        state.keyBuffer = (state.keyBuffer + e.key.toLowerCase()).slice(-24);
+        for (const [code, themeKey] of Object.entries(SECRET_CODES)) {
+          if (state.keyBuffer.endsWith(code)) {
+            state.keyBuffer = "";
+            applyTheme(themeKey);
+            return;
+          }
+        }
+      }
+
       if (state.isLoading || !state.currentQuestion) return;
 
       if (!state.answered && ["1", "2", "3", "4"].includes(e.key)) {
