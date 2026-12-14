@@ -3,606 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>quiz34</title>
+  <title>Аниме-квиз (Shikimori)</title>
   <style>
-    :root {
-      --bg: #0f1117;
-      --card: #181b24;
-      --border: #282d3c;
-      --text: #eef1f8;
-      --muted: #8b93a7;
-      --accent: #6c8cff;
-      --lore: #a78bfa;
-      --ok: #2ecc71;
-      --bad: #ff5c5c;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      padding: 0;
     }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: #12151c;
+      color: #e6eaf2;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      line-height: 1.45;
+    }
+
     .app {
       width: 100%;
-      max-width: 580px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      max-width: 820px;
+      background-color: #191e29;
+      border: 1px solid #2a3142;
+      border-radius: 10px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .top {
+
+    .header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      gap: 8px;
       flex-wrap: wrap;
-    }
-    .stats b { color: var(--text); }
-    .right-top {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #222736;
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .badge.lore {
-      color: var(--lore);
-      background: rgba(167, 139, 250, 0.14);
-    }
-    .mini-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .mini-btn:hover { color: var(--text); border-color: var(--accent); }
-    .mini-btn.danger:hover { border-color: var(--bad); color: #ffb3b3; }
-
-    .key-panel {
-      background: #13161f;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-      display: none;
-    }
-    .key-panel.open { display: block; }
-    .key-panel p {
-      margin: 0 0 8px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .key-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .key-row select,
-    .key-row input {
-      background: #1b202d;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
-    .key-row input { flex: 1; min-width: 170px; }
-    .key-row button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .question {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 14px;
-      line-height: 1.35;
-    }
-    .visual-box {
-      width: 100%;
-      height: 290px;
-      background: #12151d;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      position: relative;
-    }
-    .visual-box.hidden { display: none; }
-    .visual-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      transition: transform 0.25s ease;
-    }
-    .visual-box img.zoomed {
-      transform: scale(2.35);
-      transform-origin: var(--zoom-origin, 50% 25%);
-    }
-    .lore-card {
-      background: linear-gradient(135deg, rgba(167, 139, 250, 0.12), rgba(108, 140, 255, 0.08));
-      border: 1px solid rgba(167, 139, 250, 0.3);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      color: #d8cdfc;
-      display: none;
-    }
-    .lore-card.show { display: block; }
-    .loader {
-      color: var(--muted);
-      font-size: 14px;
-      padding: 0 12px;
-      text-align: center;
-    }
-    .options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    @media (max-width: 480px) {
-      .options { grid-template-columns: 1fr; }
-    }
-    button.opt {
-      background: #202533;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.15s;
-      line-height: 1.35;
-    }
-    button.opt:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: #262c3d;
-    }
-    button.opt:disabled { cursor: default; }
-    button.opt.correct {
-      background: rgba(46, 204, 113, 0.18);
-      border-color: var(--ok);
-      color: #a8f5c6;
-    }
-    button.opt.wrong {
-      background: rgba(255, 92, 92, 0.18);
-      border-color: var(--bad);
-      color: #ffb3b3;
-    }
-    .footer {
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      min-height: 38px;
-    }
-    .info {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-    .next-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      display: none;
-    }
-    .next-btn.show { display: inline-block; }
-
-    .summary-screen { display: none; }
-    .summary-screen.show { display: block; }
-    .game-screen.hidden { display: none; }
-
-    .summary-hero {
-      background: #13161f;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #2a3142;
     }
-    .pct-big {
-      font-size: 34px;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.1;
-    }
-    .pct-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .summary-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      background: #1d2230;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .pill b { color: var(--text); }
 
-    .history-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 10px;
-      color: var(--text);
+    .title-group h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
     }
-    .history-list {
-      max-height: 380px;
-      overflow-y: auto;
+
+    .title-group .subtitle {
+      font-size: 12px;
+      color: #8f9bb3;
+      margin-top: 2px;
+    }
+
+    .stats {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-right: 4px;
-      margin-bottom: 16px;
+      gap: 14px;
+      font-size: 13px;
+      background-color: #12151c;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #262d3d;
     }
-    .history-item {
-      background: #13161f;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--ok);
-      border-radius: 10px;
-      padding: 12px;
+
+    .stat-item span {
+      color: #8f9bb3;
+    }
+
+    .stat-item strong {
+      color: #ffffff;
+      margin-left: 4px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
       font-size: 13px;
     }
-    .history-item.wrong-item {
-      border-left-color: var(--bad);
-    }
-    .h-head {
+
+    .mode-switch {
       display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 12px;
-      color: var(--muted);
+      gap: 6px;
     }
-    .h-status.ok { color: #7ee8ab; font-weight: 700; }
-    .h-status.bad { color: #ff9494; font-weight: 700; }
-    .h-q {
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-      line-height: 1.35;
-    }
-    .h-ans {
-      line-height: 1.4;
-      color: var(--muted);
-    }
-    .h-ans span.user-ok { color: #7ee8ab; font-weight: 600; }
-    .h-ans span.user-bad { color: #ff9494; font-weight: 600; }
-    .h-ans span.right-ans { color: #a8f5c6; font-weight: 600; }
-    .h-note {
-      margin-top: 4px;
-      font-size: 12px;
-      color: #9ba4ba;
-    }
-    .restart-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-weight: 700;
-      font-size: 15px;
+
+    .mode-btn {
+      background-color: #222938;
+      color: #b8c2d6;
+      border: 1px solid #2f384c;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
       cursor: pointer;
     }
-    .restart-btn:hover { filter: brightness(1.06); }
+
+    .mode-btn.active {
+      background-color: #2f6feb;
+      color: #ffffff;
+      border-color: #2f6feb;
+      font-weight: 500;
+    }
+
+    .tier-badge {
+      font-size: 12px;
+      color: #9aa6bf;
+      background-color: #202634;
+      border: 1px solid #2c3547;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .quiz-grid {
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .poster-col {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #12151c;
+      border: 1px solid #262d3d;
+      border-radius: 8px;
+      padding: 10px;
+      min-width: 225px;
+      min-height: 318px;
+      justify-content: center;
+    }
+
+    .poster-col img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 240px;
+      max-height: 340px;
+      border-radius: 4px;
+    }
+
+    .poster-meta {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #7d89a1;
+      text-align: center;
+      max-width: 225px;
+    }
+
+    .question-col {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prompt-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: #dce3f0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #222938;
+      color: #e6eaf2;
+      border: 1px solid #303a4f;
+      border-radius: 7px;
+      padding: 11px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: #2a3346;
+      border-color: #465473;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn .opt-sub {
+      font-size: 12px;
+      color: #8f9bb3;
+    }
+
+    .option-btn.correct {
+      background-color: #163828;
+      border-color: #2ea043;
+      color: #ffffff;
+    }
+
+    .option-btn.correct .opt-sub {
+      color: #8ce0a3;
+    }
+
+    .option-btn.wrong {
+      background-color: #3d1c22;
+      border-color: #da3633;
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .opt-sub {
+      color: #f29b99;
+    }
+
+    .feedback-box {
+      display: none;
+      background-color: #141821;
+      border: 1px solid #2b3345;
+      border-radius: 7px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .feedback-title.ok {
+      color: #3fb950;
+    }
+
+    .feedback-title.err {
+      color: #f85149;
+    }
+
+    .feedback-details {
+      color: #9aa6bf;
+      margin-bottom: 10px;
+    }
+
+    .feedback-details a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    .feedback-details a:hover {
+      text-decoration: underline;
+    }
+
+    .next-btn {
+      background-color: #2f6feb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .next-btn:hover {
+      background-color: #387bfd;
+    }
+
+    .status-box {
+      padding: 36px 16px;
+      text-align: center;
+      color: #9aa6bf;
+      font-size: 14px;
+    }
+
+    .retry-btn {
+      margin-top: 12px;
+      background-color: #222938;
+      color: #e6eaf2;
+      border: 1px solid #354057;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-grid {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .poster-col {
+        min-width: 0;
+        min-height: 240px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="top">
-      <div class="stats">Счёт: <b id="score">0</b> / <b id="total">0</b> · Серия: <b id="streak">0</b></div>
-      <div class="right-top">
-        <span class="badge" id="modeBadge">Загрузка...</span>
-        <button class="mini-btn" id="skipBtn" title="Пропустить вопрос без учёта">Скип</button>
-        <button class="mini-btn danger" id="finishBtn" title="Завершить квиз и посмотреть разбор">Завершить</button>
-        <button class="mini-btn" id="toggleKeyBtn" title="Настроить бесплатный API-ключ">API ключ</button>
+    <div class="header">
+      <div class="title-group">
+        <h1>Аниме-квиз</h1>
+        <div class="subtitle">Пул: 150 стр. Shikimori (TV, Movie, OVA, ONA + связанные)</div>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><span>Раунд:</span><strong id="statRound">1</strong></div>
+        <div class="stat-item"><span>Счёт:</span><strong id="statScore">0</strong></div>
+        <div class="stat-item"><span>Серия:</span><strong id="statStreak">0</strong></div>
       </div>
     </div>
 
-    <div class="key-panel" id="keyPanel">
-      <p>
-        Выбери провайдера для лор-вопросов (<b>OpenRouter</b> или <b>Groq</b>). Ключ хранится в <code>sessionStorage</code>
-        и удаляется при закрытии вкладки. Визуальные раунды берутся из базы Шикимори.
-      </p>
-      <div class="key-row">
-        <select id="providerSelect">
-          <option value="openrouter">OpenRouter (openrouter/free)</option>
-          <option value="groq">Groq (gpt-oss-120b)</option>
-        </select>
-        <input type="password" id="apiKeyInput" placeholder="Вставь API-ключ..." />
-        <button id="saveKeyBtn">Сохранить</button>
+    <div class="controls-bar">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeAnime" onclick="setMode('anime')">По постеру аниме</button>
+        <button class="mode-btn" id="modeChar" onclick="setMode('character')">По персонажу</button>
       </div>
+      <div class="tier-badge" id="tierBadge">Загрузка пула...</div>
     </div>
 
-    <div class="game-screen" id="gameScreen">
-      <div class="question" id="question">Подбираем раунд...</div>
+    <div id="statusBox" class="status-box">Загружаем тайтлы с Shikimori...</div>
 
-      <div class="lore-card" id="loreCard"></div>
-
-      <div class="visual-box" id="visualBox">
-        <div class="loader" id="loader">Тянем данные из Шикимори...</div>
-        <img id="mainImg" alt="" style="display:none" />
+    <div id="quizArea" class="quiz-grid" style="display: none;">
+      <div class="poster-col">
+        <img id="questionImage" src="" alt="Изображение вопроса" />
+        <div class="poster-meta" id="posterMeta"></div>
       </div>
 
-      <div class="options" id="options"></div>
+      <div class="question-col">
+        <div class="prompt-text" id="promptText">Угадай аниме по постеру:</div>
+        <div class="options-list" id="optionsList"></div>
 
-      <div class="footer">
-        <div class="info" id="info"></div>
-        <button class="next-btn" id="nextBtn">Дальше →</button>
-      </div>
-    </div>
-
-    <div class="summary-screen" id="summaryScreen">
-      <div class="summary-hero">
-        <div>
-          <div class="pct-big" id="summaryPct">0%</div>
-          <div class="pct-sub" id="summaryFraction">Правильных ответов: 0 из 0</div>
-        </div>
-        <div class="summary-pills">
-          <div class="pill">Макс. серия: <b id="summaryBestStreak">0</b></div>
-          <div class="pill">Ошибок: <b id="summaryWrongCount">0</b></div>
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-details" id="feedbackDetails"></div>
+          <button class="next-btn" id="nextBtn" onclick="nextRound()">Следующий вопрос →</button>
         </div>
       </div>
-
-      <div class="history-title">Разбор всех ответов</div>
-      <div class="history-list" id="historyList"></div>
-
-      <button class="restart-btn" id="restartBtn">Начать заново</button>
     </div>
   </div>
 
   <script>
-    const SHIKIMORI_GRAPHQL = 'https://shikimori.io/api/graphql';
-    const SHIKIMORI_ORIGIN = 'https://shikimori.io';
-    const SHIKIMORI_UA = 'AnimeHybridQuiz/15.0';
+    const API_BASE = "https://shikimori.io";
+    const PAGE_LIMIT = 15;
+    const MAX_PAGES = 150;
 
-    const ANIME_COOLDOWN_ROUNDS = 10;
-    const LORE_BATCH_SIZE = 5;
-
-    const PROVIDERS = {
-      openrouter: {
-        label: 'OpenRouter',
-        url: 'https://openrouter.ai/api/v1/chat/completions',
-        model: 'openrouter/free'
-      },
-      groq: {
-        label: 'Groq',
-        url: 'https://api.groq.com/openai/v1/chat/completions',
-        model: 'openai/gpt-oss-120b'
-      }
-    };
-
-    const seenChars = new Set();
-    const seenLoreQuestions = new Set();
-    const recentAnimes = new Map();
-    const shikiPageCache = new Map();
-
-    let loreQueue = [];
-    let loreFetchingPromise = null;
-
-    let roundCounter = 0;
-    let score = 0;
-    let total = 0;
-    let streak = 0;
-    let bestStreak = 0;
-    let answerHistory = [];
-    let nextVisualPromise = null;
-    let isFinished = false;
-
-    const VISUAL_TYPES = [
-      'who_is_char',
-      'which_anime',
-      'odd_one_out_anime',
-      'same_anime_buddy',
-      'zoomed_char',
-      'cover_to_anime'
+    // 5 тиров распределения по 150 страницам (20% / 32% / 26% / 15% / 7%)
+    const TIERS = [
+      { name: "Тир 1 · База (стр. 1–16)", minPage: 1, maxPage: 16, weight: 20 },
+      { name: "Тир 2 · Хиты и классика (стр. 17–40)", minPage: 17, maxPage: 40, weight: 32 },
+      { name: "Тир 3 · Крепкие тайтлы (стр. 41–75)", minPage: 41, maxPage: 75, weight: 26 },
+      { name: "Тир 4 · Нишевое (стр. 76–115)", minPage: 76, maxPage: 115, weight: 15 },
+      { name: "Тир 5 · Редкие находки (стр. 116–150)", minPage: 116, maxPage: 150, weight: 7 }
     ];
 
-    const SHIKI_GRAPHQL_QUERY = `
-      query ($page: Int, $limit: Int) {
-        animes(page: $page, limit: $limit, order: popularity) {
-          id
-          name
-          russian
-          poster {
-            originalUrl
-            mainUrl
-          }
-          characterRoles {
-            rolesEn
-            character {
-              id
-              name
-              russian
-              poster {
-                originalUrl
-                mainUrl
-              }
-            }
-          }
-        }
-      }
-    `;
+    // Белый список известных ONA с китайским происхождением, чтобы не резать годноту
+    const WHITELIST_IDS = new Set([
+      44074, // Shiguang Dailiren (Агент времени)
+      49413, // Shiguang Dailiren 2
+      56752, // Shiguang Dailiren: Yingdu Pian
+      39198, // Mo Dao Zu Shi
+      37208, // Quan Zhi Gao Shou
+      41223  // Wu Liuqi
+    ]);
 
-    const ruSessionCache = new Map();
+    // Типичные маркеры китайского 3D-конвейера (дунхуа)
+    const DONGHUA_3D_PATTERNS = [
+      /\bdouluo\b/i, /\bwu dong\b/i, /\bwan jie\b/i, /\byao shen\b/i,
+      /\bxian ni\b/i, /\bfanren xiuxian\b/i, /\btunshi xingkong\b/i,
+      /\bwushen zhuzai\b/i, /\bling jian zun\b/i, /\bdupo cangqiong\b/i,
+      /\bshen yin wangzuo\b/i, /\bjueshi tangmen\b/i, /\bwanmei shijie\b/i,
+      /\byong sheng\b/i, /\bxingchen bian\b/i
+    ];
 
-    async function translateNonRussianRoundStrings(round) {
-      const apiKey = getApiKey();
-      if (!apiKey || !round) return round;
-
-      const candidates = new Set();
-      if (round.anime && !/[а-яёА-ЯЁ]/.test(round.anime)) candidates.add(round.anime);
-      for (const t of (round.usedAnimeTitles || [])) {
-        if (t && !/[а-яёА-ЯЁ]/.test(t)) candidates.add(t);
-      }
-      for (const opt of (round.options || [])) {
-        if (opt && !/[а-яёА-ЯЁ]/.test(opt)) candidates.add(opt);
-      }
-
-      const list = [...candidates];
-      if (list.length === 0) return round;
-
-      const map = new Map();
-      const missing = [];
-      for (const item of list) {
-        if (ruSessionCache.has(item)) map.set(item, ruSessionCache.get(item));
-        else missing.push(item);
-      }
-
-      if (missing.length > 0) {
-        const cfg = PROVIDERS[getProvider()] || PROVIDERS.openrouter;
-        try {
-          const res = await fetchWithTimeout(cfg.url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${apiKey}`
-            },
-            body: JSON.stringify({
-              model: cfg.model,
-              temperature: 0.2,
-              messages: [
-                { role: 'system', content: 'Переводи названия аниме и имена персонажей на русский язык. Отвечай только чистым JSON-массивом строк.' },
-                { role: 'user', content: JSON.stringify(missing) }
-              ]
-            })
-          }, 6000);
-
-          if (res.ok) {
-            const data = await res.json();
-            let raw = data?.choices?.[0]?.message?.content || '';
-            const match = raw.match(/\[[\s\S]*\]/);
-            if (match) raw = match[0];
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length === missing.length) {
-              for (let i = 0; i < missing.length; i++) {
-                const out = String(parsed[i] || '').trim();
-                if (out) {
-                  map.set(missing[i], out);
-                  ruSessionCache.set(missing[i], out);
-                }
-              }
-            }
-          }
-        } catch (_) {}
-      }
-
-      const tr = (val) => map.get(val) || val;
-      const nextAnime = round.anime ? tr(round.anime) : round.anime;
-      const nextTitles = (round.usedAnimeTitles || []).map(tr);
-      const nextOptions = (round.options || []).map(tr);
-      const nextCorrect = tr(round.correct);
-      let nextQuestion = round.question;
-      let nextReveal = round.reveal;
-
-      for (const [src, dst] of map.entries()) {
-        if (nextQuestion && nextQuestion.includes(src)) nextQuestion = nextQuestion.split(src).join(dst);
-        if (nextReveal && nextReveal.includes(src)) nextReveal = nextReveal.split(src).join(dst);
-      }
-
-      return {
-        ...round,
-        anime: nextAnime,
-        usedAnimeTitles: nextTitles,
-        question: nextQuestion,
-        options: nextOptions,
-        correct: nextCorrect,
-        reveal: nextReveal
-      };
-    }
-
-    function normalizeAnimeKey(val) {
-      return String(val || '').trim().toLowerCase();
-    }
-
-    function isAnimeOnCooldown(idOrTitle, upcomingRoundNumber) {
-      const key = normalizeAnimeKey(idOrTitle);
-      if (!key || !recentAnimes.has(key)) return false;
-      const lastRound = recentAnimes.get(key);
-      return (upcomingRoundNumber - lastRound) < ANIME_COOLDOWN_ROUNDS;
-    }
-
-    function getCooldownAnimeNames(upcomingRoundNumber) {
-      const names = [];
-      for (const [key, lastRound] of recentAnimes.entries()) {
-        if ((upcomingRoundNumber - lastRound) < ANIME_COOLDOWN_ROUNDS) {
-          names.push(key);
-        }
-      }
-      return names;
-    }
-
-    function markAnimeUsed(idOrTitle, roundNumber) {
-      const key = normalizeAnimeKey(idOrTitle);
-      if (!key) return;
-      recentAnimes.set(key, roundNumber);
-    }
-
-    function getProvider() {
-      return sessionStorage.getItem('ai_provider') || 'openrouter';
-    }
-
-    function getApiKey() {
-      return sessionStorage.getItem('ai_api_key') || '';
-    }
+    let state = {
+      mode: "anime",
+      round: 1,
+      score: 0,
+      streak: 0,
+      answered: false,
+      pageCache: new Map(),
+      usedAnimeIds: new Set(),
+      usedCharIds: new Set(),
+      preloadedQuestion: null,
+      isLoading: false
+    };
 
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
     function shuffle(arr) {
-      const copy = [...arr];
+      const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -610,723 +408,382 @@
       return copy;
     }
 
-    function resolveShikiUrl(rawUrl) {
-      if (!rawUrl) return '';
-      const s = String(rawUrl).trim();
-      if (!s || s.includes('missing_original') || s.includes('missing_main')) return '';
-      if (s.startsWith('http://') || s.startsWith('https://')) return s;
-      if (s.startsWith('/')) return `${SHIKIMORI_ORIGIN}${s}`;
-      return `${SHIKIMORI_ORIGIN}/${s}`;
+    function pickTier() {
+      const roll = Math.random() * 100;
+      let acc = 0;
+      for (const tier of TIERS) {
+        acc += tier.weight;
+        if (roll < acc) return tier;
+      }
+      return TIERS[TIERS.length - 1];
     }
 
-    function detectRoleLabel(rolesEn = []) {
-      const upper = (rolesEn || []).map(r => String(r).toUpperCase());
-      if (upper.includes('MAIN')) return { code: 'MAIN', label: 'Главный' };
-      return { code: 'SUPPORTING', label: 'Второстепенный' };
+    function isValidImage(imgObj) {
+      if (!imgObj) return false;
+      const url = imgObj.preview || imgObj.original || "";
+      if (!url) return false;
+      if (url.includes("missing_")) return false;
+      return true;
     }
 
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+    function resolveImageUrl(imgObj) {
+      const raw = imgObj.preview || imgObj.original || "";
+      if (!raw) return "";
+      return raw.startsWith("http") ? raw : API_BASE + raw;
+    }
+
+    function isGoodAnime(item) {
+      if (!item || !item.id) return false;
+      if (!isValidImage(item.image)) return false;
+
+      const allowedKinds = ["tv", "movie", "ova", "ona"];
+      if (item.kind && !allowedKinds.includes(item.kind)) return false;
+
+      if (WHITELIST_IDS.has(item.id)) return true;
+
+      const score = parseFloat(item.score || "0");
+      if (score > 0 && score < 6.4) return false;
+
+      const romaji = item.name || "";
+      if (item.kind === "ona") {
+        for (const rx of DONGHUA_3D_PATTERNS) {
+          if (rx.test(romaji)) return false;
+        }
+      }
+
+      return true;
+    }
+
+    function getDisplayTitle(item) {
+      return (item.russian && item.russian.trim()) ? item.russian.trim() : item.name;
+    }
+
+    function getSubTitle(item) {
+      if (item.russian && item.russian.trim() && item.name && item.russian.trim() !== item.name) {
+        return item.name;
+      }
+      return "";
+    }
+
+    function getBaseFranchiseKey(item) {
+      const raw = (item.name || "").toLowerCase();
+      return raw
+        .replace(/:\s.*$/, "")
+        .replace(/\b(season|part|cour|ova|ona|movie|special|2nd|3rd|4th|5th|ii|iii|iv)\b.*$/i, "")
+        .replace(/[^a-z0-9а-яё]+/gi, "")
+        .slice(0, 14);
+    }
+
+    async function fetchJson(url) {
+      const resp = await fetch(url, {
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+      if (!resp.ok) {
+        throw new Error("HTTP " + resp.status);
+      }
+      return await resp.json();
+    }
+
+    async function fetchAnimePage(page) {
+      if (state.pageCache.has(page)) {
+        return state.pageCache.get(page);
+      }
+      const url = `${API_BASE}/api/animes?page=${page}&limit=${PAGE_LIMIT}&order=popularity&kind=tv,movie,ova,ona`;
+      const data = await fetchJson(url);
+      const filtered = Array.isArray(data) ? data.filter(isGoodAnime) : [];
+      state.pageCache.set(page, filtered);
+      return filtered;
+    }
+
+    // Подтягиваем связанный тайтл (сиквел / спин-офф / OVA), чтобы ловить вещи уровня Разблюто
+    async function tryFetchRelatedAnime(seedAnime) {
       try {
-        return await fetch(url, { ...options, signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
+        const relUrl = `${API_BASE}/api/animes/${seedAnime.id}/related`;
+        const relList = await fetchJson(relUrl);
+        if (!Array.isArray(relList) || relList.length === 0) return null;
+
+        const candidates = relList
+          .map(r => r && r.anime)
+          .filter(a => a && isGoodAnime(a) && !state.usedAnimeIds.has(a.id));
+
+        if (candidates.length === 0) return null;
+        return candidates[randInt(0, candidates.length - 1)];
+      } catch (e) {
+        return null;
       }
     }
 
-    function pickDistractorNames(target, pool, count = 3) {
-      const distractors = [];
-      const used = new Set([target.name]);
-      for (const item of shuffle(pool)) {
-        if (!used.has(item.name)) {
-          used.add(item.name);
-          distractors.push(item.name);
-          if (distractors.length === count) break;
-        }
-      }
-      return distractors;
+    async function fetchCharactersForAnime(animeId) {
+      const url = `${API_BASE}/api/animes/${animeId}/roles`;
+      const roles = await fetchJson(url);
+      if (!Array.isArray(roles)) return [];
+
+      return roles
+        .filter(r => r && r.character && isValidImage(r.character.image))
+        .map(r => {
+          const isMain = Array.isArray(r.roles) && r.roles.includes("Main");
+          return {
+            id: r.character.id,
+            name: (r.character.russian && r.character.russian.trim()) ? r.character.russian.trim() : r.character.name,
+            romaji: r.character.name || "",
+            image: resolveImageUrl(r.character.image),
+            isMain
+          };
+        })
+        .sort((a, b) => (b.isMain ? 1 : 0) - (a.isMain ? 1 : 0));
     }
 
-    async function fetchShikimoriRestFallback(page) {
-      const res = await fetchWithTimeout(`${SHIKIMORI_ORIGIN}/api/animes?page=${page}&limit=15&order=popularity`, {}, 6000);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const animes = await res.json();
-      if (!Array.isArray(animes) || animes.length === 0) return [];
+    async function buildQuestion(mode) {
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const tier = pickTier();
+        const page = randInt(tier.minPage, tier.maxPage);
+        let list = await fetchAnimePage(page);
 
-      const picked = shuffle(animes).slice(0, 4);
-      const enriched = [];
-      for (const a of picked) {
-        let characterRoles = [];
-        try {
-          await new Promise(r => setTimeout(r, 150));
-          const rRes = await fetchWithTimeout(`${SHIKIMORI_ORIGIN}/api/animes/${a.id}/roles`, {}, 5000);
-          if (rRes.ok) {
-            const rolesData = await rRes.json();
-            if (Array.isArray(rolesData)) {
-              characterRoles = rolesData
-                .filter(item => item?.character)
-                .slice(0, 10)
-                .map(item => ({
-                  rolesEn: item.roles || [],
-                  character: {
-                    id: item.character.id,
-                    name: item.character.name,
-                    russian: item.character.russian,
-                    poster: {
-                      mainUrl: item.character.image?.original || item.character.image?.preview || '',
-                      originalUrl: item.character.image?.original || ''
-                    }
-                  }
-                }));
-            }
-          }
-        } catch (_) {}
-
-        enriched.push({
-          id: a.id,
-          name: a.name,
-          russian: a.russian,
-          poster: {
-            mainUrl: a.image?.original || a.image?.preview || '',
-            originalUrl: a.image?.original || ''
-          },
-          characterRoles
-        });
-      }
-
-      return enriched;
-    }
-
-    async function fetchShikimoriPool(forcePopularPage = null) {
-      let page = forcePopularPage;
-      if (!page) {
-        const roll = Math.random();
-        if (roll < 0.60) page = randInt(1, 10);
-        else if (roll < 0.88) page = randInt(11, 25);
-        else page = randInt(26, 50);
-      }
-
-      if (shikiPageCache.has(page)) {
-        return shikiPageCache.get(page);
-      }
-
-      let lastErr = null;
-
-      try {
-        const restList = await fetchShikimoriRestFallback(page);
-        if (restList.length > 0) {
-          shikiPageCache.set(page, restList);
-          if (shikiPageCache.size > 24) {
-            const firstKey = shikiPageCache.keys().next().value;
-            shikiPageCache.delete(firstKey);
-          }
-          return restList;
+        if (!list || list.length < 4) {
+          list = await fetchAnimePage(randInt(1, 30));
         }
-      } catch (restErr) {
-        lastErr = restErr;
-      }
+        if (!list || list.length === 0) continue;
 
-      const payloads = [
-        { headers: { 'Content-Type': 'application/json' }, timeout: 6000 },
-        { headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, timeout: 6000 }
-      ];
+        let unused = list.filter(a => !state.usedAnimeIds.has(a.id));
+        if (unused.length === 0) unused = list;
 
-      for (const p of payloads) {
-        try {
-          const res = await fetchWithTimeout(SHIKIMORI_GRAPHQL, {
-            method: 'POST',
-            headers: p.headers,
-            body: JSON.stringify({
-              query: SHIKI_GRAPHQL_QUERY,
-              variables: { page, limit: 25 }
-            })
-          }, p.timeout);
+        let target = unused[randInt(0, unused.length - 1)];
+        let sourceLabel = tier.name;
 
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const json = await res.json();
-          const list = json?.data?.animes || [];
-          if (list.length > 0) {
-            shikiPageCache.set(page, list);
-            if (shikiPageCache.size > 24) {
-              const firstKey = shikiPageCache.keys().next().value;
-              shikiPageCache.delete(firstKey);
-            }
-            return list;
-          }
-        } catch (err) {
-          lastErr = err;
-        }
-      }
-
-      throw lastErr || new Error('Ошибка сети при обращении к Шикимори');
-    }
-
-    async function buildVisualRound(upcomingRoundNumber, popularOnly = false) {
-      const typeOrder = shuffle(VISUAL_TYPES);
-
-      for (let attempt = 0; attempt < 4; attempt++) {
-        const animeList = await fetchShikimoriPool(popularOnly ? 1 : null);
-        const animes = [];
-        const allChars = [];
-
-        const hasApiKey = Boolean(getApiKey());
-
-        for (const anime of animeList) {
-          const rawRuAnime = String(anime?.russian || '').trim();
-          const rawEnAnime = String(anime?.name || '').trim();
-          const hasRuAnime = Boolean(rawRuAnime && /[а-яёА-ЯЁ]/.test(rawRuAnime));
-          if (!hasRuAnime && !hasApiKey) continue;
-          const animeTitle = hasRuAnime ? rawRuAnime : rawEnAnime;
-          if (!animeTitle) continue;
-
-          const posterUrl = resolveShikiUrl(anime?.poster?.mainUrl || anime?.poster?.originalUrl);
-          const charsInAnime = [];
-
-          for (const cr of (anime?.characterRoles || [])) {
-            const c = cr?.character;
-            const rawRuChar = String(c?.russian || '').trim();
-            const rawEnChar = String(c?.name || '').trim();
-            const hasRuChar = Boolean(rawRuChar && /[а-яёА-ЯЁ]/.test(rawRuChar));
-            if (!c?.id || (!hasRuChar && !hasApiKey)) continue;
-            const charName = hasRuChar ? rawRuChar : rawEnChar;
-            const charImg = resolveShikiUrl(c?.poster?.mainUrl || c?.poster?.originalUrl);
-            if (!charName || !charImg) continue;
-
-            const roleInfo = detectRoleLabel(cr?.rolesEn);
-            if (popularOnly && roleInfo.code !== 'MAIN') continue;
-
-            const item = {
-              id: c.id,
-              name: charName,
-              image: charImg,
-              role: roleInfo.code,
-              roleLabel: roleInfo.label,
-              animeId: anime.id,
-              animeTitle
-            };
-            charsInAnime.push(item);
-            if (!seenChars.has(c.id)) allChars.push(item);
-          }
-
-          if (charsInAnime.length > 0) {
-            animes.push({
-              id: anime.id,
-              title: animeTitle,
-              cover: posterUrl || charsInAnime[0].image,
-              chars: charsInAnime
-            });
+        // С вероятностью 20% берём связанный тайтл от популярного/среднего (стр. 1–75)
+        if (tier.maxPage <= 75 && Math.random() < 0.20) {
+          const related = await tryFetchRelatedAnime(target);
+          if (related) {
+            target = related;
+            sourceLabel = `Связанный тайтл · от «${getDisplayTitle(unused[0])}»`;
           }
         }
 
-        const freshChars = allChars.filter(
-          c => !isAnimeOnCooldown(c.animeId, upcomingRoundNumber) && !isAnimeOnCooldown(c.animeTitle, upcomingRoundNumber)
-        );
-        const freshAnimes = animes.filter(
-          a => !isAnimeOnCooldown(a.id, upcomingRoundNumber) && !isAnimeOnCooldown(a.title, upcomingRoundNumber)
-        );
+        // Собираем 3 дистрактора с близкой популярности
+        const distractorPool = [];
+        const neighborPages = [
+          page,
+          Math.max(1, page - randInt(1, 5)),
+          Math.min(MAX_PAGES, page + randInt(1, 5))
+        ];
 
-        if (freshChars.length < 4 || animes.length < 4) continue;
-
-        const qType = popularOnly
-          ? (Math.random() < 0.5 ? 'who_is_char' : 'which_anime')
-          : typeOrder[attempt % typeOrder.length];
-        const target = freshChars[randInt(0, freshChars.length - 1)];
-
-        if (qType === 'who_is_char') {
-          const sameRole = allChars.filter(c => c.id !== target.id && c.name !== target.name && c.role === target.role);
-          const pool = sameRole.length >= 3 ? sameRole : allChars.filter(c => c.id !== target.id && c.name !== target.name);
-          const distractors = pickDistractorNames(target, pool, 3);
-          if (distractors.length < 3) continue;
-
-          seenChars.add(target.id);
-          return {
-            kind: 'visual',
-            usedAnimeIds: [target.animeId],
-            usedAnimeTitles: [target.animeTitle],
-            badge: `Картинка · ${target.roleLabel}`,
-            question: target.role === 'BACKGROUND'
-              ? `Как зовут этого третьестепенного персонажа из «${target.animeTitle}»?`
-              : 'Кто изображён на картинке?',
-            image: target.image,
-            zoomed: false,
-            correct: target.name,
-            options: shuffle([target.name, ...distractors]),
-            reveal: `${target.name} — ${target.animeTitle}`
-          };
-        }
-
-        if (qType === 'which_anime') {
-          const titles = [...new Set(animes.map(a => a.title))].filter(t => t !== target.animeTitle);
-          if (titles.length < 3) continue;
-
-          seenChars.add(target.id);
-          return {
-            kind: 'visual',
-            usedAnimeIds: [target.animeId],
-            usedAnimeTitles: [target.animeTitle],
-            badge: `Тайтл · ${target.roleLabel}`,
-            question: 'В каком аниме появляется этот персонаж?',
-            image: target.image,
-            zoomed: false,
-            correct: target.animeTitle,
-            options: shuffle([target.animeTitle, ...shuffle(titles).slice(0, 3)]),
-            reveal: `${target.name} — ${target.animeTitle}`
-          };
-        }
-
-        if (qType === 'odd_one_out_anime') {
-          const freshHost = freshAnimes.find(a => a.chars.length >= 3);
-          const otherChars = allChars.filter(c => c.animeId !== freshHost?.id);
-          if (!freshHost || otherChars.length === 0) continue;
-
-          const trio = shuffle(freshHost.chars).slice(0, 3);
-          const outlier = otherChars[randInt(0, otherChars.length - 1)];
-
-          return {
-            kind: 'visual',
-            usedAnimeIds: [freshHost.id],
-            usedAnimeTitles: [freshHost.title],
-            badge: 'Найди лишнего',
-            question: `Трое из этих персонажей из «${freshHost.title}». Кто из другого тайтла?`,
-            image: trio[0].image,
-            zoomed: false,
-            correct: outlier.name,
-            options: shuffle([...trio.map(c => c.name), outlier.name]),
-            reveal: `Лишний: ${outlier.name} из «${outlier.animeTitle}»`
-          };
-        }
-
-        if (qType === 'same_anime_buddy') {
-          const hostAnime = animes.find(a => a.id === target.animeId && a.chars.length >= 2);
-          const buddies = hostAnime ? hostAnime.chars.filter(c => c.id !== target.id && c.name !== target.name) : [];
-          const outsiders = allChars.filter(c => c.animeId !== target.animeId);
-          if (buddies.length === 0 || outsiders.length < 3) continue;
-
-          const buddy = buddies[randInt(0, buddies.length - 1)];
-          const fakeThree = shuffle(outsiders).slice(0, 3).map(c => c.name);
-          seenChars.add(target.id);
-
-          return {
-            kind: 'visual',
-            usedAnimeIds: [target.animeId],
-            usedAnimeTitles: [target.animeTitle],
-            badge: 'Из одного тайтла',
-            question: `Кто из этих персонажей из того же аниме, что и «${target.name}»?`,
-            image: target.image,
-            zoomed: false,
-            correct: buddy.name,
-            options: shuffle([buddy.name, ...fakeThree]),
-            reveal: `Оба из «${target.animeTitle}»: ${target.name} и ${buddy.name}`
-          };
-        }
-
-        if (qType === 'zoomed_char') {
-          const pool = allChars.filter(c => c.id !== target.id && c.name !== target.name);
-          const distractors = pickDistractorNames(target, pool, 3);
-          if (distractors.length < 3) continue;
-
-          seenChars.add(target.id);
-          return {
-            kind: 'visual',
-            usedAnimeIds: [target.animeId],
-            usedAnimeTitles: [target.animeTitle],
-            badge: 'Крупный фрагмент',
-            question: 'Узнаешь персонажа по приближённому фрагменту?',
-            image: target.image,
-            zoomed: true,
-            zoomOrigin: `${randInt(25, 75)}% ${randInt(15, 55)}%`,
-            correct: target.name,
-            options: shuffle([target.name, ...distractors]),
-            reveal: `${target.name} — ${target.animeTitle}`
-          };
-        }
-
-        if (qType === 'cover_to_anime') {
-          if (freshAnimes.length === 0) continue;
-          const chosenAnime = freshAnimes[randInt(0, freshAnimes.length - 1)];
-          const otherTitles = [...new Set(animes.map(a => a.title))].filter(t => t !== chosenAnime.title);
-          if (otherTitles.length < 3) continue;
-
-          return {
-            kind: 'visual',
-            usedAnimeIds: [chosenAnime.id],
-            usedAnimeTitles: [chosenAnime.title],
-            badge: 'Постер тайтла',
-            question: 'Какому аниме принадлежит этот постер?',
-            image: chosenAnime.cover,
-            zoomed: false,
-            correct: chosenAnime.title,
-            options: shuffle([chosenAnime.title, ...shuffle(otherTitles).slice(0, 3)]),
-            reveal: chosenAnime.title
-          };
-        }
-      }
-      throw new Error('Не удалось загрузить визуальный раунд из Шикимори.');
-    }
-
-    async function refillLoreBatch(upcomingRoundNumber, popularOnly = false) {
-      const apiKey = getApiKey();
-      if (!apiKey) return;
-      if (loreFetchingPromise) return loreFetchingPromise;
-
-      const cfg = PROVIDERS[getProvider()] || PROVIDERS.openrouter;
-
-      loreFetchingPromise = (async () => {
-        try {
-          const avoidQuestions = [...seenLoreQuestions].slice(-12).join('; ');
-          const blockedAnimes = getCooldownAnimeNames(upcomingRoundNumber).join(', ');
-          const styleHint = popularOnly
-            ? 'Возьми только культовые и широко известные аниме.'
-            : 'Бери в основном известные и довольно известные аниме, без совсем малоизвестных ноунеймов.';
-
-          const prompt = `Сгенерируй ${LORE_BATCH_SIZE} разнообразных вопросов для аниме-квиза на русском языке по содержанию, сюжету, способностям, артефактам и деталям разных аниме. ${styleHint}
-Не используй эти тайтлы (они на кулдауне): ${blockedAnimes || 'нет'}.
-Не повторяй эти формулировки: ${avoidQuestions || 'нет'}.
-Верни СТРОГО валидный JSON-массив из ${LORE_BATCH_SIZE} объектов без markdown и лишнего текста:
-[
-  {
-    "anime": "Точное русское название аниме",
-    "question": "Конкретный вопрос по лору/детали тайтла",
-    "options": ["Вариант 1", "Вариант 2", "Вариант 3", "Вариант 4"],
-    "correct": "Точный текст правильного варианта из options",
-    "explanation": "Короткое пояснение в 1 предложение"
-  }
-]`;
-
-          const res = await fetchWithTimeout(cfg.url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${apiKey}`
-            },
-            body: JSON.stringify({
-              model: cfg.model,
-              temperature: 0.9,
-              messages: [
-                { role: 'system', content: 'Ты генератор точных аниме-квизов. Отвечай только чистым JSON-массивом.' },
-                { role: 'user', content: prompt }
-              ]
-            })
-          }, 10000);
-
-          if (!res.ok) throw new Error(`Ошибка ${cfg.label} API: ${res.status}`);
-          const data = await res.json();
-          let raw = data?.choices?.[0]?.message?.content || '';
-          const match = raw.match(/\[[\s\S]*\]/);
-          if (match) raw = match[0];
-          const parsed = JSON.parse(raw);
-
-          if (Array.isArray(parsed)) {
-            for (const item of parsed) {
-              if (
-                item?.question &&
-                item?.anime &&
-                /[а-яёА-ЯЁ]/.test(String(item.anime)) &&
-                /[а-яёА-ЯЁ]/.test(String(item.question)) &&
-                Array.isArray(item.options) &&
-                item.options.length === 4 &&
-                item.options.includes(item.correct) &&
-                !seenLoreQuestions.has(item.question)
-              ) {
-                loreQueue.push(item);
+        for (const p of neighborPages) {
+          try {
+            const pItems = await fetchAnimePage(p);
+            for (const item of pItems) {
+              if (item.id !== target.id && !distractorPool.some(x => x.id === item.id)) {
+                distractorPool.push(item);
               }
             }
-          }
-        } catch (e) {
-          console.warn('Lore batch failed:', e);
-        } finally {
-          loreFetchingPromise = null;
-        }
-      })();
-
-      return loreFetchingPromise;
-    }
-
-    async function buildLoreRound(upcomingRoundNumber, popularOnly = false) {
-      if (!getApiKey()) return null;
-
-      if (loreQueue.length === 0) {
-        await refillLoreBatch(upcomingRoundNumber, popularOnly);
-      }
-      if (loreQueue.length < 2) {
-        refillLoreBatch(upcomingRoundNumber + 1, false);
-      }
-
-      const cfg = PROVIDERS[getProvider()] || PROVIDERS.openrouter;
-      let idx = loreQueue.findIndex(q => !isAnimeOnCooldown(q.anime, upcomingRoundNumber));
-      if (idx === -1 && loreQueue.length > 0) {
-        idx = 0;
-      }
-      if (idx === -1) return null;
-
-      const [item] = loreQueue.splice(idx, 1);
-      seenLoreQuestions.add(item.question);
-
-      return {
-        kind: 'lore',
-        usedAnimeIds: [],
-        usedAnimeTitles: [item.anime],
-        badge: `Лор тайтла · ${cfg.label}`,
-        anime: item.anime,
-        question: item.question,
-        correct: item.correct,
-        options: shuffle(item.options),
-        reveal: `${item.anime}: ${item.explanation}`
-      };
-    }
-
-    function updateStatsUI() {
-      document.getElementById('score').textContent = score;
-      document.getElementById('total').textContent = total;
-      document.getElementById('streak').textContent = streak;
-    }
-
-    function scheduleNextVisual(currentRound) {
-      const targetRound = getApiKey() ? currentRound + 2 : currentRound + 1;
-      nextVisualPromise = buildVisualRound(targetRound, false).catch(() => null);
-    }
-
-    async function startRound() {
-      if (isFinished) return;
-
-      const visualBox = document.getElementById('visualBox');
-      const loreCard = document.getElementById('loreCard');
-      const imgEl = document.getElementById('mainImg');
-      const loaderEl = document.getElementById('loader');
-      const optionsEl = document.getElementById('options');
-      const infoEl = document.getElementById('info');
-      const nextBtn = document.getElementById('nextBtn');
-      const badgeEl = document.getElementById('modeBadge');
-
-      optionsEl.innerHTML = '';
-      infoEl.textContent = '';
-      nextBtn.classList.remove('show');
-      imgEl.classList.remove('zoomed');
-      imgEl.style.display = 'none';
-
-      roundCounter++;
-      const currentRound = roundCounter;
-      const hasKey = Boolean(getApiKey());
-      const isFirstPopularVisual = currentRound === 1;
-      const isSecondPopularLore = currentRound === 2 && hasKey;
-      const wantsLoreTurn = isSecondPopularLore || (currentRound > 2 && currentRound % 2 === 0 && hasKey);
-
-      if (wantsLoreTurn) {
-        visualBox.classList.add('hidden');
-        loreCard.classList.remove('show');
-        badgeEl.className = 'badge lore';
-        badgeEl.textContent = 'Генерируем вопрос...';
-        document.getElementById('question').textContent = 'Подбираем вопрос по сюжету и деталям...';
-      } else {
-        loreCard.classList.remove('show');
-        visualBox.classList.remove('hidden');
-        badgeEl.className = 'badge';
-        loaderEl.style.display = 'block';
-        loaderEl.textContent = 'Тянем данные из Шикимори...';
-      }
-
-      try {
-        let round = null;
-        if (wantsLoreTurn) {
-          round = await buildLoreRound(currentRound, isSecondPopularLore);
+          } catch (_) {}
+          if (distractorPool.length >= 12) break;
         }
 
-        if (!round) {
-          visualBox.classList.remove('hidden');
-          loreCard.classList.remove('show');
-          badgeEl.className = 'badge';
-          loaderEl.style.display = 'block';
-          loaderEl.textContent = 'Тянем данные из Шикимори...';
-          document.getElementById('question').textContent = 'Подбираем раунд...';
+        if (distractorPool.length < 3) continue;
 
-          round = await (
-            (!isFirstPopularVisual && nextVisualPromise)
-              ? nextVisualPromise
-              : buildVisualRound(currentRound, isFirstPopularVisual)
-          );
-          scheduleNextVisual(currentRound);
-        }
+        const targetKey = getBaseFranchiseKey(target);
+        const distinctFranchise = distractorPool.filter(x => getBaseFranchiseKey(x) !== targetKey);
+        const sourceForWrong = distinctFranchise.length >= 3 ? distinctFranchise : distractorPool;
+        const wrongOptions = shuffle(sourceForWrong).slice(0, 3);
 
-        if (isFinished) return;
+        if (mode === "anime") {
+          const options = shuffle([target, ...wrongOptions]).map(item => ({
+            id: item.id,
+            title: getDisplayTitle(item),
+            subtitle: getSubTitle(item),
+            isCorrect: item.id === target.id
+          }));
 
-        if (getApiKey()) {
-          round = await translateNonRussianRoundStrings(round);
-        }
-        for (const id of (round.usedAnimeIds || [])) markAnimeUsed(id, currentRound);
-        for (const title of (round.usedAnimeTitles || [])) markAnimeUsed(title, currentRound);
-
-        document.getElementById('question').textContent = round.question;
-        badgeEl.textContent = round.badge;
-
-        if (round.kind === 'visual') {
-          imgEl.src = round.image;
-          if (round.zoomed) {
-            imgEl.style.setProperty('--zoom-origin', round.zoomOrigin || '50% 25%');
-            imgEl.classList.add('zoomed');
-          }
-          loaderEl.style.display = 'none';
-          imgEl.style.display = 'block';
-        } else {
-          loreCard.textContent = `Тайтл: ${round.anime}`;
-          loreCard.classList.add('show');
-        }
-
-        round.options.forEach((optText) => {
-          const btn = document.createElement('button');
-          btn.className = 'opt';
-          btn.textContent = optText;
-          btn.onclick = () => {
-            const allBtns = optionsEl.querySelectorAll('button.opt');
-            allBtns.forEach(b => {
-              b.disabled = true;
-              if (b.textContent === round.correct) b.classList.add('correct');
-            });
-
-            imgEl.classList.remove('zoomed');
-
-            total++;
-            const isCorrect = optText === round.correct;
-            if (isCorrect) {
-              score++;
-              streak++;
-              if (streak > bestStreak) bestStreak = streak;
-            } else {
-              btn.classList.add('wrong');
-              streak = 0;
-            }
-
-            answerHistory.push({
-              num: total,
-              badge: round.badge,
-              question: round.question,
-              userAnswer: optText,
-              correctAnswer: round.correct,
-              isCorrect,
-              reveal: round.reveal
-            });
-
-            updateStatsUI();
-            infoEl.textContent = round.reveal;
-            nextBtn.classList.add('show');
+          return {
+            mode: "anime",
+            anime: target,
+            imageUrl: resolveImageUrl(target.image),
+            prompt: "Угадай аниме по постеру:",
+            meta: `${(target.kind || "").toUpperCase()} · Оценка: ${target.score || "—"}`,
+            tierLabel: sourceLabel,
+            options
           };
-          optionsEl.appendChild(btn);
-        });
-      } catch (e) {
-        if (isFinished) return;
-        const msg = String(e?.message || '');
-        if (msg.includes('403')) {
-          loaderEl.textContent = 'Шикимори вернул 403 (защита/VPN/локальный файл). Проверь работу с включённым VPN — сайт может открываться, но API Шикимори иногда режет прямые запросы с локального файла (file://) или без нужных заголовков/CORS.';
-        } else if (msg.includes('Failed to fetch') || msg.includes('aborted') || msg.includes('NetworkError')) {
-          loaderEl.textContent = 'Не удалось достучаться до Шикимори (проверь сеть/VPN или нажми «Дальше» / «Скип»).';
         } else {
-          loaderEl.textContent = `Ошибка загрузки: ${msg || 'сбой сети'}`;
+          // Режим по персонажу
+          const chars = await fetchCharactersForAnime(target.id);
+          const freshChars = chars.filter(c => !state.usedCharIds.has(c.id));
+          const poolChars = freshChars.length > 0 ? freshChars : chars;
+          if (poolChars.length === 0) continue;
+
+          // Берём из топ-6 персонажей тайтла, чтобы не попадались совсем массовки
+          const topSlice = poolChars.slice(0, Math.min(6, poolChars.length));
+          const chosenChar = topSlice[randInt(0, topSlice.length - 1)];
+
+          const options = shuffle([target, ...wrongOptions]).map(item => ({
+            id: item.id,
+            title: getDisplayTitle(item),
+            subtitle: getSubTitle(item),
+            isCorrect: item.id === target.id
+          }));
+
+          return {
+            mode: "character",
+            anime: target,
+            character: chosenChar,
+            imageUrl: chosenChar.image,
+            prompt: "Из какого аниме этот персонаж?",
+            meta: chosenChar.name + (chosenChar.romaji && chosenChar.romaji !== chosenChar.name ? ` (${chosenChar.romaji})` : ""),
+            tierLabel: sourceLabel,
+            options
+          };
         }
-        nextVisualPromise = null;
-        nextBtn.classList.add('show');
       }
+      throw new Error("Не удалось подобрать вопрос из API Shikimori");
+    }
+
+    function renderQuestion(q) {
+      state.answered = false;
+      state.usedAnimeIds.add(q.anime.id);
+      if (q.character) {
+        state.usedCharIds.add(q.character.id);
+      }
+
+      document.getElementById("tierBadge").textContent = q.tierLabel;
+      document.getElementById("promptText").textContent = q.prompt;
+      document.getElementById("posterMeta").textContent = q.meta;
+
+      const img = document.getElementById("questionImage");
+      img.src = q.imageUrl;
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span>${idx + 1}. ${escapeHtml(opt.title)}</span>` +
+          (opt.subtitle ? `<span class="opt-sub">${escapeHtml(opt.subtitle)}</span>` : "");
+        btn.onclick = () => handleAnswer(btn, opt, q);
+        optionsList.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.remove("visible");
+
+      document.getElementById("statusBox").style.display = "none";
+      document.getElementById("quizArea").style.display = "flex";
+    }
+
+    function handleAnswer(clickedBtn, chosenOpt, q) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (q.options[idx].isCorrect) {
+          btn.classList.add("correct");
+        }
+      });
+
+      const fbTitle = document.getElementById("feedbackTitle");
+      if (chosenOpt.isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        fbTitle.textContent = "Верно!";
+        fbTitle.className = "feedback-title ok";
+      } else {
+        clickedBtn.classList.add("wrong");
+        state.streak = 0;
+        fbTitle.textContent = "Неверно";
+        fbTitle.className = "feedback-title err";
+      }
+
+      updateStats();
+
+      const animeUrl = `${API_BASE}${q.anime.url || ("/animes/" + q.anime.id)}`;
+      const title = escapeHtml(getDisplayTitle(q.anime));
+      const sub = getSubTitle(q.anime) ? ` (${escapeHtml(getSubTitle(q.anime))})` : "";
+      const kind = (q.anime.kind || "").toUpperCase();
+      const score = q.anime.score || "—";
+
+      document.getElementById("feedbackDetails").innerHTML =
+        `Ответ: <a href="${animeUrl}" target="_blank" rel="noopener noreferrer">${title}${sub}</a> · ${kind} · Рейтинг: ${score}`;
+
+      document.getElementById("feedbackBox").classList.add("visible");
+    }
+
+    function updateStats() {
+      document.getElementById("statRound").textContent = state.round;
+      document.getElementById("statScore").textContent = state.score;
+      document.getElementById("statStreak").textContent = state.streak;
     }
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function showSummary() {
-      isFinished = true;
-      document.getElementById('gameScreen').classList.add('hidden');
-      document.getElementById('summaryScreen').classList.add('show');
-      document.getElementById('keyPanel').classList.remove('open');
+    async function preloadNext() {
+      try {
+        state.preloadedQuestion = await buildQuestion(state.mode);
+      } catch (_) {
+        state.preloadedQuestion = null;
+      }
+    }
 
-      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-      const wrongCount = total - score;
+    async function loadRound(isFirst = false) {
+      if (state.isLoading) return;
+      state.isLoading = true;
 
-      document.getElementById('summaryPct').textContent = `${pct}%`;
-      document.getElementById('summaryFraction').textContent = `Правильных ответов: ${score} из ${total}`;
-      document.getElementById('summaryBestStreak').textContent = bestStreak;
-      document.getElementById('summaryWrongCount').textContent = wrongCount;
+      if (!isFirst) {
+        state.round += 1;
+        updateStats();
+      }
 
-      const listEl = document.getElementById('historyList');
-      if (answerHistory.length === 0) {
-        listEl.innerHTML = '<div class="info">Ты пока не ответил ни на один вопрос.</div>';
+      if (state.preloadedQuestion && state.preloadedQuestion.mode === state.mode) {
+        const q = state.preloadedQuestion;
+        state.preloadedQuestion = null;
+        renderQuestion(q);
+        state.isLoading = false;
+        preloadNext();
         return;
       }
 
-      listEl.innerHTML = answerHistory.map(item => `
-        <div class="history-item ${item.isCorrect ? '' : 'wrong-item'}">
-          <div class="h-head">
-            <span>#${item.num} · ${escapeHtml(item.badge)}</span>
-            <span class="h-status ${item.isCorrect ? 'ok' : 'bad'}">${item.isCorrect ? 'Верно' : 'Ошибка'}</span>
-          </div>
-          <div class="h-q">${escapeHtml(item.question)}</div>
-          <div class="h-ans">
-            Твой ответ: <span class="${item.isCorrect ? 'user-ok' : 'user-bad'}">${escapeHtml(item.userAnswer)}</span>
-            ${item.isCorrect ? '' : `<br>Правильный ответ: <span class="right-ans">${escapeHtml(item.correctAnswer)}</span>`}
-          </div>
-          ${item.reveal ? `<div class="h-note">${escapeHtml(item.reveal)}</div>` : ''}
-        </div>
-      `).join('');
-    }
+      document.getElementById("quizArea").style.display = "none";
+      const statusBox = document.getElementById("statusBox");
+      statusBox.style.display = "block";
+      statusBox.innerHTML = "Подбираем тайтл с Shikimori...";
 
-    function restartQuiz() {
-      isFinished = false;
-      roundCounter = 0;
-      score = 0;
-      total = 0;
-      streak = 0;
-      bestStreak = 0;
-      answerHistory = [];
-      recentAnimes.clear();
-      updateStatsUI();
-
-      document.getElementById('summaryScreen').classList.remove('show');
-      document.getElementById('gameScreen').classList.remove('hidden');
-
-      scheduleNextVisual(0);
-      if (getApiKey() && loreQueue.length < 2) refillLoreBatch(2, true);
-      startRound();
-    }
-
-    const keyPanel = document.getElementById('keyPanel');
-    const providerSelect = document.getElementById('providerSelect');
-    const apiKeyInput = document.getElementById('apiKeyInput');
-
-    document.getElementById('toggleKeyBtn').onclick = () => {
-      keyPanel.classList.toggle('open');
-      providerSelect.value = getProvider();
-      apiKeyInput.value = getApiKey();
-    };
-
-    document.getElementById('saveKeyBtn').onclick = async () => {
-      const prov = providerSelect.value;
-      const val = apiKeyInput.value.trim();
-      sessionStorage.setItem('ai_provider', prov);
-      keyPanel.classList.remove('open');
-      if (val) {
-        sessionStorage.setItem('ai_api_key', val);
-        loreQueue = [];
-        await refillLoreBatch(roundCounter + 1, roundCounter <= 2);
-      } else {
-        sessionStorage.removeItem('ai_api_key');
-        loreQueue = [];
+      try {
+        const q = await buildQuestion(state.mode);
+        renderQuestion(q);
+        state.isLoading = false;
+        preloadNext();
+      } catch (err) {
+        state.isLoading = false;
+        statusBox.innerHTML = `Ошибка загрузки с Shikimori (${escapeHtml(err.message)}). Проверь доступ к shikimori.io.<br>` +
+          `<button class="retry-btn" onclick="loadRound(${isFirst})">Повторить</button>`;
       }
-    };
+    }
 
-    document.getElementById('skipBtn').onclick = () => {
-      if (!isFinished) startRound();
-    };
-    document.getElementById('nextBtn').onclick = () => {
-      if (!isFinished) startRound();
-    };
-    document.getElementById('finishBtn').onclick = showSummary;
-    document.getElementById('restartBtn').onclick = restartQuiz;
+    function nextRound() {
+      loadRound(false);
+    }
 
-    scheduleNextVisual(0);
-    if (getApiKey()) refillLoreBatch(2, true);
-    startRound();
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.preloadedQuestion = null;
+
+      document.getElementById("modeAnime").classList.toggle("active", newMode === "anime");
+      document.getElementById("modeChar").classList.toggle("active", newMode === "character");
+
+      loadRound(true);
+    }
+
+    // Старт сразу с первого раунда по общей 5-тировой сетке
+    loadRound(true);
   </script>
 </body>
 </html>
