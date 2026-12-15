@@ -938,6 +938,12 @@
       line-height: 1.5;
     }
 
+    .modal-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     .modal-input {
       width: 100%;
       background-color: #0d1118;
@@ -952,6 +958,12 @@
 
     .modal-input:focus {
       border-color: var(--accent);
+    }
+
+    .modal-label {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
     }
 
     .modal-actions {
@@ -1384,8 +1396,8 @@
     <div class="modal-card">
       <h2>Режим лор-вопросов (Groq API)</h2>
       <p>
-        Если указать бесплатный API-ключ Groq (с сайта console.groq.com), игра будет пачками подгружать вопросы по лору популярных аниме (из первых трёх групп) и чередовать их с обычными вопросами по картинкам.<br /><br />
-        Ключ хранится только локально в твоём браузере. Если дневной лимит закончится или ключ не задан — квиз продолжит работу в обычном режиме Shikimori.
+        Если указать ключ Groq (`gsk_...`), игра будет пачками подгружать вопросы по лору популярных аниме (из первых трёх групп) и чередовать их с обычными вопросами по картинкам.<br /><br />
+        Если модель на твоём аккаунте называется иначе — можно задать её вручную или нажать «Найти модель», чтобы опросить `/v1/models` по твоему ключу.
       </p>
       <input
         type="password"
@@ -1394,6 +1406,19 @@
         placeholder="gsk_..."
         autocomplete="off"
       />
+      <div class="modal-label">Модель Groq:</div>
+      <div class="modal-row">
+        <input
+          type="text"
+          id="groqModelInput"
+          class="modal-input"
+          placeholder="например, llama-3.1-8b-instant"
+          autocomplete="off"
+        />
+        <button class="btn-secondary" type="button" onclick="detectGroqModel()" title="Получить доступную модель через /v1/models">
+          Найти модель
+        </button>
+      </div>
       <div class="modal-actions">
         <button class="btn-danger" id="clearGroqBtn" onclick="clearGroqKey()" style="display: none;">Удалить ключ</button>
         <button class="btn-secondary" onclick="closeGroqModal()">Отмена</button>
@@ -1431,15 +1456,14 @@
 
   <script>
     const API_BASE = "https://shikimori.io";
-    const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-    const GROQ_MODELS_CANDIDATES = [
-      "llama-3.1-8b-instant",
-      "gemma2-9b-it",
-      "llama-3.3-70b-versatile"
-    ];
-    let GROQ_MODEL = localStorage.getItem("anime_quiz_groq_model") || GROQ_MODELS_CANDIDATES[0];
+    const GROQ_BASE_URL = "https://api.groq.com/openai/v1";
+    const GROQ_API_URL = `${GROQ_BASE_URL}/chat/completions`;
+    const GROQ_MODELS_URL = `${GROQ_BASE_URL}/models`;
     const GROQ_STORAGE_KEY = "anime_quiz_groq_api_key";
+    const GROQ_MODEL_KEY = "anime_quiz_groq_model";
     const GROQ_BATCH_SIZE = 8;
+
+    let GROQ_MODEL = localStorage.getItem(GROQ_MODEL_KEY) || "llama-3.1-8b-instant";
 
     const PAGE_LIMIT = 15;
     const MAX_PAGES = 150;
@@ -1740,8 +1764,10 @@
     function openGroqModal() {
       const modal = document.getElementById("groqModal");
       const input = document.getElementById("groqKeyInput");
+      const modelInput = document.getElementById("groqModelInput");
       const clearBtn = document.getElementById("clearGroqBtn");
       input.value = state.groqApiKey || "";
+      modelInput.value = GROQ_MODEL || "";
       clearBtn.style.display = state.groqApiKey ? "inline-block" : "none";
       modal.classList.add("open");
       setTimeout(() => input.focus(), 50);
@@ -1751,8 +1777,46 @@
       document.getElementById("groqModal").classList.remove("open");
     }
 
+    // Опрашиваем /v1/models по ключу пользователя, чтобы подставить актуальную модель с его аккаунта
+    async function detectGroqModel() {
+      const keyVal = document.getElementById("groqKeyInput").value.trim() || state.groqApiKey;
+      if (!keyVal) {
+        showToast("Сначала введи ключ", "Укажи gsk_... для проверки доступных моделей");
+        return;
+      }
+      try {
+        const resp = await fetch(GROQ_MODELS_URL, {
+          headers: { "Authorization": `Bearer ${keyVal}` }
+        });
+        if (!resp.ok) {
+          showToast("Не удалось получить список моделей", `HTTP ${resp.status}`);
+          return;
+        }
+        const payload = await resp.json();
+        const models = Array.isArray(payload?.data) ? payload.data.map(m => m.id).filter(Boolean) : [];
+        if (models.length === 0) {
+          showToast("Список моделей пуст", "Введи ID модели вручную");
+          return;
+        }
+        // Предпочитаем быстрые/универсальные chat-модели, не audio/guard/whisper
+        const preferred = models.find(id =>
+          !id.includes("whisper") && !id.includes("guard") && !id.includes("tts") && !id.includes("embed")
+        ) || models[0];
+
+        document.getElementById("groqModelInput").value = preferred;
+        showToast("Модель найдена", preferred);
+      } catch (_) {
+        showToast("Ошибка сети", "Не удалось связаться с api.groq.com");
+      }
+    }
+
     function saveGroqKey() {
       const val = document.getElementById("groqKeyInput").value.trim();
+      const modelVal = document.getElementById("groqModelInput").value.trim();
+      if (modelVal) {
+        GROQ_MODEL = modelVal;
+        localStorage.setItem(GROQ_MODEL_KEY, modelVal);
+      }
       if (!val) {
         clearGroqKey();
         return;
@@ -1764,7 +1828,7 @@
       localStorage.setItem(GROQ_STORAGE_KEY, val);
       updateGroqButtonUI();
       closeGroqModal();
-      showToast("Groq API подключён", "Лор-вопросы будут чередоваться с обычными");
+      showToast("Groq API подключён", `Модель: ${GROQ_MODEL}`);
       refillGroqLoreBatch();
     }
 
@@ -1796,7 +1860,6 @@
         }
       }
 
-      // Если кэш пока почти пустой — догружаем максимум 2 страницы из первых трёх тиров
       if (pool.length < GROQ_BATCH_SIZE) {
         const extraPages = [randInt(1, 20), randInt(21, 55)];
         for (const p of extraPages) {
@@ -1816,7 +1879,7 @@
       return shuffle(pool).slice(0, GROQ_BATCH_SIZE);
     }
 
-    // Подгрузка пачки лор-вопросов через Groq API с автоподбором доступной модели
+    // Подгрузка пачки лор-вопросов через Groq API
     async function refillGroqLoreBatch() {
       if (!isGroqActive() || state.groqFetching) return;
       if (state.groqLoreQueue.length >= 3) return;
@@ -1840,64 +1903,39 @@
           "Верни СТРОГО валидный JSON-объект без лишнего текста формата: " +
           '{"questions":[{"animeId":123,"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
 
-        let resp = null;
-        let data = null;
-        const modelsToTry = [GROQ_MODEL, ...GROQ_MODELS_CANDIDATES.filter(m => m !== GROQ_MODEL)];
+        const resp = await fetch(GROQ_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${state.groqApiKey}`
+          },
+          body: JSON.stringify({
+            model: GROQ_MODEL,
+            temperature: 0.7,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: JSON.stringify(animePromptList) }
+            ]
+          })
+        });
 
-        for (const candidateModel of modelsToTry) {
-          const attemptResp = await fetch(GROQ_API_URL, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${state.groqApiKey}`
-            },
-            body: JSON.stringify({
-              model: candidateModel,
-              temperature: 0.7,
-              response_format: { type: "json_object" },
-              messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: JSON.stringify(animePromptList) }
-              ]
-            })
-          });
-
-          if (attemptResp.ok) {
-            resp = attemptResp;
-            data = await attemptResp.json();
-            GROQ_MODEL = candidateModel;
-            localStorage.setItem("anime_quiz_groq_model", candidateModel);
-            break;
-          }
-
-          let errPayload = null;
-          try {
-            errPayload = await attemptResp.json();
-          } catch (_) {}
-
-          const errCode = errPayload?.error?.code || "";
-          if (attemptResp.status === 400 && errCode === "model_not_found") {
-            continue;
-          }
-
-          resp = attemptResp;
-          break;
-        }
-
-        if (!resp || !resp.ok || !data) {
-          const status = resp ? resp.status : 0;
-          if (status === 401 || status === 403) {
+        if (!resp.ok) {
+          if (resp.status === 401 || resp.status === 403) {
             state.groqStatusState = "invalid";
             updateGroqButtonUI();
             showToast("Неверный ключ Groq API", "Проверь ключ gsk_... в настройках");
-          } else if (status === 429 || status === 402) {
+          } else if (resp.status === 429 || resp.status === 402) {
             state.groqStatusState = "limit";
             updateGroqButtonUI();
             showToast("Дневной лимит Groq исчерпан", "Продолжаем в обычном режиме с картинками");
+          } else if (resp.status === 400) {
+            showToast(`Модель ${GROQ_MODEL} недоступна`, "Укажи модель в настройках Groq API");
           }
           return;
         }
 
+        const data = await resp.json();
         const rawContent = data?.choices?.[0]?.message?.content || "";
         const cleanJson = rawContent.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
         const parsed = JSON.parse(cleanJson);
@@ -1962,7 +2000,6 @@
         return;
       }
 
-      // 50% общий шанс появления подсказки в новом раунде
       if (Math.random() < 0.5) {
         const chosen = available[randInt(0, available.length - 1)];
         state.activeClueId = chosen.id;
@@ -2780,13 +2817,11 @@
       }
       updateFooterClue();
 
-      // Если подключён Groq API — пополняем пачку в фоне при малом остатке
-      if (isGroqActive() && state.groqLoreQueue.length <= 2) {
+      if (isGrokActive() && state.groqLoreQueue.length <= 2) {
         refillGroqLoreBatch();
       }
 
-      // Чередование: если сейчас очередь лор-вопроса и пачка не пуста — берём из неё
-      if (isGroqActive() && state.nextShouldBeLore && state.groqLoreQueue.length > 0) {
+      if (isGrokActive() && state.nextShouldBeLore && state.groqLoreQueue.length > 0) {
         const loreQ = state.groqLoreQueue.shift();
         state.nextShouldBeLore = false;
         renderQuestion(loreQ);
@@ -2797,7 +2832,7 @@
         return;
       }
 
-      if (isGroqActive() && state.groqLoreQueue.length > 0) {
+      if (isGrokActive() && state.groqLoreQueue.length > 0) {
         state.nextShouldBeLore = true;
       }
 
@@ -2853,7 +2888,6 @@
         return;
       }
 
-      // Проверка последовательности кода Конами
       const expectedKey = KONAMI_SEQUENCE[state.konamiProgress];
       const pressedNorm = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       if (pressedNorm === expectedKey) {
@@ -2879,7 +2913,6 @@
         state.konamiProgress = (pressedNorm === KONAMI_SEQUENCE[0]) ? 1 : 0;
       }
 
-      // Собираем буквенно-цифровой буфер для тем и пасхалок (игнорируем пробелы и регистр)
       if (e.key.length === 1 && /[a-zA-Zа-яА-ЯёЁ0-9]/.test(e.key)) {
         state.keyBuffer = (state.keyBuffer + e.key.toLowerCase()).slice(-24);
 
