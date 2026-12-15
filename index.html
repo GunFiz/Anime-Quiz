@@ -1426,14 +1426,14 @@
 
     function playEurobeat() {
       if (!eurobeatAudio) {
-        eurobeatAudio = new Audio("./audio/gas_gas_gas.mp3");
+        eurobeatAudio = new Audio("./audio/gas_gas_gas.ogg");
         eurobeatAudio.volume = 0.35;
         eurobeatAudio.addEventListener("ended", () => {
           document.getElementById("audioStopBtn").classList.remove("visible");
         });
         eurobeatAudio.addEventListener("error", () => {
           document.getElementById("audioStopBtn").classList.remove("visible");
-          showToast("Аудио не найдено", "Положи файл audio/gas_gas_gas.mp3");
+          showToast("Аудио не найдено", "Положи файл audio/gas_gas_gas.ogg");
         });
       }
       eurobeatAudio.currentTime = 0;
