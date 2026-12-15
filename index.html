@@ -1432,7 +1432,12 @@
   <script>
     const API_BASE = "https://shikimori.io";
     const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-    const GROQ_MODEL = "llama-3.3-70b-versatile";
+    const GROQ_MODELS_CANDIDATES = [
+      "llama-3.1-8b-instant",
+      "gemma2-9b-it",
+      "llama-3.3-70b-versatile"
+    ];
+    let GROQ_MODEL = localStorage.getItem("anime_quiz_groq_model") || GROQ_MODELS_CANDIDATES[0];
     const GROQ_STORAGE_KEY = "anime_quiz_groq_api_key";
     const GROQ_BATCH_SIZE = 8;
 
@@ -1811,7 +1816,7 @@
       return shuffle(pool).slice(0, GROQ_BATCH_SIZE);
     }
 
-    // Подгрузка пачки лор-вопросов через Groq API
+    // Подгрузка пачки лор-вопросов через Groq API с автоподбором доступной модели
     async function refillGroqLoreBatch() {
       if (!isGroqActive() || state.groqFetching) return;
       if (state.groqLoreQueue.length >= 3) return;
@@ -1835,29 +1840,57 @@
           "Верни СТРОГО валидный JSON-объект без лишнего текста формата: " +
           '{"questions":[{"animeId":123,"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
 
-        const resp = await fetch(GROQ_API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${state.groqApiKey}`
-          },
-          body: JSON.stringify({
-            model: GROQ_MODEL,
-            temperature: 0.7,
-            response_format: { type: "json_object" },
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: JSON.stringify(animePromptList) }
-            ]
-          })
-        });
+        let resp = null;
+        let data = null;
+        const modelsToTry = [GROQ_MODEL, ...GROQ_MODELS_CANDIDATES.filter(m => m !== GROQ_MODEL)];
 
-        if (!resp.ok) {
-          if (resp.status === 401 || resp.status === 403) {
+        for (const candidateModel of modelsToTry) {
+          const attemptResp = await fetch(GROQ_API_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${state.groqApiKey}`
+            },
+            body: JSON.stringify({
+              model: candidateModel,
+              temperature: 0.7,
+              response_format: { type: "json_object" },
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: JSON.stringify(animePromptList) }
+              ]
+            })
+          });
+
+          if (attemptResp.ok) {
+            resp = attemptResp;
+            data = await attemptResp.json();
+            GROQ_MODEL = candidateModel;
+            localStorage.setItem("anime_quiz_groq_model", candidateModel);
+            break;
+          }
+
+          let errPayload = null;
+          try {
+            errPayload = await attemptResp.json();
+          } catch (_) {}
+
+          const errCode = errPayload?.error?.code || "";
+          if (attemptResp.status === 400 && errCode === "model_not_found") {
+            continue;
+          }
+
+          resp = attemptResp;
+          break;
+        }
+
+        if (!resp || !resp.ok || !data) {
+          const status = resp ? resp.status : 0;
+          if (status === 401 || status === 403) {
             state.groqStatusState = "invalid";
             updateGroqButtonUI();
             showToast("Неверный ключ Groq API", "Проверь ключ gsk_... в настройках");
-          } else if (resp.status === 429 || resp.status === 402) {
+          } else if (status === 429 || status === 402) {
             state.groqStatusState = "limit";
             updateGroqButtonUI();
             showToast("Дневной лимит Groq исчерпан", "Продолжаем в обычном режиме с картинками");
@@ -1865,7 +1898,6 @@
           return;
         }
 
-        const data = await resp.json();
         const rawContent = data?.choices?.[0]?.message?.content || "";
         const cleanJson = rawContent.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
         const parsed = JSON.parse(cleanJson);
@@ -2765,9 +2797,7 @@
         return;
       }
 
-      if (isGroqActive() && state.grokLoreQueue?.length > 0) {
-        state.nextShouldBeLore = true;
-      } else if (isGroqActive() && state.groqLoreQueue.length > 0) {
+      if (isGroqActive() && state.groqLoreQueue.length > 0) {
         state.nextShouldBeLore = true;
       }
 
