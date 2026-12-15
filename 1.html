@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Quiz (Larp edition для Ростика)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-color: #0d1017;
+      --bg-overlay: radial-gradient(circle at 18% 18%, rgba(88, 101, 242, 0.16) 0%, transparent 46%),
+                    radial-gradient(circle at 84% 82%, rgba(235, 87, 130, 0.12) 0%, transparent 48%);
+      --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23252e42' stroke-width='1' stroke-opacity='0.6'%3E%3Ccircle cx='0' cy='40' r='38'/%3E%3Ccircle cx='0' cy='40' r='28'/%3E%3Ccircle cx='0' cy='40' r='18'/%3E%3Ccircle cx='80' cy='40' r='38'/%3E%3Ccircle cx='80' cy='40' r='28'/%3E%3Ccircle cx='80' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='0' r='38'/%3E%3Ccircle cx='40' cy='0' r='28'/%3E%3Ccircle cx='40' cy='0' r='18'/%3E%3C/g%3E%3C/svg%3E");
+      --card-bg: rgba(22, 27, 38, 0.90);
+      --card-border: #2b354b;
+      --card-top: #5865f2;
+      --card-radius: 14px;
+      --card-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      --divider: #263045;
+      --text-main: #edf1f8;
+      --text-title: #ffffff;
+      --text-muted: #8b98b3;
+      --accent: #5865f2;
+      --accent-hover: #6875f5;
+      --dot-color: #eb5782;
+      --stat-bg: rgba(16, 20, 29, 0.85);
+      --opt-bg: #1e2534;
+      --opt-border: #2d374d;
+      --opt-radius: 9px;
+      --fb-bg: #111520;
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--text-main);
+      background-color: var(--bg-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      line-height: 1.45;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--bg-color);
+      background-image: var(--bg-overlay), var(--bg-pattern);
+      background-size: auto, auto;
+      background-position: center;
+      pointer-events: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 900px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--card-top);
+      border-radius: var(--card-radius);
+      padding: 24px 26px;
+      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    @supports (backdrop-filter: blur(3px)) {
+      .app {
+        backdrop-filter: blur(3px) saturate(120%);
+        -webkit-backdrop-filter: blur(3px) saturate(120%);
+      }
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--dot-color);
+      box-shadow: 0 0 10px var(--dot-color);
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--text-title);
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .stat-item {
+      background-color: var(--stat-bg);
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-item span {
+      color: var(--text-muted);
+    }
+
+    .stat-item strong {
+      color: var(--text-title);
+      font-size: 14px;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quiz-grid {
+      display: flex;
+      gap: 26px;
+      align-items: flex-start;
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+
+    .poster-col {
+      flex: 0 0 225px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .poster-col img {
+      display: block;
+      width: 225px;
+      height: 318px;
+      object-fit: cover;
+      border-radius: var(--opt-radius);
+      border: 1px solid var(--divider);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      background-color: #10141d;
+      transition: opacity 0.2s ease;
+    }
+
+    .question-col {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 318px;
+      gap: 18px;
+    }
+
+    .question-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prompt-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-title);
+    }
+
+    .memo-box {
+      background-color: var(--opt-bg);
+      border: 1px solid var(--opt-border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--opt-radius);
+      padding: 16px 18px;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .memo-box span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .next-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--opt-radius);
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, transform 0.08s ease;
+    }
+
+    .next-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .next-btn:active {
+      transform: translateY(1px);
+    }
+
+    .final-box {
+      display: none;
+      padding: 44px 24px;
+      text-align: center;
+      background-color: var(--fb-bg);
+      border: 1px solid var(--divider);
+      border-radius: var(--opt-radius);
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+
+    .final-box.visible {
+      display: block;
+    }
+
+    .final-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-title);
+      line-height: 1.6;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .final-quote {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background-color: var(--opt-bg);
+      border: 1px solid var(--opt-border);
+      color: #fde047;
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .app {
+        padding: 18px;
+      }
+      .quiz-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .poster-col {
+        flex: none;
+      }
+      .question-col {
+        width: 100%;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Anime Quiz (Larp edition для Ростика)</h1>
+      </div>
+      <div class="stats" id="statsBar">
+        <div class="stat-item"><span>Вопрос:</span><strong id="statProgress">1 / 3</strong></div>
+      </div>
+    </div>
+
+    <div id="quizArea" class="quiz-grid">
+      <div class="poster-col">
+        <img id="questionImage" src="" alt="Персонаж" />
+      </div>
+
+      <div class="question-col">
+        <div class="question-body">
+          <div class="prompt-text">Кто это?</div>
+          <div class="memo-box">
+            Пока что отвечать не надо, просто запомни.
+            <span>Никаких вариантов выбора — только зрительная память.</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="next-btn" id="nextBtn" onclick="nextStep()">Далее →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="finalBox" class="final-box">
+      <div class="final-text">
+        Теперь запиши все ответы на листике и сдай преподавателю со словами<br />
+        <span class="final-quote">«вот мой отчёт по учебной практике»</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://shikimori.io";
+
+    // Заранее прописанные 3 персонажа по ID в базе Shikimori (картинки тянутся напрямую с Shikimori)
+    const QUESTIONS = [
+      {
+        characterId: 193065, // Рё Ямада (Bocchi the Rock!)
+        fallbackImg: "https://shikimori.io/system/characters/original/193065.jpg"
+      },
+      {
+        characterId: 215810, // Дэвид Мартинес (Cyberpunk: Edgerunners)
+        fallbackImg: "https://shikimori.io/system/characters/original/215810.jpg"
+      },
+      {
+        characterId: 19566, // Мио Акияма (K-On!)
+        fallbackImg: "https://shikimori.io/system/characters/original/19566.jpg"
+      }
+    ];
+
+    let currentIndex = 0;
+    const imageCache = new Map();
+
+    async function resolveCharacterImage(item) {
+      if (imageCache.has(item.characterId)) {
+        return imageCache.get(item.characterId);
+      }
+      try {
+        const resp = await fetch(`${API_BASE}/api/characters/${item.characterId}`, {
+          headers: { "Accept": "application/json" }
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          const raw = data && data.image && (data.image.original || data.image.preview);
+          if (raw) {
+            const fullUrl = raw.startsWith("http") ? raw : API_BASE + raw;
+            imageCache.set(item.characterId, fullUrl);
+            return fullUrl;
+          }
+        }
+      } catch (_) {}
+
+      imageCache.set(item.characterId, item.fallbackImg);
+      return item.fallbackImg;
+    }
+
+    async function renderStep() {
+      const item = QUESTIONS[currentIndex];
+      document.getElementById("statProgress").textContent = `${currentIndex + 1} / ${QUESTIONS.length}`;
+
+      const img = document.getElementById("questionImage");
+      img.style.opacity = "0.35";
+      img.onload = () => { img.style.opacity = "1"; };
+      img.onerror = () => {
+        if (img.src !== item.fallbackImg) {
+          img.src = item.fallbackImg;
+        }
+      };
+
+      const url = await resolveCharacterImage(item);
+      img.src = url;
+
+      const quizArea = document.getElementById("quizArea");
+      quizArea.style.display = "none";
+      void quizArea.offsetWidth;
+      quizArea.style.display = "flex";
+    }
+
+    function nextStep() {
+      currentIndex += 1;
+      if (currentIndex < QUESTIONS.length) {
+        renderStep();
+      } else {
+        document.getElementById("quizArea").style.display = "none";
+        document.getElementById("statsBar").style.display = "none";
+        document.getElementById("finalBox").classList.add("visible");
+      }
+    }
+
+    // Предзагрузка картинок для всех трёх вопросов
+    QUESTIONS.forEach(q => resolveCharacterImage(q));
+    renderStep();
+  </script>
+</body>
+</html>
