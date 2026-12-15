@@ -2488,15 +2488,12 @@
     }
 
     function triggerReze() {
-      openEggStage(`
-        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-          <img src="./assets/reze.gif?t=${Date.now()}" alt="Reze" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
-          <div style="font-size:17px;font-weight:600;color:#fda4af;">
-            «Дендзи, если честно, я ни дня не ходила в школу»
-          </div>
-        </div>
-      `, 5000, true);
-    }
+  openEggStage(`
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <img src="./assets/reze.gif?t=${Date.now()}" alt="Reze" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+    </div>
+  `, 5000, true);
+}
 
     function triggerGriffit() {
       markSecretFound("griffit");
@@ -2592,14 +2589,13 @@
     }
 
     function triggerKon() {
-      markSecretFound("kon");
-      openEggStage(`
-        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
-          <img src="./assets/kon.gif?t=${Date.now()}" alt="K-On!" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
-          <div style="font-size:18px;font-weight:700;color:#fef3c7;">Чай после занятий?</div>
-        </div>
-      `, 5000, true);
-    }
+  markSecretFound("kon");
+  openEggStage(`
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <img src="./assets/kon.gif?t=${Date.now()}" alt="K-On!" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+    </div>
+  `, 5000, true);
+}
 
     function triggerBeck() {
       markSecretFound("beck");
