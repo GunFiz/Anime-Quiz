@@ -16,7 +16,7 @@
       --bg-overlay: radial-gradient(circle at 18% 18%, rgba(88, 101, 242, 0.16) 0%, transparent 46%),
                     radial-gradient(circle at 84% 82%, rgba(235, 87, 130, 0.12) 0%, transparent 48%);
       --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23252e42' stroke-width='1' stroke-opacity='0.6'%3E%3Ccircle cx='0' cy='40' r='38'/%3E%3Ccircle cx='0' cy='40' r='28'/%3E%3Ccircle cx='0' cy='40' r='18'/%3E%3Ccircle cx='80' cy='40' r='38'/%3E%3Ccircle cx='80' cy='40' r='28'/%3E%3Ccircle cx='80' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='0' r='38'/%3E%3Ccircle cx='40' cy='0' r='28'/%3E%3Ccircle cx='40' cy='0' r='18'/%3E%3C/g%3E%3C/svg%3E");
-      --card-bg: rgba(22, 27, 38, 0.90);
+      --card-bg: rgba(22, 27, 38, 0.88);
       --card-border: #2b354b;
       --card-top: #5865f2;
       --card-radius: 14px;
@@ -24,18 +24,18 @@
       --divider: #263045;
       --text-main: #edf1f8;
       --text-title: #ffffff;
-      --text-muted: #8b98b3;
+      --text-muted: #94a3b8;
       --accent: #5865f2;
       --accent-hover: #6875f5;
       --dot-color: #eb5782;
-      --stat-bg: rgba(16, 20, 29, 0.85);
-      --opt-bg: #1e2534;
-      --opt-hover: #252e42;
+      --stat-bg: rgba(16, 20, 29, 0.82);
+      --opt-bg: rgba(30, 37, 52, 0.85);
+      --opt-hover: rgba(42, 52, 74, 0.92);
       --opt-border: #2d374d;
       --opt-radius: 9px;
       --num-bg: #131823;
       --num-radius: 6px;
-      --fb-bg: #111520;
+      --fb-bg: rgba(17, 21, 32, 0.88);
       --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -49,15 +49,18 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       padding: 20px;
       line-height: 1.45;
       position: relative;
       overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.25s ease;
+      transition: background-color 0.35s ease, color 0.25s ease, transform 0.35s ease;
     }
 
-    /* Фоновый слой для кастомных изображений и градиентов */
+    body.flipped-180 {
+      transform: rotate(180deg);
+    }
+
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -66,7 +69,7 @@
       background-image: var(--bg-overlay), var(--bg-pattern);
       background-size: auto, auto;
       background-position: center;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, background-image 0.35s ease;
       pointer-events: none;
     }
 
@@ -91,7 +94,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: transparent;
+      background: radial-gradient(circle at center, rgba(8, 10, 15, 0.05) 0%, rgba(8, 10, 15, 0.38) 100%);
       opacity: 0;
       transition: opacity 0.35s ease;
     }
@@ -100,281 +103,372 @@
       opacity: 1;
     }
 
-    /* --- ТЕМЫ (Crystal Glassmorphism) --- */
-
-    /* 1. JoJo (ko no dio da / za warudo) */
+    /* --- ТЕМЫ ПОД КОНКРЕТНЫЕ .webp АРТЫ --- */
     body[data-theme="jojo"] {
-      --bg-color: #160a24;
-      --card-bg: rgba(20, 10, 36, 0.08);
+      --bg-color: #160921;
+      --bg-overlay: radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.22), transparent 52%), radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.22), transparent 52%);
+      --card-bg: rgba(24, 10, 36, 0.22);
+      --card-border: rgba(232, 121, 249, 0.82);
+      --card-top: #e879f9;
+      --card-radius: 8px;
+      --card-shadow: 6px 6px 0px rgba(192, 38, 211, 0.35), 0 20px 50px rgba(0, 0, 0, 0.42);
+      --divider: rgba(232, 121, 249, 0.38);
+      --text-title: #f5d0fe;
+      --accent: #c026d3;
+      --accent-hover: #d946ef;
+      --dot-color: #e879f9;
+      --stat-bg: rgba(22, 9, 34, 0.32);
+      --opt-bg: rgba(28, 12, 42, 0.28);
+      --opt-hover: rgba(88, 28, 135, 0.58);
+      --opt-border: rgba(232, 121, 249, 0.48);
+      --num-bg: rgba(112, 26, 117, 0.75);
+      --fb-bg: rgba(20, 8, 32, 0.55);
+    }
+
+    body[data-theme="misato"] {
+      --bg-color: #15172b;
+      --bg-overlay: radial-gradient(circle at 75% 45%, rgba(251, 146, 60, 0.22), transparent 50%), radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.22), transparent 52%);
+      --card-bg: rgba(21, 24, 46, 0.26);
+      --card-border: rgba(251, 146, 60, 0.82);
+      --card-top: #fb923c;
+      --card-radius: 10px;
+      --divider: rgba(251, 146, 60, 0.38);
+      --text-title: #fed7aa;
+      --accent: #ea580c;
+      --accent-hover: #f97316;
+      --dot-color: #fb923c;
+      --stat-bg: rgba(19, 22, 42, 0.35);
+      --opt-bg: rgba(24, 28, 52, 0.30);
+      --opt-hover: rgba(49, 46, 129, 0.56);
+      --opt-border: rgba(251, 146, 60, 0.48);
+      --num-bg: rgba(154, 52, 18, 0.72);
+      --fb-bg: rgba(17, 20, 38, 0.58);
+    }
+
+    body[data-theme="eva"] {
+      --bg-color: #121318;
+      --bg-overlay: radial-gradient(circle at 35% 40%, rgba(239, 68, 68, 0.22), transparent 52%);
+      --card-bg: rgba(16, 17, 22, 0.20);
+      --card-border: rgba(248, 113, 113, 0.82);
+      --card-top: #ef4444;
+      --card-radius: 4px;
+      --divider: rgba(248, 113, 113, 0.40);
+      --text-title: #fecaca;
+      --accent: #dc2626;
+      --accent-hover: #ef4444;
+      --dot-color: #ef4444;
+      --stat-bg: rgba(14, 15, 20, 0.30);
+      --opt-bg: rgba(20, 21, 28, 0.25);
+      --opt-hover: rgba(69, 10, 10, 0.58);
+      --opt-border: rgba(248, 113, 113, 0.48);
+      --num-bg: rgba(127, 29, 29, 0.72);
+      --fb-bg: rgba(14, 15, 20, 0.55);
+    }
+
+    body[data-theme="umamusume"] {
+      --bg-color: #0b2218;
+      --bg-overlay: radial-gradient(circle at 30% 75%, rgba(34, 197, 94, 0.24), transparent 52%), radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.22), transparent 52%);
+      --card-bg: rgba(10, 28, 21, 0.38);
       --card-border: rgba(250, 204, 21, 0.85);
       --card-top: #facc15;
-      --card-radius: 6px;
-      --card-shadow: 8px 8px 0px rgba(234, 179, 8, 0.38), 0 20px 50px rgba(0, 0, 0, 0.35);
-      --divider: rgba(250, 204, 21, 0.42);
-      --text-main: #ffffff;
-      --text-title: #fde047;
-      --text-muted: #f5ebff;
-      --accent: #d946ef;
-      --accent-hover: #e879f9;
+      --card-radius: 16px;
+      --divider: rgba(74, 222, 128, 0.42);
+      --text-title: #fef08a;
+      --accent: #16a34a;
+      --accent-hover: #22c55e;
       --dot-color: #facc15;
-      --stat-bg: rgba(20, 8, 36, 0.16);
-      --opt-bg: rgba(22, 10, 40, 0.15);
-      --opt-hover: rgba(62, 26, 102, 0.48);
-      --opt-border: rgba(250, 204, 21, 0.55);
-      --opt-radius: 5px;
-      --num-bg: #eab308;
-      --num-radius: 2px;
-      --fb-bg: rgba(20, 9, 36, 0.42);
-    }
-    body[data-theme="jojo"] .opt-num {
-      color: #160a24;
-      transform: rotate(45deg);
-      border-color: #fef08a;
-    }
-    body[data-theme="jojo"] .opt-num span {
-      display: inline-block;
-      transform: rotate(-45deg);
+      --stat-bg: rgba(9, 24, 18, 0.46);
+      --opt-bg: rgba(12, 33, 25, 0.42);
+      --opt-hover: rgba(21, 128, 61, 0.58);
+      --opt-border: rgba(250, 204, 21, 0.50);
+      --num-bg: rgba(20, 83, 45, 0.78);
+      --fb-bg: rgba(9, 24, 18, 0.65);
     }
 
-    /* 2. Evangelion / NERV (nerv / shiji / asuka) */
-    body[data-theme="eva"] {
-      --bg-color: #111317;
-      --card-bg: rgba(14, 17, 22, 0.08);
-      --card-border: rgba(225, 29, 72, 0.85);
-      --card-top: #f97316;
-      --card-radius: 4px;
-      --card-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35), 0 20px 50px rgba(0, 0, 0, 0.38);
-      --divider: rgba(225, 29, 72, 0.45);
-      --text-main: #ffffff;
-      --text-title: #fb923c;
-      --text-muted: #f1f5f9;
-      --accent: #e11d48;
-      --accent-hover: #f43f5e;
-      --dot-color: #f97316;
-      --stat-bg: rgba(12, 14, 18, 0.18);
-      --opt-bg: rgba(16, 20, 28, 0.15);
-      --opt-hover: rgba(48, 22, 30, 0.48);
-      --opt-border: rgba(249, 115, 22, 0.52);
-      --opt-radius: 3px;
-      --num-bg: rgba(34, 14, 20, 0.65);
-      --num-radius: 2px;
-      --fb-bg: rgba(12, 14, 18, 0.42);
-    }
-    body[data-theme="eva"] .stat-item strong,
-    body[data-theme="eva"] .opt-num {
-      font-family: var(--font-mono);
-    }
-    body[data-theme="eva"] .app {
-      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    body[data-theme="uma_ch"] {
+      --bg-color: #161829;
+      --bg-overlay: radial-gradient(circle at 50% 45%, rgba(244, 114, 182, 0.18), transparent 55%), radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.18), transparent 50%);
+      --card-bg: rgba(20, 22, 38, 0.30);
+      --card-border: rgba(244, 114, 182, 0.80);
+      --card-top: #f472b6;
+      --card-radius: 14px;
+      --divider: rgba(244, 114, 182, 0.38);
+      --text-title: #fbcfe8;
+      --accent: #db2777;
+      --accent-hover: #ec4899;
+      --dot-color: #f472b6;
+      --stat-bg: rgba(18, 20, 34, 0.38);
+      --opt-bg: rgba(24, 26, 44, 0.34);
+      --opt-hover: rgba(131, 24, 67, 0.55);
+      --opt-border: rgba(244, 114, 182, 0.48);
+      --num-bg: rgba(157, 23, 77, 0.74);
+      --fb-bg: rgba(16, 18, 30, 0.60);
     }
 
-    /* 3. Umamusume (umamusume / mambo / agnes) */
-    body[data-theme="umamusume"] {
-      --bg-color: #0e241b;
-      --card-bg: rgba(10, 28, 22, 0.11);
-      --card-border: rgba(52, 211, 153, 0.85);
-      --card-top: #fbbf24;
-      --card-radius: 18px;
-      --card-shadow: 0 20px 50px rgba(4, 20, 14, 0.38);
-      --divider: rgba(52, 211, 153, 0.42);
-      --text-main: #ffffff;
-      --text-title: #ffffff;
-      --text-muted: #ecfdf5;
-      --accent: #10b981;
-      --accent-hover: #34d399;
-      --dot-color: #fbbf24;
-      --stat-bg: rgba(10, 26, 21, 0.20);
-      --opt-bg: rgba(12, 32, 26, 0.18);
-      --opt-hover: rgba(24, 62, 50, 0.52);
-      --opt-border: rgba(251, 191, 36, 0.55);
-      --opt-radius: 12px;
-      --num-bg: rgba(6, 78, 59, 0.70);
-      --num-radius: 50%;
-      --fb-bg: rgba(10, 25, 20, 0.44);
-    }
-
-    /* 4. Cowboy Bebop (bang / space cowboy / bebop) */
     body[data-theme="bebop"] {
-      --bg-color: #0b0d14;
-      --card-bg: rgba(12, 16, 26, 0.08);
-      --card-border: rgba(245, 158, 11, 0.85);
-      --card-top: #dc2626;
+      --bg-color: #121324;
+      --bg-overlay: radial-gradient(circle at 65% 20%, rgba(251, 146, 60, 0.25), transparent 50%), radial-gradient(circle at 25% 75%, rgba(99, 102, 241, 0.22), transparent 52%);
+      --card-bg: rgba(18, 20, 38, 0.24);
+      --card-border: rgba(251, 146, 60, 0.84);
+      --card-top: #f97316;
       --card-radius: 8px;
-      --card-shadow: -6px 6px 0px rgba(220, 38, 38, 0.38), 0 20px 50px rgba(0, 0, 0, 0.38);
-      --divider: rgba(245, 158, 11, 0.42);
-      --text-main: #ffffff;
-      --text-title: #fbbf24;
-      --text-muted: #f8fafc;
-      --accent: #d97706;
-      --accent-hover: #f59e0b;
-      --dot-color: #dc2626;
-      --stat-bg: rgba(16, 20, 32, 0.18);
-      --opt-bg: rgba(16, 22, 34, 0.15);
-      --opt-hover: rgba(34, 42, 62, 0.48);
-      --opt-border: rgba(245, 158, 11, 0.52);
-      --opt-radius: 6px;
-      --num-bg: rgba(30, 36, 54, 0.70);
-      --num-radius: 4px;
-      --fb-bg: rgba(10, 12, 18, 0.42);
+      --divider: rgba(251, 146, 60, 0.40);
+      --text-title: #fed7aa;
+      --accent: #ea580c;
+      --accent-hover: #f97316;
+      --dot-color: #f97316;
+      --stat-bg: rgba(16, 18, 34, 0.32);
+      --opt-bg: rgba(22, 24, 44, 0.28);
+      --opt-hover: rgba(67, 56, 202, 0.52);
+      --opt-border: rgba(251, 146, 60, 0.50);
+      --num-bg: rgba(154, 52, 18, 0.75);
+      --fb-bg: rgba(14, 16, 30, 0.58);
     }
 
-    /* 5. Steins;Gate (el psy kongroo / el psy congroo / tuturu) */
     body[data-theme="steinsgate"] {
-      --bg-color: #111618;
-      --card-bg: rgba(14, 20, 22, 0.09);
+      --bg-color: #18120c;
+      --bg-overlay: radial-gradient(circle at 20% 45%, rgba(245, 158, 11, 0.24), transparent 50%), radial-gradient(circle at 85% 55%, rgba(56, 189, 248, 0.18), transparent 50%);
+      --card-bg: rgba(24, 18, 12, 0.24);
       --card-border: rgba(245, 158, 11, 0.85);
-      --card-top: #38bdf8;
+      --card-top: #f59e0b;
       --card-radius: 10px;
-      --card-shadow: 0 0 32px rgba(245, 158, 11, 0.2), 0 20px 50px rgba(0, 0, 0, 0.38);
-      --divider: rgba(245, 158, 11, 0.42);
-      --text-main: #ffffff;
-      --text-title: #fcd34d;
-      --text-muted: #f1f5f9;
+      --divider: rgba(245, 158, 11, 0.40);
+      --text-title: #fde68a;
       --accent: #d97706;
       --accent-hover: #f59e0b;
       --dot-color: #38bdf8;
-      --stat-bg: rgba(12, 18, 20, 0.18);
-      --opt-bg: rgba(18, 26, 30, 0.16);
-      --opt-hover: rgba(36, 48, 54, 0.50);
-      --opt-border: rgba(245, 158, 11, 0.52);
-      --opt-radius: 7px;
-      --num-bg: rgba(28, 25, 23, 0.70);
-      --num-radius: 4px;
-      --fb-bg: rgba(12, 18, 20, 0.42);
-    }
-    body[data-theme="steinsgate"] .stat-item strong {
-      font-family: var(--font-mono);
-      color: #fbbf24;
-      text-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+      --stat-bg: rgba(20, 15, 10, 0.34);
+      --opt-bg: rgba(28, 21, 14, 0.28);
+      --opt-hover: rgba(120, 53, 15, 0.55);
+      --opt-border: rgba(245, 158, 11, 0.50);
+      --num-bg: rgba(146, 64, 14, 0.75);
+      --fb-bg: rgba(18, 14, 10, 0.58);
     }
 
-    /* 6. Welcome to the NHK (nhk / misaki) */
     body[data-theme="nhk"] {
-      --bg-color: #1c1915;
-      --card-bg: rgba(24, 20, 16, 0.09);
-      --card-border: rgba(214, 197, 173, 0.80);
-      --card-top: #e2d3bc;
+      --bg-color: #111118;
+      --bg-overlay: radial-gradient(circle at 75% 45%, rgba(165, 180, 252, 0.20), transparent 50%);
+      --card-bg: rgba(17, 17, 24, 0.24);
+      --card-border: rgba(165, 180, 252, 0.78);
+      --card-top: #a5b4fc;
       --card-radius: 8px;
-      --card-shadow: 0 20px 50px rgba(10, 8, 6, 0.38);
-      --divider: rgba(214, 197, 173, 0.42);
-      --text-main: #ffffff;
-      --text-title: #f5ebd9;
-      --text-muted: #f5efe6;
-      --accent: #8c785d;
-      --accent-hover: #a69072;
-      --dot-color: #e2d3bc;
-      --stat-bg: rgba(20, 17, 14, 0.18);
-      --opt-bg: rgba(28, 23, 18, 0.16);
-      --opt-hover: rgba(52, 44, 36, 0.50);
-      --opt-border: rgba(214, 197, 173, 0.50);
-      --opt-radius: 6px;
-      --num-bg: rgba(36, 31, 26, 0.70);
-      --num-radius: 4px;
-      --fb-bg: rgba(20, 17, 14, 0.42);
+      --divider: rgba(165, 180, 252, 0.36);
+      --text-title: #e0e7ff;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --dot-color: #a5b4fc;
+      --stat-bg: rgba(15, 15, 22, 0.34);
+      --opt-bg: rgba(20, 20, 28, 0.28);
+      --opt-hover: rgba(49, 46, 129, 0.52);
+      --opt-border: rgba(165, 180, 252, 0.45);
+      --num-bg: rgba(55, 48, 163, 0.72);
+      --fb-bg: rgba(14, 14, 20, 0.58);
     }
 
-    /* 7. GTO (gto / onizuka) */
     body[data-theme="gto"] {
-      --bg-color: #18130d;
-      --card-bg: rgba(22, 16, 10, 0.09);
-      --card-border: rgba(250, 204, 21, 0.85);
-      --card-top: #f97316;
+      --bg-color: #141912;
+      --bg-overlay: radial-gradient(circle at 45% 25%, rgba(163, 230, 53, 0.22), transparent 52%), radial-gradient(circle at 75% 55%, rgba(250, 204, 21, 0.20), transparent 50%);
+      --card-bg: rgba(20, 25, 18, 0.28);
+      --card-border: rgba(163, 230, 53, 0.82);
+      --card-top: #a3e635;
       --card-radius: 10px;
-      --card-shadow: 6px 6px 0px rgba(249, 115, 22, 0.38), 0 20px 50px rgba(0, 0, 0, 0.38);
-      --divider: rgba(250, 204, 21, 0.42);
-      --text-main: #ffffff;
-      --text-title: #fde047;
-      --text-muted: #fef9c3;
-      --accent: #ea580c;
-      --accent-hover: #f97316;
+      --divider: rgba(163, 230, 53, 0.38);
+      --text-title: #ecfccb;
+      --accent: #65a30d;
+      --accent-hover: #84cc16;
       --dot-color: #facc15;
-      --stat-bg: rgba(18, 14, 10, 0.18);
-      --opt-bg: rgba(28, 20, 14, 0.16);
-      --opt-hover: rgba(54, 40, 26, 0.50);
-      --opt-border: rgba(250, 204, 21, 0.55);
-      --opt-radius: 7px;
-      --num-bg: rgba(41, 29, 18, 0.70);
-      --num-radius: 4px;
-      --fb-bg: rgba(18, 14, 10, 0.42);
+      --stat-bg: rgba(18, 22, 16, 0.36);
+      --opt-bg: rgba(24, 30, 22, 0.32);
+      --opt-hover: rgba(54, 83, 20, 0.58);
+      --opt-border: rgba(163, 230, 53, 0.48);
+      --num-bg: rgba(63, 98, 18, 0.75);
+      --fb-bg: rgba(16, 20, 15, 0.60);
     }
 
-    /* 8. Linkin Park (linkin park / in the end / numb / faint) */
     body[data-theme="lp"] {
-      --bg-color: #161414;
-      --card-bg: rgba(20, 17, 17, 0.10);
-      --card-border: rgba(220, 38, 38, 0.85);
-      --card-top: #f5ebd6;
+      --bg-color: #211514;
+      --bg-overlay: radial-gradient(circle at 65% 45%, rgba(245, 158, 11, 0.22), transparent 52%), radial-gradient(circle at 85% 15%, rgba(220, 38, 38, 0.22), transparent 48%);
+      --card-bg: rgba(30, 19, 17, 0.28);
+      --card-border: rgba(245, 158, 11, 0.82);
+      --card-top: #ef4444;
       --card-radius: 8px;
-      --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
-      --divider: rgba(245, 235, 214, 0.40);
-      --text-main: #ffffff;
-      --text-title: #fff8eb;
-      --text-muted: #f5ebd6;
+      --divider: rgba(245, 158, 11, 0.38);
+      --text-title: #fef3c7;
       --accent: #dc2626;
       --accent-hover: #ef4444;
-      --dot-color: #dc2626;
-      --stat-bg: rgba(15, 13, 13, 0.20);
-      --opt-bg: rgba(24, 20, 20, 0.17);
-      --opt-hover: rgba(52, 32, 32, 0.52);
-      --opt-border: rgba(220, 38, 38, 0.58);
-      --opt-radius: 6px;
-      --num-bg: rgba(41, 24, 24, 0.70);
-      --num-radius: 3px;
-      --fb-bg: rgba(15, 13, 13, 0.44);
+      --dot-color: #f59e0b;
+      --stat-bg: rgba(26, 16, 15, 0.36);
+      --opt-bg: rgba(34, 21, 19, 0.32);
+      --opt-hover: rgba(127, 29, 29, 0.55);
+      --opt-border: rgba(245, 158, 11, 0.48);
+      --num-bg: rgba(153, 27, 27, 0.75);
+      --fb-bg: rgba(24, 15, 14, 0.60);
     }
 
-    /* 9. Soul Eater (soul eater / maka) */
+    body[data-theme="meteora"] {
+      --bg-color: #171614;
+      --bg-overlay: radial-gradient(circle at 50% 45%, rgba(214, 211, 209, 0.16), transparent 55%);
+      --card-bg: rgba(23, 22, 20, 0.30);
+      --card-border: rgba(214, 211, 209, 0.78);
+      --card-top: #e7e5e4;
+      --card-radius: 6px;
+      --divider: rgba(214, 211, 209, 0.36);
+      --text-title: #f5f5f4;
+      --accent: #57534e;
+      --accent-hover: #78716c;
+      --dot-color: #e7e5e4;
+      --stat-bg: rgba(20, 19, 17, 0.38);
+      --opt-bg: rgba(28, 27, 24, 0.34);
+      --opt-hover: rgba(68, 64, 60, 0.58);
+      --opt-border: rgba(214, 211, 209, 0.45);
+      --num-bg: rgba(41, 37, 36, 0.78);
+      --fb-bg: rgba(18, 17, 15, 0.62);
+    }
+
+    body[data-theme="hybridtheory"] {
+      --bg-color: #151618;
+      --bg-overlay: radial-gradient(circle at 50% 50%, rgba(226, 232, 240, 0.16), transparent 55%);
+      --card-bg: rgba(20, 22, 25, 0.32);
+      --card-border: rgba(203, 213, 225, 0.78);
+      --card-top: #f8fafc;
+      --card-radius: 6px;
+      --divider: rgba(203, 213, 225, 0.36);
+      --text-title: #f8fafc;
+      --accent: #475569;
+      --accent-hover: #64748b;
+      --dot-color: #f8fafc;
+      --stat-bg: rgba(18, 20, 23, 0.40);
+      --opt-bg: rgba(24, 26, 30, 0.36);
+      --opt-hover: rgba(51, 65, 85, 0.58);
+      --opt-border: rgba(203, 213, 225, 0.45);
+      --num-bg: rgba(30, 41, 59, 0.78);
+      --fb-bg: rgba(16, 18, 21, 0.62);
+    }
+
     body[data-theme="souleater"] {
-      --bg-color: #141614;
-      --card-bg: rgba(16, 20, 19, 0.09);
+      --bg-color: #09211d;
+      --bg-overlay: radial-gradient(circle at 35% 45%, rgba(45, 212, 191, 0.24), transparent 52%), radial-gradient(circle at 65% 75%, rgba(225, 29, 72, 0.22), transparent 50%);
+      --card-bg: rgba(10, 31, 27, 0.26);
       --card-border: rgba(45, 212, 191, 0.85);
-      --card-top: #e11d48;
+      --card-top: #f43f5e;
       --card-radius: 12px;
-      --card-shadow: 0 0 28px rgba(45, 212, 191, 0.18), 0 20px 50px rgba(0, 0, 0, 0.38);
-      --divider: rgba(45, 212, 191, 0.42);
-      --text-main: #ffffff;
-      --text-title: #5eead4;
-      --text-muted: #e6fffa;
+      --divider: rgba(45, 212, 191, 0.40);
+      --text-title: #99f6e4;
       --accent: #0d9488;
       --accent-hover: #14b8a6;
-      --dot-color: #e11d48;
-      --stat-bg: rgba(14, 16, 15, 0.18);
-      --opt-bg: rgba(20, 26, 24, 0.16);
-      --opt-hover: rgba(34, 46, 44, 0.50);
-      --opt-border: rgba(45, 212, 191, 0.52);
-      --opt-radius: 8px;
-      --num-bg: rgba(19, 42, 39, 0.70);
-      --num-radius: 6px;
-      --fb-bg: rgba(14, 16, 15, 0.42);
+      --dot-color: #f43f5e;
+      --stat-bg: rgba(9, 27, 24, 0.35);
+      --opt-bg: rgba(12, 36, 32, 0.30);
+      --opt-hover: rgba(19, 78, 74, 0.58);
+      --opt-border: rgba(45, 212, 191, 0.50);
+      --num-bg: rgba(136, 19, 55, 0.75);
+      --fb-bg: rgba(8, 24, 21, 0.60);
     }
 
-    /* 10. Hentai / Cultured (hentai) */
     body[data-theme="hentai"] {
-      --bg-color: #08080a;
-      --card-bg: rgba(20, 12, 20, 0.08);
-      --card-border: rgba(244, 63, 94, 0.85);
-      --card-top: #fbbf24;
+      --bg-color: #0d233a;
+      --bg-overlay: radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.24), transparent 52%), radial-gradient(circle at 30% 45%, rgba(244, 114, 182, 0.18), transparent 50%);
+      --card-bg: rgba(15, 32, 50, 0.34);
+      --card-border: rgba(244, 114, 182, 0.82);
+      --card-top: #38bdf8;
       --card-radius: 16px;
-      --card-shadow: 0 0 36px rgba(244, 63, 94, 0.28), 0 20px 50px rgba(0, 0, 0, 0.42);
-      --divider: rgba(244, 63, 94, 0.45);
-      --text-main: #ffffff;
-      --text-title: #fda4af;
-      --text-muted: #ffe4e6;
+      --divider: rgba(125, 211, 252, 0.40);
+      --text-title: #fce7f3;
+      --accent: #0284c7;
+      --accent-hover: #0ea5e9;
+      --dot-color: #f472b6;
+      --stat-bg: rgba(13, 28, 44, 0.42);
+      --opt-bg: rgba(18, 38, 58, 0.38);
+      --opt-hover: rgba(3, 105, 161, 0.58);
+      --opt-border: rgba(244, 114, 182, 0.48);
+      --num-bg: rgba(131, 24, 67, 0.75);
+      --fb-bg: rgba(11, 24, 38, 0.62);
+    }
+
+    body[data-theme="dxd"] {
+      --bg-color: #26101d;
+      --bg-overlay: radial-gradient(circle at 45% 45%, rgba(244, 63, 94, 0.24), transparent 52%), radial-gradient(circle at 80% 40%, rgba(168, 85, 247, 0.20), transparent 50%);
+      --card-bg: rgba(34, 14, 26, 0.36);
+      --card-border: rgba(251, 113, 133, 0.85);
+      --card-top: #fb7185;
+      --card-radius: 14px;
+      --divider: rgba(251, 113, 133, 0.40);
+      --text-title: #ffe4e6;
       --accent: #e11d48;
       --accent-hover: #f43f5e;
-      --dot-color: #fbbf24;
-      --stat-bg: rgba(26, 14, 22, 0.18);
-      --opt-bg: rgba(26, 15, 24, 0.15);
-      --opt-hover: rgba(54, 24, 44, 0.48);
-      --opt-border: rgba(244, 63, 94, 0.55);
-      --opt-radius: 12px;
-      --num-bg: rgba(59, 18, 36, 0.70);
-      --num-radius: 50%;
-      --fb-bg: rgba(20, 12, 18, 0.42);
+      --dot-color: #fb7185;
+      --stat-bg: rgba(30, 12, 23, 0.44);
+      --opt-bg: rgba(40, 16, 30, 0.38);
+      --opt-hover: rgba(136, 19, 55, 0.58);
+      --opt-border: rgba(251, 113, 133, 0.50);
+      --num-bg: rgba(159, 18, 57, 0.78);
+      --fb-bg: rgba(26, 10, 20, 0.64);
+    }
+
+    body[data-theme="vinland_theme"] {
+      --bg-color: #161426;
+      --bg-overlay: radial-gradient(circle at 45% 25%, rgba(192, 132, 252, 0.22), transparent 55%), radial-gradient(circle at 80% 60%, rgba(251, 146, 60, 0.18), transparent 50%);
+      --card-bg: rgba(22, 20, 38, 0.24);
+      --card-border: rgba(216, 180, 254, 0.82);
+      --card-top: #c084fc;
+      --card-radius: 10px;
+      --divider: rgba(216, 180, 254, 0.38);
+      --text-title: #f3e8ff;
+      --accent: #7e22ce;
+      --accent-hover: #9333ea;
+      --dot-color: #fb923c;
+      --stat-bg: rgba(19, 17, 33, 0.34);
+      --opt-bg: rgba(26, 24, 44, 0.28);
+      --opt-hover: rgba(88, 28, 135, 0.55);
+      --opt-border: rgba(216, 180, 254, 0.48);
+      --num-bg: rgba(107, 33, 168, 0.75);
+      --fb-bg: rgba(16, 14, 28, 0.58);
+    }
+
+    body[data-theme="rock_band"] {
+      --bg-color: #14121c;
+      --bg-overlay: radial-gradient(circle at 25% 60%, rgba(250, 204, 21, 0.20), transparent 50%), radial-gradient(circle at 60% 45%, rgba(99, 102, 241, 0.22), transparent 52%);
+      --card-bg: rgba(20, 18, 28, 0.26);
+      --card-border: rgba(250, 204, 21, 0.82);
+      --card-top: #facc15;
+      --card-radius: 8px;
+      --divider: rgba(250, 204, 21, 0.38);
+      --text-title: #fef9c3;
+      --accent: #ca8a04;
+      --accent-hover: #eab308;
+      --dot-color: #818cf8;
+      --stat-bg: rgba(18, 16, 25, 0.35);
+      --opt-bg: rgba(24, 22, 34, 0.30);
+      --opt-hover: rgba(79, 70, 229, 0.52);
+      --opt-border: rgba(250, 204, 21, 0.48);
+      --num-bg: rgba(133, 77, 14, 0.75);
+      --fb-bg: rgba(16, 14, 22, 0.60);
+    }
+
+    body[data-theme="nirvana"] {
+      --bg-color: #09090b;
+      --bg-overlay: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.16), transparent 52%);
+      --card-bg: rgba(12, 12, 14, 0.24);
+      --card-border: rgba(250, 204, 21, 0.85);
+      --card-top: #facc15;
+      --card-radius: 6px;
+      --divider: rgba(250, 204, 21, 0.40);
+      --text-title: #fef08a;
+      --accent: #eab308;
+      --accent-hover: #facc15;
+      --dot-color: #facc15;
+      --stat-bg: rgba(10, 10, 12, 0.34);
+      --opt-bg: rgba(15, 15, 18, 0.28);
+      --opt-hover: rgba(113, 63, 18, 0.55);
+      --opt-border: rgba(250, 204, 21, 0.50);
+      --num-bg: #eab308;
+      --fb-bg: rgba(10, 10, 12, 0.60);
+    }
+    body[data-theme="nirvana"] .opt-num {
+      color: #09090b;
     }
 
     /* --- ОСНОВНОЙ КАРКАС --- */
-
     .app {
       position: relative;
       z-index: 3;
@@ -385,8 +479,8 @@
       border-top: 3px solid var(--card-top);
       border-radius: var(--card-radius);
       padding: 24px 26px;
-      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease, filter 0.35s ease;
+      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease, filter 0.35s ease, transform 0.25s ease;
     }
 
     body.has-art .prompt-text,
@@ -397,7 +491,7 @@
     body.has-art .poster-meta,
     body.has-art .footer-bar,
     body.has-art .lore-card-box {
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 0, 0, 0.90), 0 0 16px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 0, 0, 0.92), 0 0 16px rgba(0, 0, 0, 0.72);
     }
 
     @supports (backdrop-filter: blur(3px)) {
@@ -405,6 +499,46 @@
         backdrop-filter: blur(3px) saturate(120%);
         -webkit-backdrop-filter: blur(3px) saturate(120%);
       }
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-0.6deg); }
+      40% { transform: translateX(7px) rotate(0.6deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shakeCard 0.45s ease;
+    }
+
+    .sleep-zzz-container {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      pointer-events: none;
+      z-index: 12;
+      display: none;
+    }
+
+    .sleep-zzz-container.active {
+      display: block;
+    }
+
+    @keyframes zFloat {
+      0% { opacity: 0; transform: translate(0, 8px) scale(0.8); }
+      30% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(16px, -28px) scale(1.2); }
+    }
+
+    .zzz-glyph {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--text-title);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      animation: zFloat 2.1s ease-out infinite;
     }
 
     .header {
@@ -420,6 +554,7 @@
 
     .brand {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
@@ -456,6 +591,44 @@
 
     .theme-badge.visible {
       display: inline-block;
+    }
+
+    .flip-180-btn {
+      position: relative;
+      background-color: var(--stat-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--divider);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .flip-180-btn:hover {
+      color: var(--text-title);
+      border-color: var(--accent);
+    }
+
+    .flip-180-btn:hover::after {
+      content: "может, не надо?";
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #111622;
+      color: #f8fafc;
+      border: 1px solid var(--card-border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+      z-index: 40;
+      pointer-events: none;
     }
 
     .audio-stop-btn {
@@ -504,6 +677,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
+      user-select: none;
     }
 
     .stat-item span {
@@ -523,7 +698,6 @@
       color: var(--dot-color);
     }
 
-    /* Кнопка Groq API в шапке */
     .groq-btn {
       background-color: var(--stat-bg);
       color: var(--text-muted);
@@ -608,14 +782,13 @@
       transition: opacity 0.2s ease;
     }
 
-    /* Карточка лор-вопроса вместо постера */
     .lore-card-box {
       display: none;
       width: 225px;
       min-height: 260px;
       border-radius: var(--opt-radius);
       border: 1px solid var(--card-border);
-      background: linear-gradient(160deg, rgba(88, 101, 242, 0.16) 0%, rgba(16, 20, 29, 0.85) 100%);
+      background: linear-gradient(160deg, rgba(88, 101, 242, 0.18) 0%, rgba(16, 20, 29, 0.88) 100%);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       padding: 22px 18px;
       flex-direction: column;
@@ -636,7 +809,7 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      background-color: rgba(88, 101, 242, 0.22);
+      background-color: rgba(88, 101, 242, 0.24);
       border: 1px solid rgba(129, 140, 248, 0.55);
       color: #c7d2fe;
     }
@@ -763,10 +936,6 @@
       color: #ffffff;
     }
 
-    .option-btn.correct .opt-sub {
-      color: #8ce0a3;
-    }
-
     .option-btn.tried-wrong {
       background-color: rgba(180, 83, 9, 0.25);
       border-color: rgba(245, 158, 11, 0.65);
@@ -784,10 +953,6 @@
       background-color: #e5484d;
       border-color: #e5484d;
       color: #ffffff;
-    }
-
-    .option-btn.wrong .opt-sub {
-      color: #f49b9e;
     }
 
     .feedback-box {
@@ -822,13 +987,8 @@
       margin-bottom: 3px;
     }
 
-    .feedback-title.ok {
-      color: #3fb950;
-    }
-
-    .feedback-title.err {
-      color: #f85149;
-    }
+    .feedback-title.ok { color: #3fb950; }
+    .feedback-title.err { color: #f85149; }
 
     .feedback-details {
       color: var(--text-muted);
@@ -867,13 +1027,13 @@
       margin-top: 2px;
       font-size: 12px;
       color: var(--text-muted);
-      opacity: 0.92;
+      opacity: 0.94;
       min-height: 18px;
     }
 
     .secret-clue-text {
       color: var(--text-main);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .status-box {
@@ -894,23 +1054,20 @@
       cursor: pointer;
     }
 
-    /* --- МОДАЛКА ДЛЯ ВВОДА GROQ API КЛЮЧА --- */
+    /* --- МОДАЛКА GROQ --- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
       background: rgba(6, 8, 13, 0.80);
       backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: 100%;
@@ -926,23 +1083,9 @@
       gap: 14px;
     }
 
-    .modal-card h2 {
-      font-size: 17px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .modal-card p {
-      font-size: 13px;
-      color: #94a3b8;
-      line-height: 1.5;
-    }
-
-    .modal-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .modal-card h2 { font-size: 17px; color: #fff; }
+    .modal-card p { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+    .modal-row { display: flex; gap: 8px; align-items: center; }
 
     .modal-input {
       width: 100%;
@@ -956,15 +1099,8 @@
       outline: none;
     }
 
-    .modal-input:focus {
-      border-color: var(--accent);
-    }
-
-    .modal-label {
-      font-size: 12px;
-      color: #94a3b8;
-      font-weight: 600;
-    }
+    .modal-input:focus { border-color: var(--accent); }
+    .modal-label { font-size: 12px; color: #94a3b8; font-weight: 600; }
 
     .modal-actions {
       display: flex;
@@ -985,11 +1121,6 @@
       cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      background-color: #283145;
-      color: #ffffff;
-    }
-
     .btn-danger {
       background-color: rgba(220, 38, 38, 0.18);
       color: #fca5a5;
@@ -1002,12 +1133,7 @@
       margin-right: auto;
     }
 
-    .btn-danger:hover {
-      background-color: rgba(220, 38, 38, 0.35);
-      color: #ffffff;
-    }
-
-    /* --- НАМЁК НА LINKIN PARK (ЗАМЕТНАЯ ПЛАШКА ПОД КАРТОЧКОЙ) --- */
+    /* --- НАМЁК LINKIN PARK --- */
     .lp-lyric-hint {
       position: relative;
       z-index: 4;
@@ -1020,10 +1146,8 @@
       font-size: 14px;
       font-style: italic;
       font-weight: 500;
-      letter-spacing: 0.25px;
       color: #f8fafc;
       text-align: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       pointer-events: none;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
@@ -1035,215 +1159,192 @@
       background: rgba(35, 14, 18, 0.82);
     }
 
-    .lp-lyric-hint.hidden {
-      opacity: 0;
-      transform: translateY(6px);
-      display: none;
-    }
+    .lp-lyric-hint.hidden { display: none; }
 
-    /* --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe) --- */
-    .nixie-overlay {
+    /* --- ОВЕРЛЕИ ПАСХАЛОК --- */
+    .egg-stage {
       position: fixed;
       inset: 0;
       z-index: 45;
-      display: flex;
-      flex-direction: column;
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 20px;
       padding: 20px;
-      background: rgba(6, 8, 10, 0.78);
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
+      background: rgba(6, 8, 12, 0.76);
+      backdrop-filter: blur(5px);
     }
 
-    .nixie-overlay.active {
-      opacity: 1;
+    .egg-stage.active {
+      display: flex;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .egg-panel {
+      position: relative;
+      max-width: 720px;
+      width: 100%;
+      background: rgba(16, 20, 30, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 24px;
+      color: #fff;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      text-align: center;
     }
 
     .nixie-case {
       display: flex;
-      gap: 10px;
-      padding: 18px 22px;
+      gap: 8px;
+      justify-content: center;
+      padding: 16px 20px;
       background: linear-gradient(180deg, #1b1815 0%, #0e0c0a 100%);
       border: 2px solid #78350f;
       border-radius: 12px;
-      box-shadow: 0 0 45px rgba(245, 158, 11, 0.25), 0 24px 60px rgba(0, 0, 0, 0.85);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      margin-bottom: 16px;
     }
 
     .nixie-tube {
-      width: 44px;
-      height: 82px;
-      border-radius: 22px 22px 6px 6px;
-      background: radial-gradient(circle at 50% 45%, rgba(251, 146, 60, 0.16) 0%, rgba(18, 13, 10, 0.94) 75%);
+      width: 40px;
+      height: 74px;
+      border-radius: 20px 20px 6px 6px;
+      background: rgba(18, 13, 10, 0.94);
       border: 1px solid rgba(251, 191, 36, 0.35);
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .nixie-tube::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
-      background-size: 4px 4px;
-      pointer-events: none;
     }
 
     .nixie-digit {
       font-family: var(--font-mono);
-      font-size: 44px;
-      font-weight: 500;
+      font-size: 38px;
       color: #ff9d2e;
-      text-shadow: 0 0 6px #ff7b00, 0 0 16px #ff5500, 0 0 28px rgba(255, 85, 0, 0.8);
-      user-select: none;
+      text-shadow: 0 0 12px #ff6a00;
     }
 
-    .nixie-digit.locked {
-      color: #ffbe55;
-      text-shadow: 0 0 8px #ff9100, 0 0 22px #ff6a00, 0 0 36px rgba(255, 115, 0, 0.95);
-    }
+    .nixie-digit.locked { color: #fde68a; }
 
     .steins-gate-banner {
-      padding: 18px 32px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, rgba(28, 18, 10, 0.94) 0%, rgba(15, 11, 8, 0.96) 100%);
+      padding: 16px 24px;
+      border-radius: 10px;
+      background: rgba(28, 18, 10, 0.95);
       border: 2px solid #f59e0b;
-      box-shadow: 0 0 35px rgba(245, 158, 11, 0.45), inset 0 0 18px rgba(251, 191, 36, 0.16);
-      text-align: center;
       opacity: 0;
-      transform: translateY(10px) scale(0.96);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .steins-gate-banner.visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
-    .steins-gate-banner .sg-main {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: #fde68a;
-      text-shadow: 0 0 12px rgba(245, 158, 11, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
-      margin-bottom: 4px;
+    @keyframes sandevistanDash {
+      0% { transform: translateX(-110vw) skewX(-22deg); opacity: 0; }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateX(110vw) skewX(-22deg); opacity: 0; }
     }
 
-    .steins-gate-banner .sg-sub {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      letter-spacing: 1.5px;
-      color: #fb923c;
+    .sandevistan-streak {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, #22d3ee, #e879f9, #f43f5e, transparent);
+      animation: sandevistanDash 0.85s ease-in-out forwards;
+      margin-bottom: 14px;
     }
 
-    /* --- ПАСХАЛКА: VINLAND (Разоружение) --- */
-    .vinland-overlay {
+    @keyframes slashSweep {
+      0% { transform: scaleX(0); opacity: 0.9; }
+      100% { transform: scaleX(1); opacity: 0; }
+    }
+
+    .zoro-slash {
       position: fixed;
-      inset: 0;
-      z-index: 44;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, rgba(254, 243, 199, 0.34) 0%, rgba(217, 119, 6, 0.24) 60%, rgba(15, 12, 8, 0.62) 100%);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      opacity: 0;
+      left: -10%;
+      right: -10%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ef4444, #ffffff, #ef4444, transparent);
+      box-shadow: 0 0 18px #ef4444;
+      z-index: 48;
       pointer-events: none;
-      transition: opacity 0.55s ease;
-      overflow: hidden;
+      animation: slashSweep 0.65s ease-out forwards;
     }
 
-    .vinland-overlay.active {
-      opacity: 1;
+    @keyframes threadPull {
+      0% { transform: scale(0.2); opacity: 0; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.95; }
     }
 
-    .vinland-quote {
-      position: relative;
-      z-index: 2;
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: 0.4px;
-      color: #fef3c7;
-      text-align: center;
-      text-shadow: 0 2px 14px rgba(120, 53, 15, 0.95), 0 0 30px rgba(245, 158, 11, 0.65);
-    }
-
-    body.vinland-calm .option-btn {
-      border-color: transparent !important;
-      background-color: rgba(254, 243, 199, 0.08) !important;
-    }
-
-    body.vinland-calm .app {
-      border-color: rgba(251, 191, 36, 0.65) !important;
-      box-shadow: 0 0 40px rgba(251, 191, 36, 0.25) !important;
-    }
-
-    @keyframes floatMote {
-      0% {
-        transform: translate(0, 0) scale(0.8);
-        opacity: 0;
-      }
-      25% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translate(110px, -90px) scale(1.1);
-        opacity: 0;
-      }
-    }
-
-    .vinland-mote {
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #fde68a;
-      box-shadow: 0 0 8px #fbbf24;
-      animation: floatMote 3.2s ease-out forwards;
+    .kill-thread {
+      position: fixed;
+      height: 3px;
+      background: #e11d48;
+      box-shadow: 0 0 10px #fb7185;
+      z-index: 47;
       pointer-events: none;
+      animation: threadPull 1.1s ease-out forwards;
     }
 
-    /* --- ПАСХАЛКА: DR. STONE (12800000) --- */
+    @keyframes centipedeCrawl {
+      0% { transform: translate(-15vw, var(--y, 30vh)) rotate(var(--rot, 10deg)); }
+      100% { transform: translate(115vw, calc(var(--y, 30vh) + 40px)) rotate(var(--rot, 10deg)); }
+    }
+
+    .centipede-runner {
+      position: fixed;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: -2px;
+      color: #fca5a5;
+      text-shadow: 0 0 8px #e11d48;
+      z-index: 48;
+      pointer-events: none;
+      animation: centipedeCrawl 2.2s linear forwards;
+    }
+
+    @keyframes guitarDescend {
+      0% { transform: translateY(-120px) rotate(-12deg); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(14deg); opacity: 0; }
+    }
+
+    .beck-guitar {
+      position: fixed;
+      top: 0;
+      font-size: 32px;
+      z-index: 47;
+      pointer-events: none;
+      animation: guitarDescend 3.4s linear forwards;
+    }
+
+    @keyframes ballGoal {
+      0% { transform: translate(-240px, 40px) scale(0.7); opacity: 0.2; }
+      60% { transform: translate(120px, -25px) scale(1.05); opacity: 1; }
+      100% { transform: translate(230px, -10px) scale(0.95); opacity: 0.9; }
+    }
+
+    @keyframes griffithFlicker {
+      0% { opacity: 0.35; }
+      50% { opacity: 1; }
+      100% { opacity: 0.45; }
+    }
+
     .petrify-beam {
       position: fixed;
       inset: 0;
       z-index: 46;
       pointer-events: none;
       opacity: 0;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(16, 185, 129, 0.35) 35%,
-        rgba(167, 243, 208, 0.95) 50%,
-        rgba(16, 185, 129, 0.35) 65%,
-        transparent 100%
-      );
-      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.35) 35%, rgba(167, 243, 208, 0.95) 50%, rgba(16, 185, 129, 0.35) 65%, transparent 100%);
     }
 
     @keyframes petrifySweep {
-      0% {
-        opacity: 1;
-        transform: translateX(-100%);
-      }
-      50% {
-        opacity: 1;
-        transform: translateX(0%);
-      }
-      100% {
-        opacity: 0;
-        transform: translateX(100%);
-      }
+      0% { opacity: 1; transform: translateX(-100%); }
+      50% { opacity: 1; transform: translateX(0%); }
+      100% { opacity: 0; transform: translateX(100%); }
     }
 
     .petrify-beam.active {
@@ -1255,7 +1356,6 @@
       filter: grayscale(1) contrast(1.18) brightness(0.92) !important;
     }
 
-    /* Плавная шторка затемнения для бесшовной смены темы и подгрузки фона */
     .theme-curtain {
       position: fixed;
       inset: 0;
@@ -1266,28 +1366,26 @@
       transition: opacity 0.26s ease;
     }
 
-    .theme-curtain.active {
-      opacity: 0.94;
-    }
+    .theme-curtain.active { opacity: 0.94; }
 
-    /* Всплывающее уведомление при открытии пасхалки */
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      z-index: 50;
-      background-color: var(--card-bg);
+      z-index: 55;
+      background-color: rgba(17, 22, 34, 0.95);
       border: 1px solid var(--card-border);
       border-left: 4px solid var(--dot-color);
       color: var(--text-main);
       padding: 12px 16px;
       border-radius: 8px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       font-size: 13px;
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 360px;
     }
 
     .toast.show {
@@ -1301,33 +1399,33 @@
       margin-bottom: 2px;
     }
 
+    .kira-hud-timer {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 42;
+      background: rgba(12, 15, 22, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      color: #fecaca;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: none;
+      pointer-events: none;
+    }
+
+    .kira-hud-timer.active { display: block; }
+
     @media (max-width: 680px) {
-      .app {
-        padding: 18px;
-      }
-      .quiz-grid {
-        flex-direction: column;
-        align-items: center;
-      }
-      .poster-col {
-        flex: none;
-      }
-      .question-col {
-        width: 100%;
-      }
-      .footer-bar {
-        display: none;
-      }
-      .nixie-tube {
-        width: 32px;
-        height: 62px;
-      }
-      .nixie-digit {
-        font-size: 30px;
-      }
-      .steins-gate-banner .sg-main {
-        font-size: 18px;
-      }
+      .app { padding: 18px; }
+      .quiz-grid { flex-direction: column; align-items: center; }
+      .poster-col { flex: none; }
+      .question-col { width: 100%; }
+      .footer-bar { display: none; }
+      .nixie-tube { width: 32px; height: 62px; }
+      .nixie-digit { font-size: 30px; }
     }
   </style>
 </head>
@@ -1336,18 +1434,23 @@
   <div class="bg-art" id="bgArt"></div>
   <div class="bg-vignette"></div>
 
-  <div class="app">
+  <div class="kira-hud-timer" id="kiraHudTimer">00:40</div>
+
+  <div class="app" id="mainApp">
+    <div class="sleep-zzz-container" id="sleepZzzContainer"></div>
+
     <div class="header">
       <div class="brand">
         <span class="brand-dot" id="brandDot" title="•••"></span>
         <h1 id="appTitle">Аниме-квиз</h1>
         <span class="theme-badge" id="themeBadge"></span>
+        <button class="flip-180-btn" id="flip180Btn" onclick="toggleFlip180()" aria-label="Перевернуть на 180°">180°</button>
         <button class="audio-stop-btn" id="audioStopBtn" onclick="stopEurobeat()">■ GAS GAS GAS</button>
       </div>
       <div class="header-right">
         <div class="stats">
-          <div class="stat-item"><span id="lblRound">Раунд:</span><strong id="statRound">1</strong></div>
-          <div class="stat-item"><span id="lblScore">Счёт:</span><strong id="statScore">0</strong></div>
+          <div class="stat-item" id="roundStatBox"><span id="lblRound">Раунд:</span><strong id="statRound">1</strong></div>
+          <div class="stat-item" id="scoreStatBox"><span id="lblScore">Счёт:</span><strong id="statScore">0</strong></div>
           <div class="stat-item" id="streakBox"><span id="lblStreak">Серия:</span><strong id="statStreak">0</strong></div>
         </div>
         <button class="groq-btn" id="groqStatusBtn" onclick="openGroqModal()" title="Настроить Groq API для лор-вопросов">
@@ -1396,28 +1499,13 @@
     <div class="modal-card">
       <h2>Режим лор-вопросов (Groq API)</h2>
       <p>
-        Если указать ключ Groq (`gsk_...`), игра будет пачками подгружать вопросы по лору популярных аниме (из первых трёх групп) и чередовать их с обычными вопросами по картинкам.<br /><br />
-        Если модель на твоём аккаунте называется иначе — можно задать её вручную или нажать «Найти модель», чтобы опросить `/v1/models` по твоему ключу.
+        Ключ `gsk_...` подключает вопросы по лору из топ-200 популярности Shikimori вперемешку с вопросами по картинкам.
       </p>
-      <input
-        type="password"
-        id="groqKeyInput"
-        class="modal-input"
-        placeholder="gsk_..."
-        autocomplete="off"
-      />
+      <input type="password" id="groqKeyInput" class="modal-input" placeholder="gsk_..." autocomplete="off" />
       <div class="modal-label">Модель Groq:</div>
       <div class="modal-row">
-        <input
-          type="text"
-          id="groqModelInput"
-          class="modal-input"
-          placeholder="например, llama-3.1-8b-instant"
-          autocomplete="off"
-        />
-        <button class="btn-secondary" type="button" onclick="detectGroqModel()" title="Получить доступную модель через /v1/models">
-          Найти модель
-        </button>
+        <input type="text" id="groqModelInput" class="modal-input" placeholder="llama-3.1-8b-instant" autocomplete="off" />
+        <button class="btn-secondary" type="button" onclick="detectGroqModel()">Найти модель</button>
       </div>
       <div class="modal-actions">
         <button class="btn-danger" id="clearGroqBtn" onclick="clearGroqKey()" style="display: none;">Удалить ключ</button>
@@ -1427,26 +1515,14 @@
     </div>
   </div>
 
-  <!-- Намёк на тему Linkin Park -->
   <div class="lp-lyric-hint" id="lpLyricHint">«I can't feel...»</div>
 
-  <!-- Оверлей измерителя дивергенции и Врат Штейна (okabe) -->
-  <div class="nixie-overlay" id="nixieOverlay">
-    <div class="nixie-case" id="nixieCase"></div>
-    <div class="steins-gate-banner" id="steinsGateBanner">
-      <div class="sg-main">ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА</div>
-      <div class="sg-sub">DIVERGENCE 1.048596% · EL PSY KONGROO</div>
-    </div>
+  <!-- Универсальная сцена для пасхалок -->
+  <div class="egg-stage" id="eggStage" onclick="handleEggStageClick(event)">
+    <div class="egg-panel" id="eggPanel"></div>
   </div>
 
-  <!-- Оверлей Vinland (vinland) -->
-  <div class="vinland-overlay" id="vinlandOverlay">
-    <div class="vinland-quote">You have no enemies. No one has any enemies.</div>
-  </div>
-
-  <!-- Луч окаменения (12800000) -->
   <div class="petrify-beam" id="petrifyBeam"></div>
-
   <div class="theme-curtain" id="themeCurtain"></div>
 
   <div class="toast" id="toastBox">
@@ -1462,13 +1538,14 @@
     const GROQ_STORAGE_KEY = "anime_quiz_groq_api_key";
     const GROQ_MODEL_KEY = "anime_quiz_groq_model";
     const GROQ_BATCH_SIZE = 8;
+    const GROQ_TOP200_MAX_PAGE = 14; // 14 * 15 = 210 тайтлов по популярности
 
     let GROQ_MODEL = localStorage.getItem(GROQ_MODEL_KEY) || "llama-3.1-8b-instant";
 
     const PAGE_LIMIT = 15;
     const MAX_PAGES = 150;
 
-    // Конфигурация тем и секретных кодов
+    // Конфигурация тем и .webp фонов
     const THEMES = {
       default: {
         name: "Стандарт",
@@ -1481,12 +1558,21 @@
       },
       jojo: {
         name: "JoJo's Bizarre Adventure",
-        badge: "ゴゴゴゴ",
+        badge: "STAR / WORLD",
         bg: "./backgrounds/jojo.webp",
         labels: ["Раунд:", "Счёт:", "Серия:"],
         okText: "YES! YES! YES!",
         errText: "To Be Continued...",
         nextText: "Следующий ход →"
+      },
+      misato: {
+        name: "Мисато — работница NERV",
+        badge: "NERV · BEER",
+        bg: "./backgrounds/misato.webp",
+        labels: ["Брифинг:", "Банки:", "Серия:"],
+        okText: "Отлично! По пивку!",
+        errText: "Тц, опять мимо...",
+        nextText: "Дальше →"
       },
       eva: {
         name: "NERV // MAGI System",
@@ -1505,6 +1591,15 @@
         okText: "Финиш первым!",
         errText: "Сход с дистанции",
         nextText: "Следующий забег →"
+      },
+      uma_ch: {
+        name: "Umamusume Character",
+        badge: "WINNING LIVE",
+        bg: "./backgrounds/week.webp",
+        labels: ["Забег:", "Очки:", "Серия:"],
+        okText: "Умапёй!",
+        errText: "Оступилась...",
+        nextText: "Дальше →"
       },
       bebop: {
         name: "Cowboy Bebop",
@@ -1525,7 +1620,7 @@
         nextText: "Дальше →"
       },
       nhk: {
-        name: "Добро пожаловать в NHK",
+        name: "Welcome to the NHK",
         badge: "N.H.K.",
         bg: "./backgrounds/nhk.webp",
         labels: ["День:", "Счёт:", "Серия:"],
@@ -1545,11 +1640,29 @@
       lp: {
         name: "Linkin Park AMV",
         badge: "AMV 2007",
-        bg: "./backgrounds/lp.webp",
+        bg: "./backgrounds/linkinpark.webp",
         labels: ["Трек:", "Счёт:", "Серия:"],
         okText: "In The End — в точку!",
         errText: "I've become so numb...",
         nextText: "Next Track →"
+      },
+      meteora: {
+        name: "Meteora",
+        badge: "METEORA",
+        bg: "./backgrounds/meteora.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "Somewhere I Belong!",
+        errText: "Numb...",
+        nextText: "Дальше →"
+      },
+      hybridtheory: {
+        name: "Hybrid Theory",
+        badge: "HYBRID THEORY",
+        bg: "./backgrounds/hybridtheory.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "In The End!",
+        errText: "Crawling...",
+        nextText: "Дальше →"
       },
       souleater: {
         name: "Soul Eater",
@@ -1568,65 +1681,208 @@
         okText: "Ах, как хорошо~",
         errText: "Ямэтэ кудасай!",
         nextText: "Ещё разик →"
+      },
+      dxd: {
+        name: "High School DxD",
+        badge: "BOOSTED GEAR",
+        bg: "./backgrounds/dxd.webp",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "Boost!",
+        errText: "Transfer...",
+        nextText: "Дальше →"
+      },
+      vinland_theme: {
+        name: "Vinland Saga",
+        badge: "VINLAND",
+        bg: "./backgrounds/torfin.webp",
+        labels: ["Путь:", "Счёт:", "Серия:"],
+        okText: "Верно",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      rock_band: {
+        name: "Soundtrack",
+        badge: "TRACK",
+        bg: "./backgrounds/gorillaz.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "Попал!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      nirvana: {
+        name: "Nirvana",
+        badge: "NIRVANA",
+        bg: "./backgrounds/nirvana.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "Точно",
+        errText: "Мимо",
+        nextText: "Дальше →"
       }
     };
 
-    // Словарь кодовых фраз тем (пробелы и регистр при вводе игнорируются)
-    const SECRET_CODES = {
+    const THEME_BG_OVERRIDES = {
+      week: "./backgrounds/week.webp",
+      silence: "./backgrounds/silence.webp",
+      oguri: "./backgrounds/oguri.webp",
+      urara: "./backgrounds/urara.webp",
+      agnes: "./backgrounds/agnes.webp",
+      torfin: "./backgrounds/torfin.webp",
+      torphin: "./backgrounds/torfin.webp",
+      limpbizkit: "./backgrounds/limpbizkit.webp",
+      gorillaz: "./backgrounds/gorillaz.webp",
+      eminem: "./backgrounds/eminem.webp",
+      rapeme: "./backgrounds/nirvana.webp"
+    };
+
+    const THEME_CODE_MAP = {
+      starplatinum: "jojo",
+      theworld: "jojo",
       konodioda: "jojo",
       zawarudo: "jojo",
       jojo: "jojo",
+
+      misato: "misato",
+      beer: "misato",
+
       nerv: "eva",
       shiji: "eva",
       shinji: "eva",
       asuka: "eva",
       evangelion: "eva",
+
+      week: "uma_ch",
+      specialweek: "uma_ch",
+      silence: "uma_ch",
+      silencesuzuka: "uma_ch",
+      oguri: "uma_ch",
+      oguricap: "uma_ch",
+      urara: "uma_ch",
+      haruurara: "uma_ch",
+      agnes: "uma_ch",
+      agnestachyon: "uma_ch",
+
       umamusume: "umamusume",
       mambo: "umamusume",
-      agnes: "umamusume",
+
       bang: "bebop",
       spacecowboy: "bebop",
       bebop: "bebop",
       cowboybebop: "bebop",
+
+      mayuri: "steinsgate",
+      mayri: "steinsgate",
+      mayushi: "steinsgate",
+      mayishi: "steinsgate",
+      tuturu: "steinsgate",
       elpsykongroo: "steinsgate",
       elpsycongroo: "steinsgate",
-      tuturu: "steinsgate",
       steinsgate: "steinsgate",
-      nhk: "nhk",
+
       misaki: "nhk",
-      gto: "gto",
+      nhk: "nhk",
+
+      school: "gto",
       onizuka: "gto",
+      gto: "gto",
+
       linkinpark: "lp",
       intheend: "lp",
       numb: "lp",
       faint: "lp",
-      souleater: "souleater",
+
+      meteora: "meteora",
+      hybridtheory: "hybridtheory",
+
       maka: "souleater",
+      souleater: "souleater",
+
       hentai: "hentai",
+      dxd: "dxd",
+
+      torfin: "vinland_theme",
+      torphin: "vinland_theme",
+      vinland: "vinland_theme",
+
+      limpbizkit: "rock_band",
+      gorillaz: "rock_band",
+      eminem: "rock_band",
+
+      rapeme: "nirvana",
+      nirvana: "nirvana",
+
       default: "default",
       reset: "default"
     };
 
-    // Пул подсказок (со 2-го раунда 50% шанс появления, случайный порядок, найденные исключаются)
-    const RANDOM_CLUES = [
-      { id: "theme:jojo", text: "Секрет: коронная фраза 120-летнего вампира или название его аниме" },
-      { id: "theme:eva", text: "Секрет: организация, отражающая атаки ангелов" },
-      { id: "theme:steinsgate", text: "Секрет: они что-то добавляют в Dr Pepper, отчего мы чувствуем себя Mad Scientist (фраза персонажа или название аниме)" },
-      { id: "theme:bebop", text: "Секрет: See you, space cowboy (название аниме или финальное слово главного героя)" },
-      { id: "theme:nhk", text: "Секрет: Это всё заговор! Организация против хиккикомори!" },
-      { id: "theme:gto", text: "Секрет: крутой учитель, 22 года, холост (3 буквы или фамилия)" },
-      { id: "theme:umamusume", text: "Секрет: поняшки бегают (название аниме или пропущенное слово - omatsuri ***** )" },
-      { id: "theme:souleater", text: "Секрет: пожиратель душ" },
-      { id: "theme:hentai", text: "Секрет: аниме в жанре эротика" },
-      { id: "egg:okabe", text: "Секрет: фамилия Mad Scientist" },
-      { id: "egg:12800000", text: "Секрет: окажись в 5738 году, назвав число диаметра Земли в метрах" },
-      { id: "egg:ae86", text: "Секрет: модель легендарной тойоты" },
-      { id: "egg:vinland", text: "Секрет: земля Викингов" },
-      { id: "egg:baka", text: "Секрет: перестань быть цундере. только попробуй ещё раз сказать это слово!" },
-      { id: "egg:konami", text: "Секрет: классическое комбо многих игр, выходивших на Nintendo" }
+    const ANTI_TROLL_CODES = [
+      "67", "1488", "hui", "pizda", "zhopa",
+      "ayanokoji", "classofpriority", "priorityclass",
+      "gitler", "hitler"
     ];
 
-    // Строчки Linkin Park для раундов 1–10
+    const RANDOM_CLUES = [
+      { id: "jojo_stand", text: "Секрет: стенды одного типа" },
+      { id: "misato", text: "Секрет: работница NERV (или её любимый напиток)" },
+      { id: "nerv", text: "Секрет: организация, отражающая атаки ангелов" },
+      { id: "week", text: "Секрет: Special ####" },
+      { id: "silence", text: "Секрет: ####### Suzuka" },
+      { id: "oguri", text: "Секрет: ##### Cap" },
+      { id: "urara", text: "Секрет: Haru #####" },
+      { id: "agnes", text: "Секрет: ##### Tachyon" },
+      { id: "bang", text: "Секрет: последнее слово Шпигеля" },
+      { id: "mayuri", text: "Секрет: заложница безумного Хооина Кёмы (или её фирменное ######)" },
+      { id: "misaki", text: "Секрет: Японская Организация Хиккикомори победила. ОНА не придёт" },
+      { id: "gto", text: "Секрет: Крутой Учитель (или место его работы)" },
+      { id: "meteora", text: "Секрет: Faint альбом" },
+      { id: "hybridtheory", text: "Секрет: In the end альбом" },
+      { id: "maka", text: "Секрет: лучший персонаж, пользующийся косой" },
+      { id: "hentai", text: "Секрет: жанр этти с большими подробностями" },
+      { id: "dxd", text: "Секрет: это точно просто этти? ещё и столько серий..." },
+      { id: "timeline", text: "Секрет: «этонемоявременнаялиния»" },
+      { id: "torfin", text: "Секрет: «Я, ######, сын Торса, воин Исландии»" },
+      { id: "limpbizkit", text: "Секрет: ladies and gentlemans, introducing The chocolate starfish and a hotdog flavoured water" },
+      { id: "gorillaz", text: "Секрет: сами догадаетесь, очевидно что я добавил их" },
+      { id: "eminem", text: "Секрет: белоснежка зачитывает" },
+      { id: "rapeme", text: "Секрет: начало этой песни похоже на Smells like teen spirit" },
+      { id: "bakabaka", text: "Секрет: четырежды дурак! не прощу!" },
+      { id: "smasher", text: "Секрет: Тот самый #### ###### ? Не думал, что ты существуешь" },
+      { id: "mob", text: "Секрет: его сила высвобождается с его эмоциями (название аниме)" },
+      { id: "subaru", text: "Секрет: почему ОН выбрал Эмилию?" },
+      { id: "useless", text: "Секрет: насколько полезна Аква?" },
+      { id: "saitama", text: "Секрет: разве Моб не круче?" },
+      { id: "joe", text: "Секрет: Ради завтрашнего дня" },
+      { id: "kira", text: "Секрет: просто я ####" },
+      { id: "zoro", text: "Секрет: Триллер Барк. Ничего не произошло" },
+      { id: "lain", text: "Секрет: #### никогда и не была человеком. ####? #### существует повсюду. #### видит всё. да, #### - богиня" },
+      { id: "danganronpa", text: "Секрет: Всем встать, классный суд идёт!" },
+      { id: "madoka", text: "Секрет: Махо-сёдзе может оказаться не тем чем кажется" },
+      { id: "bitesthedust", text: "Секрет: Третья бомба, отмотай время! Получилось..." },
+      { id: "excalibur", text: "Секрет: Самый сильный и самый невыносимый меч" },
+      { id: "bocchi", text: "Секрет: Гитаристы все такие социофобы?" },
+      { id: "monster", text: "Секрет: Сказка о чудовище без имени" },
+      { id: "simon", text: "Секрет: Верь в мою веру в тебя, #####" },
+      { id: "geass", text: "Секрет: приказ, которому нельзя сопротивляться" },
+      { id: "griffit", text: "Секрет: избранный Дланью Господня" },
+      { id: "friks", text: "Секрет: Гон #####" },
+      { id: "kaneki", text: "Секрет: 1000 - 7" },
+      { id: "alchemy", text: "Секрет: Трансмутация человека? Плохая идея" },
+      { id: "killlakill", text: "Секрет: Живая школьная форма? Ножницы? Ладно." },
+      { id: "kon", text: "Секрет: Чай после занятий?" },
+      { id: "beck", text: "Секрет: Восточная ударная группа" },
+      { id: "haruhi", text: "Секрет: самая меланхоличная богиня" },
+      { id: "nagi", text: "Секрет: Сейширо ####, универсальный игрок" },
+      { id: "midorima", text: "Секрет: моя дистанция броска не такая короткая" },
+      { id: "12800000", text: "Секрет: окажись в 5738 году, назвав число диаметра Земли в метрах" },
+      { id: "ae86", text: "Секрет: модель легендарной тойоты" },
+      { id: "baka", text: "Секрет: цундэрэ-реплики на ответ" },
+      { id: "konami", text: "Секрет: классическое комбо стрелок и кнопок" }
+    ];
+
+    const HIRAGI_CLUE = {
+      id: "hiragi",
+      text: "Секрет: Махо сёдзе может оказаться не тем чем кажется 😏"
+    };
+
     const LP_ROUND_LYRICS = [
       "I can't feel...",
       "And now you've become a part of me",
@@ -1641,8 +1897,8 @@
     ];
 
     const KONAMI_SEQUENCE = [
-      "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
-      "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight",
+      "arrowup", "arrowup", "arrowdown", "arrowdown",
+      "arrowleft", "arrowright", "arrowleft", "arrowright",
       "b", "a"
     ];
     const KONAMI_COOLDOWN = 17;
@@ -1667,20 +1923,17 @@
       "Провал! Тренируйся ещё, неуч."
     ];
 
-    // 5 тиров распределения по 150 страницам (25% / 35% / 24% / 11% / 5%)
     const TIERS = [
-      { minPage: 1, maxPage: 16, weight: 25 },
-      { minPage: 17, maxPage: 40, weight: 35 },
-      { minPage: 41, maxPage: 75, weight: 24 },
-      { minPage: 76, maxPage: 115, weight: 11 },
-      { minPage: 116, maxPage: 150, weight: 5 }
+      { minPage: 1, maxPage: 16, weight: 42 },
+      { minPage: 17, maxPage: 40, weight: 30 },
+      { minPage: 41, maxPage: 75, weight: 18 },
+      { minPage: 76, maxPage: 115, weight: 7 },
+      { minPage: 116, maxPage: 150, weight: 3 }
     ];
 
     const QUESTION_TYPES = ["poster_anime", "char_anime", "char_name", "odd_char"];
 
-    const WHITELIST_IDS = new Set([
-      44074, 49413, 56752, 39198, 37208, 41223
-    ]);
+    const WHITELIST_IDS = new Set([44074, 49413, 56752, 39198, 37208, 41223]);
 
     const DONGHUA_3D_PATTERNS = [
       /\bdouluo\b/i, /\bwu dong\b/i, /\bwan jie\b/i, /\byao shen\b/i,
@@ -1715,17 +1968,24 @@
       mercyUsed: false,
       mercyRoundsLeft: 0,
       bakaMode: false,
-      nixieRunning: false,
-      // Состояние Groq API и очереди лор-вопросов
+      bakabakaMode: false,
+      flipped180: false,
+      lastKeyPress: "",
+      rapidKeyCount: 0,
+      rapidKeyTimer: null,
+      thoughtTimer: null,
+      stageClosable: true,
       groqApiKey: localStorage.getItem(GROQ_STORAGE_KEY) || "",
       groqLoreQueue: [],
       groqFetching: false,
-      groqStatusState: "idle", // "idle" | "active" | "limit" | "invalid"
+      groqStatusState: "idle",
       groqUsedAnimeIds: new Set(),
       nextShouldBeLore: false
     };
 
     let toastTimer = null;
+    let kiraInterval = null;
+    let kiraSecondsLeft = 0;
 
     function showToast(title, desc) {
       const box = document.getElementById("toastBox");
@@ -1734,244 +1994,6 @@
       box.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
-    }
-
-    // --- УПРАВЛЕНИЕ GROQ API ---
-    function updateGroqButtonUI() {
-      const btn = document.getElementById("groqStatusBtn");
-      const text = document.getElementById("groqBtnText");
-      if (!btn || !text) return;
-
-      btn.classList.remove("active", "error");
-
-      if (!state.groqApiKey) {
-        text.textContent = "Groq API";
-        return;
-      }
-
-      if (state.groqStatusState === "invalid") {
-        btn.classList.add("error");
-        text.textContent = "Groq: неверный ключ";
-      } else if (state.groqStatusState === "limit") {
-        btn.classList.add("error");
-        text.textContent = "Groq: лимит";
-      } else {
-        btn.classList.add("active");
-        text.textContent = "Groq API: ВКЛ";
-      }
-    }
-
-    function openGroqModal() {
-      const modal = document.getElementById("groqModal");
-      const input = document.getElementById("groqKeyInput");
-      const modelInput = document.getElementById("groqModelInput");
-      const clearBtn = document.getElementById("clearGroqBtn");
-      input.value = state.groqApiKey || "";
-      modelInput.value = GROQ_MODEL || "";
-      clearBtn.style.display = state.groqApiKey ? "inline-block" : "none";
-      modal.classList.add("open");
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeGroqModal() {
-      document.getElementById("groqModal").classList.remove("open");
-    }
-
-    // Опрашиваем /v1/models по ключу пользователя, чтобы подставить актуальную модель с его аккаунта
-    async function detectGroqModel() {
-      const keyVal = document.getElementById("groqKeyInput").value.trim() || state.groqApiKey;
-      if (!keyVal) {
-        showToast("Сначала введи ключ", "Укажи gsk_... для проверки доступных моделей");
-        return;
-      }
-      try {
-        const resp = await fetch(GROQ_MODELS_URL, {
-          headers: { "Authorization": `Bearer ${keyVal}` }
-        });
-        if (!resp.ok) {
-          showToast("Не удалось получить список моделей", `HTTP ${resp.status}`);
-          return;
-        }
-        const payload = await resp.json();
-        const models = Array.isArray(payload?.data) ? payload.data.map(m => m.id).filter(Boolean) : [];
-        if (models.length === 0) {
-          showToast("Список моделей пуст", "Введи ID модели вручную");
-          return;
-        }
-        // Предпочитаем быстрые/универсальные chat-модели, не audio/guard/whisper
-        const preferred = models.find(id =>
-          !id.includes("whisper") && !id.includes("guard") && !id.includes("tts") && !id.includes("embed")
-        ) || models[0];
-
-        document.getElementById("groqModelInput").value = preferred;
-        showToast("Модель найдена", preferred);
-      } catch (_) {
-        showToast("Ошибка сети", "Не удалось связаться с api.groq.com");
-      }
-    }
-
-    function saveGroqKey() {
-      const val = document.getElementById("groqKeyInput").value.trim();
-      const modelVal = document.getElementById("groqModelInput").value.trim();
-      if (modelVal) {
-        GROQ_MODEL = modelVal;
-        localStorage.setItem(GROQ_MODEL_KEY, modelVal);
-      }
-      if (!val) {
-        clearGroqKey();
-        return;
-      }
-      state.groqApiKey = val;
-      state.groqStatusState = "active";
-      state.groqLoreQueue = [];
-      state.nextShouldBeLore = true;
-      localStorage.setItem(GROQ_STORAGE_KEY, val);
-      updateGroqButtonUI();
-      closeGroqModal();
-      showToast("Groq API подключён", `Модель: ${GROQ_MODEL}`);
-      refillGroqLoreBatch();
-    }
-
-    function clearGroqKey() {
-      state.groqApiKey = "";
-      state.groqLoreQueue = [];
-      state.groqStatusState = "idle";
-      state.nextShouldBeLore = false;
-      localStorage.removeItem(GROQ_STORAGE_KEY);
-      updateGroqButtonUI();
-      closeGroqModal();
-      showToast("Ключ удалён", "Игра продолжается в стандартном режиме Shikimori");
-    }
-
-    function isGroqActive() {
-      return Boolean(state.groqApiKey && state.groqStatusState === "active");
-    }
-
-    // Берём тайтлы из уже закэшированных страниц тиров 1–3 (без лишнего спама к Shikimori)
-    async function collectTier1to3Animes() {
-      const pool = [];
-      for (const [pageNum, items] of state.pageCache.entries()) {
-        if (pageNum >= 1 && pageNum <= 75) {
-          for (const a of items) {
-            if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
-              pool.push(a);
-            }
-          }
-        }
-      }
-
-      if (pool.length < GROQ_BATCH_SIZE) {
-        const extraPages = [randInt(1, 20), randInt(21, 55)];
-        for (const p of extraPages) {
-          if (state.pageCache.has(p)) continue;
-          try {
-            const list = await fetchAnimePage(p);
-            for (const a of list) {
-              if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
-                pool.push(a);
-              }
-            }
-          } catch (_) {}
-          if (pool.length >= GROQ_BATCH_SIZE) break;
-        }
-      }
-
-      return shuffle(pool).slice(0, GROQ_BATCH_SIZE);
-    }
-
-    // Подгрузка пачки лор-вопросов через Groq API
-    async function refillGroqLoreBatch() {
-      if (!isGroqActive() || state.groqFetching) return;
-      if (state.groqLoreQueue.length >= 3) return;
-
-      state.groqFetching = true;
-      try {
-        const selected = await collectTier1to3Animes();
-        if (selected.length === 0) return;
-
-        const animePromptList = selected.map(a => ({
-          id: a.id,
-          ru: a.russian || a.name,
-          en: a.name
-        }));
-
-        const systemPrompt =
-          "Ты составитель интересной и честной викторины по лору аниме на русском языке. " +
-          "Для КАЖДОГО аниме из переданного списка придумай 1 конкретный вопрос по сюжету, миру, способностям или событиям этого тайтла " +
-          "(не спрашивай год выхода, студию или имя главного героя). " +
-          "Дай 4 варианта ответа на русском языке (ровно 1 правильный и 3 правдоподобных неправильных) и короткое пояснение (1 предложение). " +
-          "Верни СТРОГО валидный JSON-объект без лишнего текста формата: " +
-          '{"questions":[{"animeId":123,"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
-
-        const resp = await fetch(GROQ_API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${state.groqApiKey}`
-          },
-          body: JSON.stringify({
-            model: GROQ_MODEL,
-            temperature: 0.7,
-            response_format: { type: "json_object" },
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: JSON.stringify(animePromptList) }
-            ]
-          })
-        });
-
-        if (!resp.ok) {
-          if (resp.status === 401 || resp.status === 403) {
-            state.groqStatusState = "invalid";
-            updateGroqButtonUI();
-            showToast("Неверный ключ Groq API", "Проверь ключ gsk_... в настройках");
-          } else if (resp.status === 429 || resp.status === 402) {
-            state.groqStatusState = "limit";
-            updateGroqButtonUI();
-            showToast("Дневной лимит Groq исчерпан", "Продолжаем в обычном режиме с картинками");
-          } else if (resp.status === 400) {
-            showToast(`Модель ${GROQ_MODEL} недоступна`, "Укажи модель в настройках Groq API");
-          }
-          return;
-        }
-
-        const data = await resp.json();
-        const rawContent = data?.choices?.[0]?.message?.content || "";
-        const cleanJson = rawContent.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-        const parsed = JSON.parse(cleanJson);
-        const items = Array.isArray(parsed.questions) ? parsed.questions : [];
-
-        for (const item of items) {
-          const animeObj = selected.find(a => a.id === Number(item.animeId));
-          if (!animeObj || !item.question || !Array.isArray(item.options) || item.options.length !== 4) {
-            continue;
-          }
-          const cIdx = Number(item.correctIndex);
-          if (cIdx < 0 || cIdx > 3) continue;
-
-          state.groqUsedAnimeIds.add(animeObj.id);
-
-          const rawOpts = item.options.map((text, idx) => ({
-            title: String(text),
-            subtitle: "",
-            isCorrect: idx === cIdx
-          }));
-
-          state.groqLoreQueue.push({
-            isLore: true,
-            anime: animeObj,
-            imageUrl: "",
-            meta: `Оценка: ${animeObj.score || "—"}`,
-            prompt: String(item.question),
-            extraFeedback: item.explanation ? String(item.explanation) : "",
-            options: shuffle(rawOpts)
-          });
-        }
-      } catch (_) {
-        // При сетевой ошибке тихо остаёмся в обычном режиме
-      } finally {
-        state.groqFetching = false;
-      }
     }
 
     function markSecretFound(secretId) {
@@ -1993,7 +2015,12 @@
         return;
       }
 
-      const available = RANDOM_CLUES.filter(c => !state.foundSecrets.has(c.id));
+      const pool = RANDOM_CLUES.slice();
+      if (state.foundSecrets.has("madoka")) {
+        pool.push(HIRAGI_CLUE);
+      }
+
+      const available = pool.filter(c => !state.foundSecrets.has(c.id));
       if (available.length === 0) {
         state.activeClueId = null;
         el.textContent = "";
@@ -2027,11 +2054,45 @@
       }
     }
 
-    // --- АУДИО (ae86 -> Gas Gas Gas .ogg) ---
-    let eurobeatAudio = null;
+    // --- СОН КАРТОЧКИ ПРИ ДОЛГОМ РАЗДУМЬЕ ---
+    function resetThoughtTimer() {
+      clearTimeout(state.thoughtTimer);
+      const zzzBox = document.getElementById("sleepZzzContainer");
+      if (zzzBox) {
+        zzzBox.classList.remove("active");
+        zzzBox.innerHTML = "";
+      }
 
+      state.thoughtTimer = setTimeout(() => {
+        if (state.answered || !state.currentQuestion || !zzzBox) return;
+        zzzBox.innerHTML = "";
+        ["Z", "Z", "Z", "Z", "Z"].forEach((ch, idx) => {
+          const sp = document.createElement("span");
+          sp.className = "zzz-glyph";
+          sp.textContent = ch;
+          sp.style.right = `${idx * 14}px`;
+          sp.style.top = `${idx * 4}px`;
+          sp.style.animationDelay = `${idx * 0.35}s`;
+          zzzBox.appendChild(sp);
+        });
+        zzzBox.classList.add("active");
+      }, 16000);
+    }
+
+    // --- 180° РЕВЕРС ---
+    function toggleFlip180() {
+      state.flipped180 = !state.flipped180;
+      document.body.classList.toggle("flipped-180", state.flipped180);
+      showToast(
+        state.flipped180 ? "Реверс 180° включён" : "Реверс выключен",
+        state.flipped180 ? "Действует на этот раунд; пасхалки отключены" : "Обычная ориентация"
+      );
+    }
+
+    // --- АУДИО ae86 ---
+    let eurobeatAudio = null;
     function playEurobeat() {
-      markSecretFound("egg:ae86");
+      markSecretFound("ae86");
       if (!eurobeatAudio) {
         eurobeatAudio = new Audio("./audio/gas_gas_gas.ogg");
         eurobeatAudio.volume = 0.35;
@@ -2057,105 +2118,553 @@
       document.getElementById("audioStopBtn").classList.remove("visible");
     }
 
-    // --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe) ---
-    function triggerDivergenceMeter() {
-      markSecretFound("egg:okabe");
-      if (state.nixieRunning) return;
-      state.nixieRunning = true;
+    // --- УНИВЕРСАЛЬНЫЙ ОВЕРЛЕЙ СЦЕН ---
+    let stageAutoCloseTimer = null;
 
-      const overlay = document.getElementById("nixieOverlay");
-      const container = document.getElementById("nixieCase");
-      const banner = document.getElementById("steinsGateBanner");
+    function openEggStage(htmlContent, durationMs = 2800, closable = true) {
+      const stage = document.getElementById("eggStage");
+      const panel = document.getElementById("eggPanel");
+      clearTimeout(stageAutoCloseTimer);
+      state.stageClosable = closable;
+      panel.innerHTML = htmlContent;
+      stage.classList.add("active");
+
+      if (durationMs > 0) {
+        stageAutoCloseTimer = setTimeout(() => {
+          state.stageClosable = true;
+          closeEggStage();
+        }, durationMs);
+      }
+    }
+
+    function closeEggStage() {
+      if (!state.stageClosable) return;
+      clearTimeout(stageAutoCloseTimer);
+      const stage = document.getElementById("eggStage");
+      const panel = document.getElementById("eggPanel");
+      stage.classList.remove("active");
+      panel.innerHTML = "";
+    }
+
+    function handleEggStageClick(e) {
+      if (e.target.id === "eggStage" && state.stageClosable) {
+        closeEggStage();
+      }
+    }
+
+    // --- ПАСХАЛКИ ---
+    function triggerDivergenceOverlay(customCaption = "ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", clueKey = "mayuri") {
+      markSecretFound(clueKey);
       const targetChars = ["1", ".", "0", "4", "8", "5", "9", "6"];
+      const tubesHtml = targetChars.map(() =>
+        `<div class="nixie-tube"><span class="nixie-digit">0</span></div>`
+      ).join("");
 
-      banner.classList.remove("visible");
-      container.innerHTML = "";
+      openEggStage(`
+        <div class="nixie-case" id="dynamicNixieCase">${tubesHtml}</div>
+        <div class="steins-gate-banner" id="dynamicSgBanner">
+          <div style="font-size:20px;font-weight:800;color:#fde68a;">${escapeHtml(customCaption)}</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:#fb923c;margin-top:4px;">DIVERGENCE 1.048596%</div>
+        </div>
+      `, 3400, true);
 
-      const digitEls = targetChars.map(() => {
-        const tube = document.createElement("div");
-        tube.className = "nixie-tube";
-        const span = document.createElement("span");
-        span.className = "nixie-digit";
-        span.textContent = "0";
-        tube.appendChild(span);
-        container.appendChild(tube);
-        return span;
-      });
-
-      overlay.classList.add("active");
-
+      const digitEls = Array.from(document.querySelectorAll("#dynamicNixieCase .nixie-digit"));
       const locked = new Array(targetChars.length).fill(false);
-      const spinInterval = setInterval(() => {
-        for (let i = 0; i < digitEls.length; i++) {
+
+      const spin = setInterval(() => {
+        digitEls.forEach((el, i) => {
           if (!locked[i]) {
-            digitEls[i].textContent = i === 1 ? "." : String(randInt(0, 9));
+            el.textContent = i === 1 ? "." : String(randInt(0, 9));
           }
-        }
+        });
       }, 45);
 
       targetChars.forEach((ch, idx) => {
         setTimeout(() => {
           locked[idx] = true;
-          digitEls[idx].textContent = ch;
-          digitEls[idx].classList.add("locked");
-        }, 650 + idx * 200);
+          if (digitEls[idx]) {
+            digitEls[idx].textContent = ch;
+            digitEls[idx].classList.add("locked");
+          }
+        }, 550 + idx * 160);
       });
 
-      const lockFinishTime = 650 + targetChars.length * 200;
       setTimeout(() => {
-        clearInterval(spinInterval);
-        banner.classList.add("visible");
-      }, lockFinishTime + 150);
-
-      setTimeout(() => {
-        overlay.classList.remove("active");
-        banner.classList.remove("visible");
-        state.nixieRunning = false;
-      }, lockFinishTime + 2500);
+        clearInterval(spin);
+        const banner = document.getElementById("dynamicSgBanner");
+        if (banner) banner.classList.add("visible");
+      }, 550 + targetChars.length * 160 + 120);
     }
 
-    // --- ПАСХАЛКА: VINLAND (vinland) ---
-    let vinlandTimer = null;
-    function triggerVinland() {
-      markSecretFound("egg:vinland");
-      const overlay = document.getElementById("vinlandOverlay");
-      overlay.querySelectorAll(".vinland-mote").forEach(el => el.remove());
+    function triggerAdamSmasher() {
+      markSecretFound("smasher");
+      openEggStage(`
+        <div class="sandevistan-streak"></div>
+        <div style="font-size:20px;font-weight:700;color:#fde047;line-height:1.45;">
+          «Судя по виду, ты просто мясо для ебли. Я угадал?»
+        </div>
+      `, 2800, true);
+    }
 
-      for (let i = 0; i < 18; i++) {
-        const mote = document.createElement("span");
-        mote.className = "vinland-mote";
-        mote.style.left = `${randInt(10, 90)}%`;
-        mote.style.top = `${randInt(20, 88)}%`;
-        mote.style.animationDelay = `${(Math.random() * 0.9).toFixed(2)}s`;
-        overlay.appendChild(mote);
+    function triggerMobPsycho() {
+      markSecretFound("mob");
+      openEggStage(`
+        <div style="font-size:13px;color:#94a3b8;margin-bottom:8px;">MOB PSYCHO 100</div>
+        <div id="mobPctVal" style="font-family:var(--font-mono);font-size:44px;font-weight:800;color:#38bdf8;">0%</div>
+        <div id="mobBurstMsg" style="margin-top:10px;font-size:18px;font-weight:800;color:#f87171;opacity:0;">Взрыв эмоций: 100%</div>
+      `, 2600, true);
+
+      document.getElementById("mainApp").classList.add("shake");
+      setTimeout(() => document.getElementById("mainApp").classList.remove("shake"), 500);
+
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 7);
+        const el = document.getElementById("mobPctVal");
+        if (el) el.textContent = `${pct}%`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          const burst = document.getElementById("mobBurstMsg");
+          if (burst) burst.style.opacity = "1";
+        }
+      }, 65);
+    }
+
+    function triggerSubaru() {
+      markSecretFound("subaru");
+      state.score = 0;
+      updateStats();
+      openEggStage(`
+        <div style="font-size:19px;font-style:italic;color:#cbd5e1;opacity:0.82;">Я вернулся...</div>
+      `, 2200, true);
+    }
+
+    function triggerUseless() {
+      markSecretFound("useless");
+      openEggStage(`
+        <div style="font-size:34px;letter-spacing:8px;margin-bottom:10px;">💦💧💦💧💦</div>
+        <div style="font-size:17px;font-weight:700;color:#7dd3fc;">Аква устроила потоп!</div>
+      `, 2200, true);
+    }
+
+    function triggerSaitama() {
+      markSecretFound("saitama");
+      openEggStage(`
+        <div style="display:inline-block;background:#f8fafc;color:#0f172a;font-weight:900;font-size:26px;padding:12px 26px;border-radius:6px;border:3px solid #0f172a;">
+          ОК.
+        </div>
+      `, 1800, true);
+    }
+
+    function triggerJoe() {
+      markSecretFound("joe");
+      openEggStage(`
+        <div style="background:#18181b;border:2px solid #71717a;border-radius:8px;padding:24px;">
+          <div style="font-size:20px;font-weight:600;color:#f4f4f5;line-height:1.5;">
+            «Я горел так ярко. Я сжёг всё до тла. Остался лишь белый пепел»
+          </div>
+        </div>
+      `, 3200, true);
+    }
+
+    function triggerKira() {
+      markSecretFound("kira");
+      clearInterval(kiraInterval);
+      kiraSecondsLeft = 40;
+      const hud = document.getElementById("kiraHudTimer");
+      hud.textContent = "00:40";
+      hud.classList.add("active");
+
+      kiraInterval = setInterval(() => {
+        kiraSecondsLeft -= 1;
+        if (kiraSecondsLeft <= 0) {
+          clearInterval(kiraInterval);
+          hud.classList.remove("active");
+          openEggStage(`
+            <pre style="font-family:var(--font-mono);font-size:16px;line-height:1.35;color:#f8fafc;">
+  +---+
+  |   |
+  O   |
+ /|\\  |
+ / \\  |
+      |
+=========</pre>
+          `, 2600, true);
+          return;
+        }
+        const secStr = String(kiraSecondsLeft).padStart(2, "0");
+        hud.textContent = `00:${secStr}`;
+      }, 1000);
+    }
+
+    function triggerZoro() {
+      markSecretFound("zoro");
+      for (let i = 0; i < 4; i++) {
+        const slash = document.createElement("div");
+        slash.className = "zoro-slash";
+        slash.style.top = `${22 + i * 18}%`;
+        slash.style.transform = `rotate(${-14 + i * 9}deg)`;
+        document.body.appendChild(slash);
+        setTimeout(() => slash.remove(), 700);
       }
 
-      document.body.classList.add("vinland-calm");
-      overlay.classList.add("active");
-
-      clearTimeout(vinlandTimer);
-      vinlandTimer = setTimeout(() => {
-        overlay.classList.remove("active");
-        document.body.classList.remove("vinland-calm");
-      }, 3200);
+      openEggStage(`
+        <div style="font-size:21px;font-weight:700;color:#fecaca;">Триллер Барк. Ничего не произошло</div>
+      `, 2400, true);
     }
 
-    // --- ПАСХАЛКА: DR. STONE (12800000) ---
-    let petrifyTimer = null;
+    function triggerLain() {
+      markSecretFound("lain");
+      for (let i = 0; i < 14; i++) {
+        const g = document.createElement("div");
+        g.style.position = "fixed";
+        g.style.left = `${randInt(5, 90)}vw`;
+        g.style.top = `${randInt(5, 90)}vh`;
+        g.style.width = `${randInt(30, 120)}px`;
+        g.style.height = `${randInt(8, 26)}px`;
+        g.style.background = i % 2 === 0 ? "rgba(251, 146, 60, 0.45)" : "rgba(56, 189, 248, 0.35)";
+        g.style.zIndex = "47";
+        g.style.pointerEvents = "none";
+        document.body.appendChild(g);
+        setTimeout(() => g.remove(), 1400);
+      }
+
+      openEggStage(`
+        <div id="lainTypeTarget" style="font-family:var(--font-mono);font-size:24px;font-weight:700;color:#fb923c;text-shadow:0 0 14px rgba(251,146,60,0.7);"></div>
+      `, 2800, true);
+
+      const fullText = "Present days. Present time";
+      let idx = 0;
+      const t = setInterval(() => {
+        idx += 1;
+        const target = document.getElementById("lainTypeTarget");
+        if (target) target.textContent = fullText.slice(0, idx);
+        if (idx >= fullText.length) clearInterval(t);
+      }, 55);
+    }
+
+    function triggerDanganronpa() {
+      markSecretFound("danganronpa");
+      document.getElementById("mainApp").classList.add("shake");
+      setTimeout(() => document.getElementById("mainApp").classList.remove("shake"), 650);
+
+      openEggStage(`
+        <div style="background:linear-gradient(135deg,#1e1b4b,#831843);padding:24px;border-radius:10px;border:2px solid #f472b6;">
+          <div style="font-size:22px;font-weight:900;color:#fbcfe8;">*динь-дон!* Труп обнаружен.</div>
+        </div>
+      `, 2500, true);
+    }
+
+    function triggerMadoka() {
+      markSecretFound("madoka");
+      openEggStage(`
+        <div id="madokaCard" style="background:linear-gradient(135deg,#fbcfe8,#f9a8d4);color:#4a044e;border:3px dashed #db2777;border-radius:18px;padding:24px;font-weight:800;font-size:20px;transition:all 0.35s ease;">
+          Стань волшебницей!
+        </div>
+      `, 3000, true);
+
+      setTimeout(() => {
+        const mc = document.getElementById("madokaCard");
+        if (mc) {
+          mc.style.background = "linear-gradient(135deg,#180824,#09050d)";
+          mc.style.color = "#f43f5e";
+          mc.style.border = "2px solid #9f1239";
+          mc.style.filter = "contrast(1.3)";
+          mc.textContent = "Цена контракта — твоя душа";
+        }
+      }, 1250);
+    }
+
+    function triggerHiragi() {
+      markSecretFound("hiragi");
+      openEggStage(`
+        <div style="background:linear-gradient(145deg,#4c0519,#701a75);border:2px solid #f472b6;border-radius:14px;padding:22px;">
+          <div style="font-size:24px;margin-bottom:8px;">✦ 💋 ✦</div>
+          <div style="font-size:18px;font-weight:700;color:#fce7f3;">
+            Ну что, героиня справедливости, пора на воспитание~
+          </div>
+        </div>
+      `, 2800, true);
+    }
+
+    function triggerBitesTheDust() {
+      markSecretFound("bitesthedust");
+      openEggStage(`
+        <div style="font-size:24px;font-weight:900;color:#fde047;text-shadow:0 0 20px #ef4444;">
+          💥 BITES THE DUST // ВРЕМЯ ОТМОТАНО!
+        </div>
+      `, 2000, true);
+
+      if (state.answered) {
+        state.answered = false;
+        state.roundAttemptsLeft = 2;
+        document.getElementById("feedbackBox").classList.remove("visible");
+        document.querySelectorAll(".option-btn").forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove("correct", "wrong", "tried-wrong");
+        });
+      }
+    }
+
+    function triggerExcalibur() {
+      markSecretFound("excalibur");
+      const story =
+        "Дурачьё! Моя легенда начинается с 12-го века... " +
+        "Когда я впервые появился в туманном утре, даже ветер замер, чтобы услышать шёпот моего клинка. " +
+        "Ты должен выучить все тысячу правил моего этикета: правило первое — никогда не перебивай меня; " +
+        "правило второе — восхищайся каждой деталью; правило третье — не смей зевать, пока я рассказываю о моём величии!";
+
+      openEggStage(`
+        <div style="background:#fef3c7;color:#291d0e;border:4px double #92400e;border-radius:8px;padding:22px;text-align:left;">
+          <div style="font-weight:800;font-size:16px;margin-bottom:10px;">📜 СВИТОК ЭКСКАЛИБУРА</div>
+          <div id="excaliburScrollText" style="font-size:14px;line-height:1.55;max-height:220px;overflow-y:auto;"></div>
+          <div style="margin-top:16px;text-align:right;">
+            <button id="excaliburCloseBtn" class="btn-secondary" disabled onclick="state.stageClosable = true; closeEggStage();">
+              Закрыть (20с)
+            </button>
+          </div>
+        </div>
+      `, 0, false);
+
+      let pos = 0;
+      const typeTimer = setInterval(() => {
+        pos += 2;
+        const el = document.getElementById("excaliburScrollText");
+        if (el) el.textContent = story.slice(0, pos);
+        if (pos >= story.length) clearInterval(typeTimer);
+      }, 30);
+
+      let lockSec = 20;
+      const lockTimer = setInterval(() => {
+        lockSec -= 1;
+        const btn = document.getElementById("excaliburCloseBtn");
+        if (!btn) {
+          clearInterval(lockTimer);
+          return;
+        }
+        if (lockSec <= 0) {
+          clearInterval(lockTimer);
+          btn.disabled = false;
+          btn.textContent = "Закрыть";
+        } else {
+          btn.textContent = `Закрыть (${lockSec}с)`;
+        }
+      }, 1000);
+    }
+
+    function triggerBocchi() {
+      markSecretFound("bocchi");
+      openEggStage(`
+        <div style="font-size:20px;font-weight:700;color:#f9a8d4;">
+          А-а-а, не смотрите на меня, хочу стать прозрачной!
+        </div>
+      `, 2300, true);
+    }
+
+    function triggerMonster() {
+      markSecretFound("monster");
+      openEggStage(`
+        <div style="background:#f5f0e6;color:#1f1d1a;border:2px solid #57534e;border-radius:6px;padding:24px;font-family:Georgia, serif;">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;">Книга с картинками</div>
+          <div style="font-size:18px;font-style:italic;">«Сказка о чудовище без имени»</div>
+        </div>
+      `, 2600, true);
+    }
+
+    function triggerSimon() {
+      markSecretFound("simon");
+      openEggStage(`
+        <div style="font-size:46px;margin-bottom:8px;">🌀⬆️</div>
+        <div style="font-size:20px;font-weight:800;color:#60a5fa;">GIGA DRILL BREAKER!</div>
+      `, 2400, true);
+    }
+
+    function triggerGeass() {
+      markSecretFound("geass");
+      openEggStage(`
+        <div style="font-size:44px;margin-bottom:8px;">🦅👁️</div>
+        <div style="font-size:21px;font-weight:800;color:#f87171;">Лелуш Британский повелевает!</div>
+      `, 2500, true);
+    }
+
+    function triggerReze() {
+      openEggStage(`
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <img src="./assets/reze.gif?t=${Date.now()}" alt="Reze" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+          <div style="font-size:17px;font-weight:600;color:#fda4af;">
+            «Дендзи, если честно, я ни дня не ходила в школу»
+          </div>
+        </div>
+      `, 5000, true);
+    }
+
+    function triggerGriffit() {
+      markSecretFound("griffit");
+      const quote = "Но если твоя мечта ещё жива, если этот замок всё ещё сверкает в твоих глазах, вымости путь оставшимися камнями что окружают тебя";
+      openEggStage(`
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <img src="./assets/griffith.webp?t=${Date.now()}" alt="Griffith" style="max-width:260px;max-height:240px;border-radius:8px;animation:griffithFlicker 0.45s infinite alternate;" onerror="this.style.display='none'" />
+          <div id="griffithQuoteText" style="font-size:15px;line-height:1.5;color:#f8fafc;"></div>
+        </div>
+      `, 4200, true);
+
+      let i = 0;
+      const t = setInterval(() => {
+        i += 1;
+        const el = document.getElementById("griffithQuoteText");
+        if (el) el.textContent = quote.slice(0, i);
+        if (i >= quote.length) clearInterval(t);
+      }, 32);
+    }
+
+    function triggerFriks() {
+      markSecretFound("friks");
+      openEggStage(`
+        <div style="font-size:38px;margin-bottom:10px;">✊ ✌️ 🖐️ → ✊</div>
+        <div style="font-size:20px;font-weight:800;color:#fde047;">Сначала камень...</div>
+      `, 2400, true);
+    }
+
+    function triggerKaneki() {
+      markSecretFound("kaneki");
+      for (let i = 0; i < 6; i++) {
+        const cent = document.createElement("div");
+        cent.className = "centipede-runner";
+        cent.textContent = "≈≈≈≈≈≈≈≈";
+        cent.style.setProperty("--y", `${15 + i * 13}vh`);
+        cent.style.setProperty("--rot", `${-8 + i * 3}deg`);
+        document.body.appendChild(cent);
+        setTimeout(() => cent.remove(), 2300);
+      }
+
+      let cur = 1000;
+      const nums = [];
+      while (cur >= 930) {
+        nums.push(cur);
+        cur -= 7;
+      }
+
+      openEggStage(`
+        <div style="font-family:var(--font-mono);font-size:22px;font-weight:800;color:#f87171;">
+          ${nums.join(" · ")}
+        </div>
+      `, 2600, true);
+    }
+
+    function triggerAlchemy() {
+      markSecretFound("alchemy");
+      const quote =
+        "Ни один урок невозможно усвоить, не испытав боль. Ведь нельзя получить желаемое, ничем не пожертвовав. " +
+        "Однако, пройдя тернистый путь страданий и преодолев его, человек получает в награду сердце, волю которого невозможно сломить. Да, стальное сердце!";
+
+      openEggStage(`
+        <div style="border:2px solid rgba(56,189,248,0.65);border-radius:999px;width:90px;height:90px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(56,189,248,0.5);">
+          ✦
+        </div>
+        <div id="alchemyQuoteBox" style="font-size:15px;line-height:1.5;color:#e0f2fe;"></div>
+      `, 4800, true);
+
+      let idx = 0;
+      const t = setInterval(() => {
+        idx += 1;
+        const box = document.getElementById("alchemyQuoteBox");
+        if (box) box.textContent = quote.slice(0, idx);
+        if (idx >= quote.length) clearInterval(t);
+      }, 28);
+    }
+
+    function triggerKillLaKill() {
+      markSecretFound("killlakill");
+      for (let i = 0; i < 10; i++) {
+        const th = document.createElement("div");
+        th.className = "kill-thread";
+        th.style.width = `${randInt(140, 320)}px`;
+        th.style.left = `${randInt(5, 70)}vw`;
+        th.style.top = `${randInt(10, 85)}vh`;
+        th.style.transform = `rotate(${randInt(-65, 65)}deg)`;
+        document.body.appendChild(th);
+        setTimeout(() => th.remove(), 1200);
+      }
+
+      openEggStage(`
+        <div style="font-size:22px;font-weight:900;color:#fb7185;">Синхронизация нитей жизни: 100%</div>
+      `, 2200, true);
+    }
+
+    function triggerKon() {
+      markSecretFound("kon");
+      openEggStage(`
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <img src="./assets/kon.gif?t=${Date.now()}" alt="K-On!" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+          <div style="font-size:18px;font-weight:700;color:#fef3c7;">Чай после занятий?</div>
+        </div>
+      `, 5000, true);
+    }
+
+    function triggerBeck() {
+      markSecretFound("beck");
+      const guitars = ["🎸", "🪕", "🎻", "🎸"];
+      for (let i = 0; i < 10; i++) {
+        const g = document.createElement("div");
+        g.className = "beck-guitar";
+        g.textContent = guitars[i % guitars.length];
+        g.style.left = `${8 + i * 9}%`;
+        g.style.animationDelay = `${(i * 0.16).toFixed(2)}s`;
+        document.body.appendChild(g);
+        setTimeout(() => g.remove(), 3600);
+      }
+      showToast("BECK", "Восточная ударная группа");
+    }
+
+    function triggerHaruhi() {
+      markSecretFound("haruhi");
+      document.getElementById("mainApp").classList.add("shake");
+      setTimeout(() => document.getElementById("mainApp").classList.remove("shake"), 550);
+
+      openEggStage(`
+        <div style="border:2px solid #ef4444;background:#1e1b24;padding:20px;border-radius:8px;">
+          <div style="font-size:12px;letter-spacing:2px;color:#f87171;font-weight:800;margin-bottom:8px;">SOS BRIGADE // УВЕДОМЛЕНИЕ</div>
+          <div style="font-size:17px;font-weight:700;color:#fff;">
+            Уведомление: пришельцы, пришельцы с путешествиями во времени и экстрасенсы — срочно явиться
+          </div>
+        </div>
+      `, 2800, true);
+    }
+
+    function triggerNagi() {
+      markSecretFound("nagi");
+      openEggStage(`
+        <div style="position:relative;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,0.25);border-radius:8px;overflow:hidden;">
+          <div style="font-size:34px;animation:ballGoal 1.1s ease-out forwards;">⚽</div>
+          <div style="position:absolute;right:18px;font-size:36px;opacity:0.65;">🥅</div>
+        </div>
+      `, 2000, true);
+    }
+
+    function triggerMidorima() {
+      markSecretFound("midorima");
+      openEggStage(`
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+          <div style="font-size:34px;animation:ballGoal 1.1s ease-out forwards;">🏀 → 🗑️</div>
+          <div style="font-size:22px;font-weight:900;color:#4ade80;">Трёхочковый!</div>
+        </div>
+      `, 2200, true);
+    }
+
     function triggerPetrification() {
-      markSecretFound("egg:12800000");
+      markSecretFound("12800000");
       const beam = document.getElementById("petrifyBeam");
       beam.classList.remove("active");
       void beam.offsetWidth;
       beam.classList.add("active");
 
       document.body.classList.add("petrified");
-      clearTimeout(petrifyTimer);
-      petrifyTimer = setTimeout(() => {
+      setTimeout(() => {
         document.body.classList.remove("petrified");
       }, 2600);
     }
 
+    // --- ТЕМАТИЧЕСКИЙ ПЕРЕКЛЮЧАТЕЛЬ ---
     let themeTransitionId = 0;
 
     function preloadThemeImage(url) {
@@ -2166,34 +2675,24 @@
         }
         const img = new Image();
         img.onload = () => resolve(url);
-        img.onerror = () => {
-          if (url.endsWith(".webp")) {
-            const fbUrl = url.replace(/\.webp$/, ".jpg");
-            const fbImg = new Image();
-            fbImg.onload = () => resolve(fbUrl);
-            fbImg.onerror = () => resolve(null);
-            fbImg.src = fbUrl;
-          } else {
-            resolve(null);
-          }
-        };
+        img.onerror = () => resolve(null);
         img.src = url;
       });
     }
 
-    async function applyTheme(themeKey, silent = false) {
+    async function applyTheme(themeKey, bgOverrideUrl = null, silent = false) {
       const theme = THEMES[themeKey] || THEMES.default;
+      const effectiveBg = bgOverrideUrl || theme.bg;
       const transitionId = ++themeTransitionId;
       state.currentTheme = themeKey;
 
       const curtain = document.getElementById("themeCurtain");
       const bgArt = document.getElementById("bgArt");
-
       curtain.classList.add("active");
 
-      const minFadePromise = new Promise(r => setTimeout(r, 270));
-      const maxWaitPromise = new Promise(r => setTimeout(() => r("timeout"), 1800));
-      const imagePromise = preloadThemeImage(theme.bg);
+      const minFadePromise = new Promise(r => setTimeout(r, 240));
+      const maxWaitPromise = new Promise(r => setTimeout(() => r("timeout"), 1500));
+      const imagePromise = preloadThemeImage(effectiveBg);
 
       const [loadedUrl] = await Promise.all([
         Promise.race([imagePromise, maxWaitPromise]),
@@ -2207,7 +2706,6 @@
       } else {
         document.body.dataset.theme = themeKey;
         state.unlockedThemes.add(themeKey);
-        markSecretFound(`theme:${themeKey}`);
       }
 
       updateLpHint();
@@ -2226,37 +2724,244 @@
       document.getElementById("lblStreak").textContent = theme.labels[2];
       document.getElementById("nextBtn").textContent = theme.nextText;
 
-      if (!theme.bg) {
+      if (!effectiveBg || !loadedUrl || loadedUrl === "timeout") {
         bgArt.classList.remove("active");
         document.body.classList.remove("has-art");
-      } else if (loadedUrl && loadedUrl !== "timeout") {
+      } else {
         bgArt.style.backgroundImage = `url("${loadedUrl}")`;
         bgArt.classList.add("active");
         document.body.classList.add("has-art");
-      } else {
-        bgArt.classList.remove("active");
-        document.body.classList.remove("has-art");
-        imagePromise.then((lateUrl) => {
-          if (transitionId !== themeTransitionId || !lateUrl) return;
-          bgArt.style.backgroundImage = `url("${lateUrl}")`;
-          bgArt.classList.add("active");
-          document.body.classList.add("has-art");
-        });
       }
 
-      requestAnimationFrame(() => {
-        curtain.classList.remove("active");
-      });
+      requestAnimationFrame(() => curtain.classList.remove("active"));
 
       if (!silent) {
-        if (themeKey === "default") {
-          showToast("Тема сброшена", "Возврат к стандартному оформлению");
-        } else {
-          showToast(`Открыта тема: ${theme.name}`, "Оформление применено");
-        }
+        showToast(themeKey === "default" ? "Тема сброшена" : `Тема: ${theme.name}`, theme.name);
       }
     }
 
+    // --- GROQ API (ТОП-200 И АНТИ-БРЕД) ---
+    function updateGroqButtonUI() {
+      const btn = document.getElementById("groqStatusBtn");
+      const text = document.getElementById("groqBtnText");
+      if (!btn || !text) return;
+      btn.classList.remove("active", "error");
+
+      if (!state.groqApiKey) {
+        text.textContent = "Groq API";
+        return;
+      }
+      if (state.groqStatusState === "invalid") {
+        btn.classList.add("error");
+        text.textContent = "Groq: неверный ключ";
+      } else if (state.groqStatusState === "limit") {
+        btn.classList.add("error");
+        text.textContent = "Groq: лимит";
+      } else {
+        btn.classList.add("active");
+        text.textContent = "Groq API: ВКЛ";
+      }
+    }
+
+    function openGroqModal() {
+      document.getElementById("groqKeyInput").value = state.groqApiKey || "";
+      document.getElementById("groqModelInput").value = GROQ_MODEL || "";
+      document.getElementById("clearGroqBtn").style.display = state.groqApiKey ? "inline-block" : "none";
+      document.getElementById("groqModal").classList.add("open");
+    }
+
+    function closeGroqModal() {
+      document.getElementById("groqModal").classList.remove("open");
+    }
+
+    async function detectGroqModel() {
+      const keyVal = document.getElementById("groqKeyInput").value.trim() || state.groqApiKey;
+      if (!keyVal) return;
+      try {
+        const resp = await fetch(GROQ_MODELS_URL, {
+          headers: { "Authorization": `Bearer ${keyVal}` }
+        });
+        if (!resp.ok) return;
+        const payload = await resp.json();
+        const models = Array.isArray(payload?.data) ? payload.data.map(m => m.id).filter(Boolean) : [];
+        const preferred = models.find(id => !/whisper|guard|tts|embed/i.test(id)) || models[0];
+        if (preferred) {
+          document.getElementById("groqModelInput").value = preferred;
+          showToast("Модель найдена", preferred);
+        }
+      } catch (_) {}
+    }
+
+    function saveGroqKey() {
+      const val = document.getElementById("groqKeyInput").value.trim();
+      const modelVal = document.getElementById("groqModelInput").value.trim();
+      if (modelVal) {
+        GROQ_MODEL = modelVal;
+        localStorage.setItem(GROQ_MODEL_KEY, modelVal);
+      }
+      if (!val) {
+        clearGroqKey();
+        return;
+      }
+      state.groqApiKey = val;
+      state.groqStatusState = "active";
+      state.groqLoreQueue = [];
+      state.nextShouldBeLore = true;
+      localStorage.setItem(GROQ_STORAGE_KEY, val);
+      updateGroqButtonUI();
+      closeGroqModal();
+      showToast("Groq API подключён", `Модель: ${GROQ_MODEL}`);
+      refillGroqLoreBatch();
+    }
+
+    function clearGroqKey() {
+      state.groqApiKey = "";
+      state.groqLoreQueue = [];
+      state.groqStatusState = "idle";
+      state.nextShouldBeLore = false;
+      localStorage.removeItem(GROQ_STORAGE_KEY);
+      updateGroqButtonUI();
+      closeGroqModal();
+    }
+
+    function isGroqActive() {
+      return Boolean(state.groqApiKey && state.groqStatusState === "active");
+    }
+
+    async function collectTop200Animes() {
+      const pool = [];
+      for (const [pageNum, items] of state.pageCache.entries()) {
+        if (pageNum >= 1 && pageNum <= GROQ_TOP200_MAX_PAGE) {
+          for (const a of items) {
+            if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
+              pool.push(a);
+            }
+          }
+        }
+      }
+
+      if (pool.length < GROQ_BATCH_SIZE) {
+        const candidatePages = shuffle(Array.from({ length: GROQ_TOP200_MAX_PAGE }, (_, i) => i + 1));
+        for (const p of candidatePages) {
+          if (state.pageCache.has(p)) continue;
+          try {
+            const list = await fetchAnimePage(p);
+            for (const a of list) {
+              if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
+                pool.push(a);
+              }
+            }
+          } catch (_) {}
+          if (pool.length >= GROQ_BATCH_SIZE) break;
+        }
+      }
+
+      return shuffle(pool).slice(0, GROQ_BATCH_SIZE);
+    }
+
+    function isValidLoreItem(item) {
+      if (!item || !item.question || !Array.isArray(item.options) || item.options.length !== 4) {
+        return false;
+      }
+      const cIdx = Number(item.correctIndex);
+      if (!Number.isInteger(cIdx) || cIdx < 0 || cIdx > 3) return false;
+
+      const normalizedOpts = item.options.map(o => String(o || "").trim().toLowerCase());
+      if (normalizedOpts.some(o => !o || o.length > 90)) return false;
+
+      const uniqueSet = new Set(normalizedOpts);
+      if (uniqueSet.size < 4) return false;
+
+      return true;
+    }
+
+    async function refillGroqLoreBatch() {
+      if (!isGroqActive() || state.groqFetching || state.groqLoreQueue.length >= 3) return;
+      state.groqFetching = true;
+
+      try {
+        const selected = await collectTop200Animes();
+        if (selected.length === 0) return;
+
+        const animePromptList = selected.map(a => ({
+          id: a.id,
+          ru: a.russian || a.name,
+          en: a.name
+        }));
+
+        const systemPrompt =
+          "Ты составитель точной викторины по канонному лору популярных аниме (топ-200) на русском языке. " +
+          "СТРОГИЕ ПРАВИЛА: " +
+          "1) Опирайся ТОЛЬКО на общеизвестные канонные факты из указанного аниме. Ничего не выдумывай и не путай персонажей между тайтлами. " +
+          "2) Все 4 варианта ответа должны быть РАЗНЫМИ по смыслу и формулировке — не делай синонимов или двух подходящих ответов, и не инвертируй смысл вопроса. " +
+          "3) Вопрос должен быть однозначным и проверяемым по сюжету/миру тайтла. " +
+          'Верни СТРОГО валидный JSON формата: {"questions":[{"animeId":1,"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
+
+        const resp = await fetch(GROQ_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${state.groqApiKey}`
+          },
+          body: JSON.stringify({
+            model: GROQ_MODEL,
+            temperature: 0.3,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: JSON.stringify(animePromptList) }
+            ]
+          })
+        });
+
+        if (!resp.ok) {
+          if (resp.status === 401 || resp.status === 403) {
+            state.groqStatusState = "invalid";
+            updateGroqButtonUI();
+          } else if (resp.status === 429 || resp.status === 402) {
+            state.groqStatusState = "limit";
+            updateGroqButtonUI();
+          }
+          return;
+        }
+
+        const data = await resp.json();
+        const rawContent = data?.choices?.[0]?.message?.content || "";
+        const cleanJson = rawContent.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(cleanJson);
+        const items = Array.isArray(parsed.questions) ? parsed.questions : [];
+
+        for (const item of items) {
+          if (!isValidLoreItem(item)) continue;
+          const animeObj = selected.find(a => a.id === Number(item.animeId));
+          if (!animeObj) continue;
+
+          const cIdx = Number(item.correctIndex);
+          state.groqUsedAnimeIds.add(animeObj.id);
+
+          const rawOpts = item.options.map((text, idx) => ({
+            title: String(text).trim(),
+            subtitle: "",
+            isCorrect: idx === cIdx
+          }));
+
+          state.groqLoreQueue.push({
+            isLore: true,
+            anime: animeObj,
+            imageUrl: "",
+            meta: `Оценка: ${animeObj.score || "—"}`,
+            prompt: String(item.question).trim(),
+            extraFeedback: item.explanation ? String(item.explanation).trim() : "",
+            options: shuffle(rawOpts)
+          });
+        }
+      } catch (_) {
+      } finally {
+        state.groqFetching = false;
+      }
+    }
+
+    // --- SHIKIMORI И ГЕНЕРАЦИЯ ВОПРОСОВ ---
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
@@ -2271,7 +2976,7 @@
     }
 
     function pickTier() {
-      const pool = state.mercyRoundsLeft > 0 ? TIERS.slice(0, 2) : TIERS;
+      const pool = state.mercyRoundsLeft > 0 ? [TIERS[0]] : TIERS;
       const total = pool.reduce((s, x) => s + x.weight, 0);
       const roll = Math.random() * total;
       let acc = 0;
@@ -2285,8 +2990,7 @@
     function isValidImage(imgObj) {
       if (!imgObj) return false;
       const url = imgObj.original || imgObj.preview || "";
-      if (!url) return false;
-      if (url.includes("missing_")) return false;
+      if (!url || url.includes("missing_")) return false;
       return true;
     }
 
@@ -2297,24 +3001,20 @@
     }
 
     function isGoodAnime(item) {
-      if (!item || !item.id) return false;
-      if (!isValidImage(item.image)) return false;
-
+      if (!item || !item.id || !isValidImage(item.image)) return false;
       const allowedKinds = ["tv", "movie", "ova", "ona"];
       if (item.kind && !allowedKinds.includes(item.kind)) return false;
-
       if (WHITELIST_IDS.has(item.id)) return true;
 
       const score = parseFloat(item.score || "0");
       if (score > 0 && score < 6.4) return false;
 
-      const romaji = item.name || "";
       if (item.kind === "ona") {
+        const romaji = item.name || "";
         for (const rx of DONGHUA_3D_PATTERNS) {
           if (rx.test(romaji)) return false;
         }
       }
-
       return true;
     }
 
@@ -2339,19 +3039,13 @@
     }
 
     async function fetchJson(url) {
-      const resp = await fetch(url, {
-        headers: { "Accept": "application/json" }
-      });
-      if (!resp.ok) {
-        throw new Error("HTTP " + resp.status);
-      }
+      const resp = await fetch(url, { headers: { "Accept": "application/json" } });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
       return await resp.json();
     }
 
     async function fetchAnimePage(page) {
-      if (state.pageCache.has(page)) {
-        return state.pageCache.get(page);
-      }
+      if (state.pageCache.has(page)) return state.pageCache.get(page);
       const url = `${API_BASE}/api/animes?page=${page}&limit=${PAGE_LIMIT}&order=popularity&kind=tv,movie,ova,ona`;
       const data = await fetchJson(url);
       const filtered = Array.isArray(data) ? data.filter(isGoodAnime) : [];
@@ -2360,9 +3054,7 @@
     }
 
     async function fetchRelatedList(animeId) {
-      if (state.relatedCache.has(animeId)) {
-        return state.relatedCache.get(animeId);
-      }
+      if (state.relatedCache.has(animeId)) return state.relatedCache.get(animeId);
       const relUrl = `${API_BASE}/api/animes/${animeId}/related`;
       const relList = await fetchJson(relUrl);
       const parsed = Array.isArray(relList) ? relList : [];
@@ -2370,50 +3062,30 @@
       return parsed;
     }
 
-    async function tryFetchRelatedAnime(seedAnime) {
+    async function tryPickRelatedPair(seedAnime, excludeAnimeId, targetTitle) {
       try {
         const relList = await fetchRelatedList(seedAnime.id);
-        if (relList.length === 0) return null;
-
-        const candidates = relList
-          .map(r => r && r.anime)
-          .filter(a => a && isGoodAnime(a) && !state.usedAnimeIds.has(a.id));
-
-        if (candidates.length === 0) return null;
-        return candidates[randInt(0, candidates.length - 1)];
-      } catch (_) {
-        return null;
-      }
-    }
-
-    async function tryPickFranchiseDistractor(targetAnime) {
-      try {
-        const relList = await fetchRelatedList(targetAnime.id);
-        if (relList.length === 0) return null;
-
-        const targetTitle = getDisplayTitle(targetAnime);
+        if (relList.length === 0) return [];
         const candidates = relList
           .map(r => r && r.anime)
           .filter(a => {
-            if (!a || !a.id || a.id === targetAnime.id) return false;
+            if (!a || !a.id || a.id === excludeAnimeId || a.id === seedAnime.id) return false;
             if (!isValidImage(a.image)) return false;
             const kind = a.kind || "";
             if (!["tv", "movie", "ova", "ona", "special"].includes(kind)) return false;
             if (getDisplayTitle(a) === targetTitle) return false;
             return true;
           });
-
-        if (candidates.length === 0) return null;
-        return candidates[randInt(0, candidates.length - 1)];
+        if (candidates.length === 0) return [];
+        const second = candidates[randInt(0, candidates.length - 1)];
+        return [seedAnime, second];
       } catch (_) {
-        return null;
+        return [];
       }
     }
 
     async function fetchCharactersForAnime(animeId) {
-      if (state.rolesCache.has(animeId)) {
-        return state.rolesCache.get(animeId);
-      }
+      if (state.rolesCache.has(animeId)) return state.rolesCache.get(animeId);
       const url = `${API_BASE}/api/animes/${animeId}/roles`;
       const roles = await fetchJson(url);
       if (!Array.isArray(roles)) return [];
@@ -2436,7 +3108,7 @@
       return parsed;
     }
 
-    async function getNeighborAnimes(page, excludeId, minCount = 6) {
+    async function getNeighborAnimes(page, excludeId, minCount = 8) {
       const pool = [];
       const neighborPages = [
         page,
@@ -2445,7 +3117,6 @@
         Math.max(1, page - randInt(6, 12)),
         Math.min(MAX_PAGES, page + randInt(6, 12))
       ];
-
       for (const p of neighborPages) {
         try {
           const items = await fetchAnimePage(p);
@@ -2464,14 +3135,12 @@
       const fresh = chars.filter(c => !state.usedCharIds.has(c.id));
       const basePool = fresh.length > 0 ? fresh : chars;
       if (basePool.length === 0) return null;
-
       const mainChars = basePool.filter(c => c.isMain);
 
       if (page > 75) {
         const strictPool = mainChars.length > 0 ? mainChars : basePool.slice(0, Math.min(2, basePool.length));
         return strictPool[randInt(0, strictPool.length - 1)];
       }
-
       if (page > 40) {
         if (mainChars.length > 0 && Math.random() < 0.80) {
           return mainChars[randInt(0, mainChars.length - 1)];
@@ -2479,9 +3148,29 @@
         const midPool = basePool.slice(0, Math.min(3, basePool.length));
         return midPool[randInt(0, midPool.length - 1)];
       }
-
       const topSlice = basePool.slice(0, Math.min(6, basePool.length));
       return topSlice[randInt(0, topSlice.length - 1)];
+    }
+
+    async function buildWrongAnimeSet(target, neighborPool, targetKey) {
+      const distinctFranchise = neighborPool.filter(x => getBaseFranchiseKey(x) !== targetKey);
+      const source = distinctFranchise.length >= 3 ? distinctFranchise : neighborPool;
+      const targetTitle = getDisplayTitle(target);
+
+      if (Math.random() < 0.16 && source.length >= 2) {
+        const shuffledSeeds = shuffle(source);
+        for (const seed of shuffledSeeds.slice(0, 3)) {
+          const pair = await tryPickRelatedPair(seed, target.id, targetTitle);
+          if (pair.length === 2) {
+            const third = source.find(x => x.id !== pair[0].id && x.id !== pair[1].id);
+            if (third) {
+              return shuffle([pair[0], pair[1], third]);
+            }
+          }
+        }
+      }
+
+      return shuffle(source).slice(0, 3);
     }
 
     async function buildQuestion() {
@@ -2491,40 +3180,24 @@
         let list = await fetchAnimePage(page);
 
         if (!list || list.length < 4) {
-          list = await fetchAnimePage(randInt(1, 30));
+          list = await fetchAnimePage(randInt(1, 20));
         }
         if (!list || list.length === 0) continue;
 
         let unused = list.filter(a => !state.usedAnimeIds.has(a.id));
         if (unused.length === 0) unused = list;
-
-        let target = unused[randInt(0, unused.length - 1)];
-
-        if (tier.maxPage <= 75 && Math.random() < 0.20) {
-          const related = await tryFetchRelatedAnime(target);
-          if (related) {
-            target = related;
-          }
-        }
+        const target = unused[randInt(0, unused.length - 1)];
 
         const qType = QUESTION_TYPES[randInt(0, QUESTION_TYPES.length - 1)];
         const neighborPool = await getNeighborAnimes(page, target.id, 10);
         if (neighborPool.length < 3) continue;
 
         const targetKey = getBaseFranchiseKey(target);
-        const distinctFranchise = neighborPool.filter(x => getBaseFranchiseKey(x) !== targetKey);
-        const distractorSource = distinctFranchise.length >= 3 ? distinctFranchise : neighborPool;
-        const wrongAnimes = shuffle(distractorSource).slice(0, 3);
+        const wrongAnimes = await buildWrongAnimeSet(target, neighborPool, targetKey);
+        if (wrongAnimes.length < 3) continue;
 
-        // 1. Угадай аниме по постеру
         if (qType === "poster_anime") {
-          let finalWrong = wrongAnimes;
-          const franchiseDecoy = await tryPickFranchiseDistractor(target);
-          if (franchiseDecoy) {
-            finalWrong = [franchiseDecoy, ...wrongAnimes.slice(0, 2)];
-          }
-
-          const options = shuffle([target, ...finalWrong]).map(item => ({
+          const options = shuffle([target, ...wrongAnimes]).map(item => ({
             title: getDisplayTitle(item),
             subtitle: getSubTitle(item),
             isCorrect: item.id === target.id
@@ -2539,7 +3212,6 @@
           };
         }
 
-        // 2. Из какого аниме этот персонаж?
         if (qType === "char_anime") {
           const chars = await fetchCharactersForAnime(target.id);
           const chosenChar = pickCharacterForTier(chars, page);
@@ -2561,7 +3233,6 @@
           };
         }
 
-        // 3. Как зовут этого персонажа?
         if (qType === "char_name") {
           const chars = await fetchCharactersForAnime(target.id);
           const chosenChar = pickCharacterForTier(chars, page);
@@ -2569,12 +3240,9 @@
 
           const wrongChars = [];
           for (const c of chars) {
-            if (c.id !== chosenChar.id && c.name !== chosenChar.name) {
-              wrongChars.push(c);
-            }
+            if (c.id !== chosenChar.id && c.name !== chosenChar.name) wrongChars.push(c);
             if (wrongChars.length >= 3) break;
           }
-
           if (wrongChars.length < 3) {
             for (const otherAnime of wrongAnimes) {
               const otherChars = await fetchCharactersForAnime(otherAnime.id);
@@ -2587,7 +3255,6 @@
               if (wrongChars.length >= 3) break;
             }
           }
-
           if (wrongChars.length < 3) continue;
 
           const options = shuffle([chosenChar, ...wrongChars.slice(0, 3)]).map(c => ({
@@ -2606,11 +3273,9 @@
           };
         }
 
-        // 4. Найди лишнего персонажа
         if (qType === "odd_char") {
           const mainChars = await fetchCharactersForAnime(target.id);
           if (mainChars.length < 3) continue;
-
           const threeFromTarget = shuffle(mainChars.slice(0, Math.min(8, mainChars.length))).slice(0, 3);
           if (threeFromTarget.length < 3) continue;
 
@@ -2658,9 +3323,7 @@
       state.roundAttemptsLeft = 1;
       state.currentQuestion = q;
       state.usedAnimeIds.add(q.anime.id);
-      if (q.character) {
-        state.usedCharIds.add(q.character.id);
-      }
+      if (q.character) state.usedCharIds.add(q.character.id);
 
       document.getElementById("promptText").textContent = q.prompt;
 
@@ -2705,19 +3368,18 @@
         optionsList.appendChild(btn);
       });
 
-      const fb = document.getElementById("feedbackBox");
-      fb.classList.remove("visible");
-
+      document.getElementById("feedbackBox").classList.remove("visible");
       document.getElementById("statusBox").style.display = "none";
       const quizArea = document.getElementById("quizArea");
       quizArea.style.display = "none";
       void quizArea.offsetWidth;
       quizArea.style.display = "flex";
+
+      resetThoughtTimer();
     }
 
     function handleAnswer(clickedBtn, chosenOpt, q) {
-      if (state.answered) return;
-      if (clickedBtn.disabled) return;
+      if (state.answered || clickedBtn.disabled) return;
 
       const theme = THEMES[state.currentTheme] || THEMES.default;
       const fbTitle = document.getElementById("feedbackTitle");
@@ -2731,19 +3393,21 @@
       }
 
       state.answered = true;
+      clearTimeout(state.thoughtTimer);
 
       const buttons = document.querySelectorAll(".option-btn");
       buttons.forEach((btn, idx) => {
         btn.disabled = true;
-        if (q.options[idx].isCorrect) {
-          btn.classList.add("correct");
-        }
+        if (q.options[idx].isCorrect) btn.classList.add("correct");
       });
 
       if (chosenOpt.isCorrect) {
         state.score += 1;
         state.streak += 1;
-        if (state.bakaMode) {
+        if (state.bakabakaMode) {
+          fbTitle.textContent = "Четырежды дурак! Не прощу!";
+          state.bakabakaMode = false;
+        } else if (state.bakaMode) {
           fbTitle.textContent = BAKA_OK_LINES[randInt(0, BAKA_OK_LINES.length - 1)];
           state.bakaMode = false;
         } else {
@@ -2753,7 +3417,10 @@
       } else {
         clickedBtn.classList.add("wrong");
         state.streak = 0;
-        if (state.bakaMode) {
+        if (state.bakabakaMode) {
+          fbTitle.textContent = "Четырежды дурак! Не прощу!";
+          state.bakabakaMode = false;
+        } else if (state.bakaMode) {
           fbTitle.textContent = BAKA_ERR_LINES[randInt(0, BAKA_ERR_LINES.length - 1)];
           state.bakaMode = false;
         } else {
@@ -2780,9 +3447,7 @@
       document.getElementById("statRound").textContent = state.round;
       document.getElementById("statScore").textContent = state.score;
       document.getElementById("statStreak").textContent = state.streak;
-
-      const streakBox = document.getElementById("streakBox");
-      streakBox.classList.toggle("streak-hot", state.streak >= 3);
+      document.getElementById("streakBox").classList.toggle("streak-hot", state.streak >= 3);
       updateLpHint();
     }
 
@@ -2806,15 +3471,19 @@
       if (state.isLoading) return;
       state.isLoading = true;
 
+      if (state.flipped180 && !isFirst) {
+        state.flipped180 = false;
+        document.body.classList.remove("flipped-180");
+      }
+
       if (!isFirst) {
         state.round += 1;
-        if (state.mercyRoundsLeft > 0) {
-          state.mercyRoundsLeft -= 1;
-        }
+        if (state.mercyRoundsLeft > 0) state.mercyRoundsLeft -= 1;
         updateStats();
       } else {
         updateLpHint();
       }
+
       updateFooterClue();
 
       if (isGroqActive() && state.groqLoreQueue.length <= 2) {
@@ -2826,9 +3495,7 @@
         state.nextShouldBeLore = false;
         renderQuestion(loreQ);
         state.isLoading = false;
-        if (state.groqLoreQueue.length <= 2) {
-          refillGroqLoreBatch();
-        }
+        if (state.groqLoreQueue.length <= 2) refillGroqLoreBatch();
         return;
       }
 
@@ -2866,7 +3533,9 @@
       loadRound(false);
     }
 
+    // 10 кликов по точке -> Поблажка (10 вопросов строго из 1-й группы)
     document.getElementById("brandDot").addEventListener("click", () => {
+      if (state.flipped180) return;
       if (state.mercyUsed) {
         showToast("Поблажка недоступна", "В этой игре уже использована");
         return;
@@ -2876,11 +3545,27 @@
         state.dotClicks = 0;
         state.mercyUsed = true;
         state.mercyRoundsLeft = 10;
-        showToast("Поблажка активирована", "Следующие 10 вопросов будут из первых двух групп");
+        showToast("Поблажка активирована", "Следующие 10 вопросов будут строго из 1-й группы");
       }
     });
 
-    // Обработка клавиатуры: только Konami и секретные слова/числа (отключено при открытой модалке)
+    // Тройной клик по счётчикам
+    ["roundStatBox", "scoreStatBox", "streakBox"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("click", (e) => {
+        if (state.flipped180) return;
+        if (e.detail === 3) {
+          el.classList.remove("shake");
+          void el.offsetWidth;
+          el.classList.add("shake");
+          setTimeout(() => el.classList.remove("shake"), 460);
+          showToast("Инспектор", "Ты чё, проверяешь, не сломалось ли?");
+        }
+      });
+    });
+
+    // Обработка клавиатуры
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
       if (document.getElementById("groqModal").classList.contains("open")) {
@@ -2888,12 +3573,39 @@
         return;
       }
 
+      resetThoughtTimer();
+
+      if (state.flipped180) return;
+
+      const pressedLower = e.key.toLowerCase();
+
+      // «Пулемёт» — 15 быстрых нажатий одной и той же клавиши
+      if (pressedLower === state.lastKeyPress) {
+        state.rapidKeyCount += 1;
+      } else {
+        state.lastKeyPress = pressedLower;
+        state.rapidKeyCount = 1;
+      }
+      clearTimeout(state.rapidKeyTimer);
+      state.rapidKeyTimer = setTimeout(() => {
+        state.rapidKeyCount = 0;
+        state.lastKeyPress = "";
+      }, 1800);
+
+      if (state.rapidKeyCount >= 15) {
+        state.rapidKeyCount = 0;
+        state.lastKeyPress = "";
+        showToast("Пулемёт", "Клава живая? Полегче");
+        return;
+      }
+
+      // Код Конами
       const expectedKey = KONAMI_SEQUENCE[state.konamiProgress];
-      const pressedNorm = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      if (pressedNorm === expectedKey) {
+      if (pressedLower === expectedKey) {
         state.konamiProgress += 1;
         if (state.konamiProgress === KONAMI_SEQUENCE.length) {
           state.konamiProgress = 0;
+          markSecretFound("konami");
           if (state.answered || !state.currentQuestion) {
             showToast("Перезарядка", "Активировать можно только во время активного вопроса");
             return;
@@ -2905,52 +3617,246 @@
           }
           state.lastKonamiRound = state.round;
           state.roundAttemptsLeft = 2;
-          markSecretFound("egg:konami");
           showToast("Код Конами", "Даны 2 попытки на этот вопрос");
           return;
         }
       } else {
-        state.konamiProgress = (pressedNorm === KONAMI_SEQUENCE[0]) ? 1 : 0;
+        state.konamiProgress = (pressedLower === KONAMI_SEQUENCE[0]) ? 1 : 0;
       }
 
       if (e.key.length === 1 && /[a-zA-Zа-яА-ЯёЁ0-9]/.test(e.key)) {
-        state.keyBuffer = (state.keyBuffer + e.key.toLowerCase()).slice(-24);
+        state.keyBuffer = (state.keyBuffer + pressedLower).slice(-36);
+        const buf = state.keyBuffer;
 
-        for (const [code, themeKey] of Object.entries(SECRET_CODES)) {
-          if (state.keyBuffer.endsWith(code)) {
+        // Анти-тролль фильтр
+        for (const bad of ANTI_TROLL_CODES) {
+          if (buf.endsWith(bad)) {
             state.keyBuffer = "";
-            applyTheme(themeKey);
+            showToast("заткнись, чел", "");
             return;
           }
         }
 
-        if (state.keyBuffer.endsWith("baka")) {
+        // Темы
+        for (const [code, themeKey] of Object.entries(THEME_CODE_MAP)) {
+          if (buf.endsWith(code)) {
+            state.keyBuffer = "";
+            if (code === "starplatinum" || code === "theworld") markSecretFound("jojo_stand");
+            if (code === "misato" || code === "beer") markSecretFound("misato");
+            if (code === "nerv") markSecretFound("nerv");
+            if (code === "week" || code === "specialweek") markSecretFound("week");
+            if (code === "silence" || code === "silencesuzuka") markSecretFound("silence");
+            if (code === "oguri" || code === "oguricap") markSecretFound("oguri");
+            if (code === "urara" || code === "haruurara") markSecretFound("urara");
+            if (code === "agnes" || code === "agnestachyon") markSecretFound("agnes");
+            if (code === "bang") markSecretFound("bang");
+            if (["mayuri", "mayri", "mayushi", "mayishi", "tuturu"].includes(code)) markSecretFound("mayuri");
+            if (code === "misaki") markSecretFound("misaki");
+            if (code === "school" || code === "onizuka") markSecretFound("gto");
+            if (code === "meteora") markSecretFound("meteora");
+            if (code === "hybridtheory") markSecretFound("hybridtheory");
+            if (code === "maka") markSecretFound("maka");
+            if (code === "hentai") markSecretFound("hentai");
+            if (code === "dxd") markSecretFound("dxd");
+            if (code === "torfin" || code === "torphin") markSecretFound("torfin");
+            if (code === "limpbizkit") markSecretFound("limpbizkit");
+            if (code === "gorillaz") markSecretFound("gorillaz");
+            if (code === "eminem") markSecretFound("eminem");
+            if (code === "rapeme") {
+              markSecretFound("rapeme");
+              applyTheme(themeKey, THEME_BG_OVERRIDES[code] || null);
+              showToast("Nirvana", "привет, Ростик");
+              return;
+            }
+
+            applyTheme(themeKey, THEME_BG_OVERRIDES[code] || null);
+            if (code === "torfin" || code === "torphin") {
+              openEggStage(
+                `<div style="font-size:21px;font-weight:700;color:#fef3c7;">«Я, Торфинн, сын Торса, воин Исландии»</div>`,
+                2800,
+                true
+              );
+            }
+            return;
+          }
+        }
+
+        // Пасхалки
+        if (buf.endsWith("thisisnotmytimeline")) {
+          state.keyBuffer = "";
+          triggerDivergenceOverlay("этонемоявременнаялиния", "timeline");
+          return;
+        }
+        if (buf.endsWith("bakabakabakabaka")) {
+          state.keyBuffer = "";
+          state.bakabakaMode = true;
+          markSecretFound("bakabaka");
+          showToast("bakabakabakabaka", "Четырежды дурак! Не прощу!");
+          return;
+        }
+        if (buf.endsWith("baka")) {
           state.keyBuffer = "";
           state.bakaMode = true;
-          markSecretFound("egg:baka");
+          markSecretFound("baka");
           showToast("B-BAKA!", "Цундэрэ-реплики активированы для ответа");
           return;
         }
-
-        if (state.keyBuffer.endsWith("okabe")) {
+        if (buf.endsWith("okabe")) {
           state.keyBuffer = "";
-          triggerDivergenceMeter();
+          triggerDivergenceOverlay("ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", "mayuri");
           return;
         }
-
-        if (state.keyBuffer.endsWith("vinland")) {
+        if (buf.endsWith("adamsmasher")) {
           state.keyBuffer = "";
-          triggerVinland();
+          triggerAdamSmasher();
           return;
         }
-
-        if (state.keyBuffer.endsWith("12800000")) {
+        if (buf.endsWith("mobpsycho100")) {
+          state.keyBuffer = "";
+          triggerMobPsycho();
+          return;
+        }
+        if (buf.endsWith("subaru")) {
+          state.keyBuffer = "";
+          triggerSubaru();
+          return;
+        }
+        if (buf.endsWith("useless")) {
+          state.keyBuffer = "";
+          triggerUseless();
+          return;
+        }
+        if (buf.endsWith("saitama")) {
+          state.keyBuffer = "";
+          triggerSaitama();
+          return;
+        }
+        if (buf.endsWith("joe")) {
+          state.keyBuffer = "";
+          triggerJoe();
+          return;
+        }
+        if (buf.endsWith("kira")) {
+          state.keyBuffer = "";
+          triggerKira();
+          return;
+        }
+        if (buf.endsWith("zoro")) {
+          state.keyBuffer = "";
+          triggerZoro();
+          return;
+        }
+        if (buf.endsWith("lain")) {
+          state.keyBuffer = "";
+          triggerLain();
+          return;
+        }
+        if (buf.endsWith("danganronpa")) {
+          state.keyBuffer = "";
+          triggerDanganronpa();
+          return;
+        }
+        if (buf.endsWith("madoka")) {
+          state.keyBuffer = "";
+          triggerMadoka();
+          return;
+        }
+        if (buf.endsWith("hiragi")) {
+          state.keyBuffer = "";
+          triggerHiragi();
+          return;
+        }
+        if (buf.endsWith("bitesthedust")) {
+          state.keyBuffer = "";
+          triggerBitesTheDust();
+          return;
+        }
+        if (buf.endsWith("excalibur")) {
+          state.keyBuffer = "";
+          triggerExcalibur();
+          return;
+        }
+        if (buf.endsWith("bocchi")) {
+          state.keyBuffer = "";
+          triggerBocchi();
+          return;
+        }
+        if (buf.endsWith("monster")) {
+          state.keyBuffer = "";
+          triggerMonster();
+          return;
+        }
+        if (buf.endsWith("simon")) {
+          state.keyBuffer = "";
+          triggerSimon();
+          return;
+        }
+        if (buf.endsWith("geass") || buf.endsWith("gias")) {
+          state.keyBuffer = "";
+          triggerGeass();
+          return;
+        }
+        if (buf.endsWith("reze")) {
+          state.keyBuffer = "";
+          triggerReze();
+          return;
+        }
+        if (buf.endsWith("griffit")) {
+          state.keyBuffer = "";
+          triggerGriffit();
+          return;
+        }
+        if (buf.endsWith("friks")) {
+          state.keyBuffer = "";
+          triggerFriks();
+          return;
+        }
+        if (buf.endsWith("kaneki")) {
+          state.keyBuffer = "";
+          triggerKaneki();
+          return;
+        }
+        if (["alchemy", "alchemist", "fmab", "fullmetal"].some(k => buf.endsWith(k))) {
+          state.keyBuffer = "";
+          triggerAlchemy();
+          return;
+        }
+        if (buf.endsWith("killlakill")) {
+          state.keyBuffer = "";
+          triggerKillLaKill();
+          return;
+        }
+        if (buf.endsWith("kon") || buf.endsWith("keyon")) {
+          state.keyBuffer = "";
+          triggerKon();
+          return;
+        }
+        if (buf.endsWith("beck")) {
+          state.keyBuffer = "";
+          triggerBeck();
+          return;
+        }
+        if (buf.endsWith("haruhi")) {
+          state.keyBuffer = "";
+          triggerHaruhi();
+          return;
+        }
+        if (buf.endsWith("nagi")) {
+          state.keyBuffer = "";
+          triggerNagi();
+          return;
+        }
+        if (buf.endsWith("midorima")) {
+          state.keyBuffer = "";
+          triggerMidorima();
+          return;
+        }
+        if (buf.endsWith("12800000")) {
           state.keyBuffer = "";
           triggerPetrification();
           return;
         }
-
-        if (state.keyBuffer.endsWith("ae86")) {
+        if (buf.endsWith("ae86")) {
           state.keyBuffer = "";
           playEurobeat();
           return;
