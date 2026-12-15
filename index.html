@@ -523,8 +523,8 @@
       color: var(--dot-color);
     }
 
-    /* Кнопка Grok API в шапке */
-    .grok-btn {
+    /* Кнопка Groq API в шапке */
+    .groq-btn {
       background-color: var(--stat-bg);
       color: var(--text-muted);
       border: 1px solid var(--divider);
@@ -539,26 +539,36 @@
       transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
-    .grok-btn:hover {
+    .groq-btn:hover {
       border-color: var(--accent);
       color: var(--text-title);
     }
 
-    .grok-btn.active {
+    .groq-btn.active {
       border-color: rgba(52, 211, 153, 0.65);
       color: #6ee7b7;
     }
 
-    .grok-dot {
+    .groq-btn.error {
+      border-color: rgba(248, 113, 113, 0.65);
+      color: #fca5a5;
+    }
+
+    .groq-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background-color: #64748b;
     }
 
-    .grok-btn.active .grok-dot {
+    .groq-btn.active .groq-dot {
       background-color: #10b981;
       box-shadow: 0 0 8px #10b981;
+    }
+
+    .groq-btn.error .groq-dot {
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
     }
 
     @keyframes fadeSlideIn {
@@ -884,7 +894,7 @@
       cursor: pointer;
     }
 
-    /* --- МОДАЛКА ДЛЯ ВВОДА GROK API КЛЮЧА --- */
+    /* --- МОДАЛКА ДЛЯ ВВОДА GROQ API КЛЮЧА --- */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1328,9 +1338,9 @@
           <div class="stat-item"><span id="lblScore">Счёт:</span><strong id="statScore">0</strong></div>
           <div class="stat-item" id="streakBox"><span id="lblStreak">Серия:</span><strong id="statStreak">0</strong></div>
         </div>
-        <button class="grok-btn" id="grokStatusBtn" onclick="openGrokModal()" title="Настроить Grok API для лор-вопросов">
-          <span class="grok-dot"></span>
-          <span id="grokBtnText">Grok API</span>
+        <button class="groq-btn" id="groqStatusBtn" onclick="openGroqModal()" title="Настроить Groq API для лор-вопросов">
+          <span class="groq-dot"></span>
+          <span id="groqBtnText">Groq API</span>
         </button>
       </div>
     </div>
@@ -1341,7 +1351,7 @@
       <div class="poster-col">
         <img id="questionImage" src="" alt="Изображение вопроса" />
         <div class="lore-card-box" id="loreCardBox">
-          <span class="lore-tag">Лор-вопрос · Grok</span>
+          <span class="lore-tag">Лор-вопрос · Groq</span>
           <div class="lore-anime-title" id="loreAnimeTitle"></div>
           <div class="lore-sub" id="loreAnimeSub"></div>
         </div>
@@ -1369,25 +1379,25 @@
     </div>
   </div>
 
-  <!-- Модалка ввода ключа Grok API -->
-  <div class="modal-backdrop" id="grokModal" onclick="if(event.target === this) closeGrokModal()">
+  <!-- Модалка ввода ключа Groq API -->
+  <div class="modal-backdrop" id="groqModal" onclick="if(event.target === this) closeGroqModal()">
     <div class="modal-card">
-      <h2>Режим лор-вопросов (Grok API)</h2>
+      <h2>Режим лор-вопросов (Groq API)</h2>
       <p>
-        Если указать ключ xAI (Grok), игра будет пачками подгружать вопросы по лору популярных аниме (из первых трёх групп) и чередовать их с обычными вопросами по картинкам.<br /><br />
-        Ключ хранится только локально в твоём браузере. Если лимит закончится или ключ не задан — квиз продолжит работу в обычном режиме Shikimori.
+        Если указать бесплатный API-ключ Groq (с сайта console.groq.com), игра будет пачками подгружать вопросы по лору популярных аниме (из первых трёх групп) и чередовать их с обычными вопросами по картинкам.<br /><br />
+        Ключ хранится только локально в твоём браузере. Если дневной лимит закончится или ключ не задан — квиз продолжит работу в обычном режиме Shikimori.
       </p>
       <input
         type="password"
-        id="grokKeyInput"
+        id="groqKeyInput"
         class="modal-input"
-        placeholder="xai-..."
+        placeholder="gsk_..."
         autocomplete="off"
       />
       <div class="modal-actions">
-        <button class="btn-danger" id="clearGrokBtn" onclick="clearGrokKey()" style="display: none;">Удалить ключ</button>
-        <button class="btn-secondary" onclick="closeGrokModal()">Отмена</button>
-        <button class="next-btn" onclick="saveGrokKey()">Сохранить</button>
+        <button class="btn-danger" id="clearGroqBtn" onclick="clearGroqKey()" style="display: none;">Удалить ключ</button>
+        <button class="btn-secondary" onclick="closeGroqModal()">Отмена</button>
+        <button class="next-btn" onclick="saveGroqKey()">Сохранить</button>
       </div>
     </div>
   </div>
@@ -1421,10 +1431,10 @@
 
   <script>
     const API_BASE = "https://shikimori.io";
-    const GROK_API_URL = "https://api.x.ai/v1/chat/completions";
-    const GROK_MODEL = "grok-3-mini";
-    const GROK_STORAGE_KEY = "anime_quiz_grok_api_key";
-    const GROK_BATCH_SIZE = 8;
+    const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+    const GROQ_MODEL = "llama-3.3-70b-versatile";
+    const GROQ_STORAGE_KEY = "anime_quiz_groq_api_key";
+    const GROQ_BATCH_SIZE = 8;
 
     const PAGE_LIMIT = 15;
     const MAX_PAGES = 150;
@@ -1677,12 +1687,12 @@
       mercyRoundsLeft: 0,
       bakaMode: false,
       nixieRunning: false,
-      // Состояние Grok API и очереди лор-вопросов
-      grokApiKey: localStorage.getItem(GROK_STORAGE_KEY) || "",
-      grokLoreQueue: [],
-      grokFetching: false,
-      grokLimitExhausted: false,
-      grokUsedAnimeIds: new Set(),
+      // Состояние Groq API и очереди лор-вопросов
+      groqApiKey: localStorage.getItem(GROQ_STORAGE_KEY) || "",
+      groqLoreQueue: [],
+      groqFetching: false,
+      groqStatusState: "idle", // "idle" | "active" | "limit" | "invalid"
+      groqUsedAnimeIds: new Set(),
       nextShouldBeLore: false
     };
 
@@ -1697,97 +1707,118 @@
       toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
     }
 
-    // --- УПРАВЛЕНИЕ GROK API ---
-    function updateGrokButtonUI() {
-      const btn = document.getElementById("grokStatusBtn");
-      const text = document.getElementById("grokBtnText");
+    // --- УПРАВЛЕНИЕ GROQ API ---
+    function updateGroqButtonUI() {
+      const btn = document.getElementById("groqStatusBtn");
+      const text = document.getElementById("groqBtnText");
       if (!btn || !text) return;
 
-      if (state.grokApiKey && !state.grokLimitExhausted) {
-        btn.classList.add("active");
-        text.textContent = "Grok API: ВКЛ";
-      } else if (state.grokApiKey && state.grokLimitExhausted) {
-        btn.classList.remove("active");
-        text.textContent = "Grok: лимит";
+      btn.classList.remove("active", "error");
+
+      if (!state.groqApiKey) {
+        text.textContent = "Groq API";
+        return;
+      }
+
+      if (state.groqStatusState === "invalid") {
+        btn.classList.add("error");
+        text.textContent = "Groq: неверный ключ";
+      } else if (state.groqStatusState === "limit") {
+        btn.classList.add("error");
+        text.textContent = "Groq: лимит";
       } else {
-        btn.classList.remove("active");
-        text.textContent = "Grok API";
+        btn.classList.add("active");
+        text.textContent = "Groq API: ВКЛ";
       }
     }
 
-    function openGrokModal() {
-      const modal = document.getElementById("grokModal");
-      const input = document.getElementById("grokKeyInput");
-      const clearBtn = document.getElementById("clearGrokBtn");
-      input.value = state.grokApiKey || "";
-      clearBtn.style.display = state.grokApiKey ? "inline-block" : "none";
+    function openGroqModal() {
+      const modal = document.getElementById("groqModal");
+      const input = document.getElementById("groqKeyInput");
+      const clearBtn = document.getElementById("clearGroqBtn");
+      input.value = state.groqApiKey || "";
+      clearBtn.style.display = state.groqApiKey ? "inline-block" : "none";
       modal.classList.add("open");
       setTimeout(() => input.focus(), 50);
     }
 
-    function closeGrokModal() {
-      document.getElementById("grokModal").classList.remove("open");
+    function closeGroqModal() {
+      document.getElementById("groqModal").classList.remove("open");
     }
 
-    function saveGrokKey() {
-      const val = document.getElementById("grokKeyInput").value.trim();
+    function saveGroqKey() {
+      const val = document.getElementById("groqKeyInput").value.trim();
       if (!val) {
-        clearGrokKey();
+        clearGroqKey();
         return;
       }
-      state.grokApiKey = val;
-      state.grokLimitExhausted = false;
+      state.groqApiKey = val;
+      state.groqStatusState = "active";
+      state.groqLoreQueue = [];
       state.nextShouldBeLore = true;
-      localStorage.setItem(GROK_STORAGE_KEY, val);
-      updateGrokButtonUI();
-      closeGrokModal();
-      showToast("Grok API подключён", "Лор-вопросы будут чередоваться с обычными");
-      refillGrokLoreBatch();
+      localStorage.setItem(GROQ_STORAGE_KEY, val);
+      updateGroqButtonUI();
+      closeGroqModal();
+      showToast("Groq API подключён", "Лор-вопросы будут чередоваться с обычными");
+      refillGroqLoreBatch();
     }
 
-    function clearGrokKey() {
-      state.grokApiKey = "";
-      state.grokLoreQueue = [];
-      state.grokLimitExhausted = false;
+    function clearGroqKey() {
+      state.groqApiKey = "";
+      state.groqLoreQueue = [];
+      state.groqStatusState = "idle";
       state.nextShouldBeLore = false;
-      localStorage.removeItem(GROK_STORAGE_KEY);
-      updateGrokButtonUI();
-      closeGrokModal();
+      localStorage.removeItem(GROQ_STORAGE_KEY);
+      updateGroqButtonUI();
+      closeGroqModal();
       showToast("Ключ удалён", "Игра продолжается в стандартном режиме Shikimori");
     }
 
-    function isGrokActive() {
-      return Boolean(state.grokApiKey && !state.grokLimitExhausted);
+    function isGroqActive() {
+      return Boolean(state.groqApiKey && state.groqStatusState === "active");
     }
 
-    // Подгрузка пачки лор-вопросов по аниме из первых 3 тиров (страницы 1–75)
-    async function refillGrokLoreBatch() {
-      if (!isGrokActive() || state.grokFetching) return;
-      if (state.grokLoreQueue.length >= 3) return;
+    // Берём тайтлы из уже закэшированных страниц тиров 1–3 (без лишнего спама к Shikimori)
+    async function collectTier1to3Animes() {
+      const pool = [];
+      for (const [pageNum, items] of state.pageCache.entries()) {
+        if (pageNum >= 1 && pageNum <= 75) {
+          for (const a of items) {
+            if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
+              pool.push(a);
+            }
+          }
+        }
+      }
 
-      state.grokFetching = true;
-      try {
-        // Собираем кандидатов из тиров 1–3
-        const pool = [];
-        const targetPages = new Set([
-          randInt(1, 16),
-          randInt(17, 40),
-          randInt(41, 75),
-          randInt(1, 40)
-        ]);
-
-        for (const p of targetPages) {
+      // Если кэш пока почти пустой — догружаем максимум 2 страницы из первых трёх тиров
+      if (pool.length < GROQ_BATCH_SIZE) {
+        const extraPages = [randInt(1, 20), randInt(21, 55)];
+        for (const p of extraPages) {
+          if (state.pageCache.has(p)) continue;
           try {
             const list = await fetchAnimePage(p);
             for (const a of list) {
-              if (!state.grokUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
+              if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
                 pool.push(a);
               }
             }
           } catch (_) {}
+          if (pool.length >= GROQ_BATCH_SIZE) break;
         }
+      }
 
-        const selected = shuffle(pool).slice(0, GROK_BATCH_SIZE);
+      return shuffle(pool).slice(0, GROQ_BATCH_SIZE);
+    }
+
+    // Подгрузка пачки лор-вопросов через Groq API
+    async function refillGroqLoreBatch() {
+      if (!isGroqActive() || state.groqFetching) return;
+      if (state.groqLoreQueue.length >= 3) return;
+
+      state.groqFetching = true;
+      try {
+        const selected = await collectTier1to3Animes();
         if (selected.length === 0) return;
 
         const animePromptList = selected.map(a => ({
@@ -1797,21 +1828,21 @@
         }));
 
         const systemPrompt =
-          "Ты составитель хардкорной, но честной викторины по лору аниме на русском языке. " +
+          "Ты составитель интересной и честной викторины по лору аниме на русском языке. " +
           "Для КАЖДОГО аниме из переданного списка придумай 1 конкретный вопрос по сюжету, миру, способностям или событиям этого тайтла " +
           "(не спрашивай год выхода, студию или имя главного героя). " +
           "Дай 4 варианта ответа на русском языке (ровно 1 правильный и 3 правдоподобных неправильных) и короткое пояснение (1 предложение). " +
-          "Верни СТРОГО валидный JSON-объект формата: " +
+          "Верни СТРОГО валидный JSON-объект без лишнего текста формата: " +
           '{"questions":[{"animeId":123,"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
 
-        const resp = await fetch(GROK_API_URL, {
+        const resp = await fetch(GROQ_API_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${state.grokApiKey}`
+            "Authorization": `Bearer ${state.groqApiKey}`
           },
           body: JSON.stringify({
-            model: GROK_MODEL,
+            model: GROQ_MODEL,
             temperature: 0.7,
             response_format: { type: "json_object" },
             messages: [
@@ -1822,10 +1853,14 @@
         });
 
         if (!resp.ok) {
-          if (resp.status === 401 || resp.status === 402 || resp.status === 403 || resp.status === 429) {
-            state.grokLimitExhausted = true;
-            updateGrokButtonUI();
-            showToast("Лимит Grok API исчерпан", "Продолжаем в обычном режиме с картинками");
+          if (resp.status === 401 || resp.status === 403) {
+            state.groqStatusState = "invalid";
+            updateGroqButtonUI();
+            showToast("Неверный ключ Groq API", "Проверь ключ gsk_... в настройках");
+          } else if (resp.status === 429 || resp.status === 402) {
+            state.groqStatusState = "limit";
+            updateGroqButtonUI();
+            showToast("Дневной лимит Groq исчерпан", "Продолжаем в обычном режиме с картинками");
           }
           return;
         }
@@ -1844,7 +1879,7 @@
           const cIdx = Number(item.correctIndex);
           if (cIdx < 0 || cIdx > 3) continue;
 
-          state.grokUsedAnimeIds.add(animeObj.id);
+          state.groqUsedAnimeIds.add(animeObj.id);
 
           const rawOpts = item.options.map((text, idx) => ({
             title: String(text),
@@ -1852,7 +1887,7 @@
             isCorrect: idx === cIdx
           }));
 
-          state.grokLoreQueue.push({
+          state.groqLoreQueue.push({
             isLore: true,
             anime: animeObj,
             imageUrl: "",
@@ -1863,9 +1898,9 @@
           });
         }
       } catch (_) {
-        // При сетевой ошибке или сбое парсинга тихо остаёмся в обычном режиме
+        // При сетевой ошибке тихо остаёмся в обычном режиме
       } finally {
-        state.grokFetching = false;
+        state.groqFetching = false;
       }
     }
 
@@ -2713,24 +2748,26 @@
       }
       updateFooterClue();
 
-      // Если подключён Grok API — пополняем пачку в фоне при малом остатке
-      if (isGrokActive() && state.grokLoreQueue.length <= 2) {
-        refillGrokLoreBatch();
+      // Если подключён Groq API — пополняем пачку в фоне при малом остатке
+      if (isGroqActive() && state.groqLoreQueue.length <= 2) {
+        refillGroqLoreBatch();
       }
 
       // Чередование: если сейчас очередь лор-вопроса и пачка не пуста — берём из неё
-      if (isGrokActive() && state.nextShouldBeLore && state.grokLoreQueue.length > 0) {
-        const loreQ = state.grokLoreQueue.shift();
+      if (isGroqActive() && state.nextShouldBeLore && state.groqLoreQueue.length > 0) {
+        const loreQ = state.groqLoreQueue.shift();
         state.nextShouldBeLore = false;
         renderQuestion(loreQ);
         state.isLoading = false;
-        if (state.grokLoreQueue.length <= 2) {
-          refillGrokLoreBatch();
+        if (state.groqLoreQueue.length <= 2) {
+          refillGroqLoreBatch();
         }
         return;
       }
 
-      if (isGrokActive() && state.grokLoreQueue.length > 0) {
+      if (isGroqActive() && state.grokLoreQueue?.length > 0) {
+        state.nextShouldBeLore = true;
+      } else if (isGroqActive() && state.groqLoreQueue.length > 0) {
         state.nextShouldBeLore = true;
       }
 
@@ -2781,8 +2818,8 @@
     // Обработка клавиатуры: только Konami и секретные слова/числа (отключено при открытой модалке)
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
-      if (document.getElementById("grokModal").classList.contains("open")) {
-        if (e.key === "Escape") closeGrokModal();
+      if (document.getElementById("groqModal").classList.contains("open")) {
+        if (e.key === "Escape") closeGroqModal();
         return;
       }
 
@@ -2858,11 +2895,11 @@
       }
     });
 
-    updateGrokButtonUI();
-    if (isGrokActive()) {
+    if (state.groqApiKey) {
+      state.groqStatusState = "active";
       state.nextShouldBeLore = true;
-      refillGrokLoreBatch();
     }
+    updateGroqButtonUI();
     loadRound(true);
   </script>
 </body>
