@@ -740,13 +740,6 @@
       font-weight: 500;
     }
 
-    .theme-hint-line {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #fbbf24;
-      opacity: 0.92;
-    }
-
     .next-btn {
       background-color: var(--accent);
       color: #ffffff;
@@ -771,9 +764,14 @@
       align-items: center;
       gap: 8px;
       margin-top: 2px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
-      opacity: 0.85;
+      opacity: 0.92;
+    }
+
+    .secret-clue-text {
+      color: var(--text-main);
+      opacity: 0.9;
     }
 
     .status-box {
@@ -1155,7 +1153,6 @@
             <div class="feedback-info">
               <div class="feedback-title" id="feedbackTitle"></div>
               <div class="feedback-details" id="feedbackDetails"></div>
-              <div class="theme-hint-line" id="themeHintLine" style="display: none;"></div>
             </div>
             <button class="next-btn" id="nextBtn" onclick="nextRound()">Дальше →</button>
           </div>
@@ -1163,14 +1160,14 @@
 
         <div class="footer-bar">
           <span id="unlockedCounter">Темы: 0 / 10</span>
-          <span>секреты : попробуй ввести что-нибудь на ENG прямо с клавиатуры (когда захочешь).</span>
+          <span class="secret-clue-text" id="secretClueText">Секреты вводятся с клавиатуры на EN прямо во время игры — фразы или названия вводить без пробелов.</span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Намёк на тему Linkin Park -->
-  <div class="lp-lyric-hint" id="lpLyricHint">I can't feel...</div>
+  <div class="lp-lyric-hint" id="lpLyricHint">«I can't feel...»</div>
 
   <!-- Оверлей измерителя дивергенции и Врат Штейна (okabe) -->
   <div class="nixie-overlay" id="nixieOverlay">
@@ -1340,16 +1337,23 @@
       reset: "default"
     };
 
-    // Паттерны названий аниме, для которых существует тема (для подсказки после ответа)
-    const THEMED_ANIME_PATTERNS = [
-      { themeKey: "jojo", rx: /\bjojo\b|невероятн.*приключени.*джоджо/i },
-      { themeKey: "eva", rx: /\bevangelion\b|евангелион/i },
-      { themeKey: "umamusume", rx: /\buma\s?musume\b|девушк.*пони/i },
-      { themeKey: "bebop", rx: /\bcowboy bebop\b|ковбой бибоп/i },
-      { themeKey: "steinsgate", rx: /\bsteins;?\s?gate\b|врата штейна/i },
-      { themeKey: "nhk", rx: /\bnhk ni youkoso\b|добро пожаловать в nhk/i },
-      { themeKey: "gto", rx: /\bgreat teacher onizuka\b|\bgto\b|крутой учитель онидзука/i },
-      { themeKey: "souleater", rx: /\bsoul eater\b|пожиратель душ/i }
+    // Пул подсказок (со 2-го раунда 50% шанс появления, случайный порядок, найденные исключаются)
+    const RANDOM_CLUES = [
+      { id: "theme:jojo", text: "Секрет: коронная фраза 120-летнего вампира или название его аниме" },
+      { id: "theme:eva", text: "Секрет: организация, отражающая атаки ангелов" },
+      { id: "theme:steinsgate", text: "Секрет: они что-то добавляют в Dr Pepper, отчего мы чувствуем себя Mad Scientist (фраза персонажа или название аниме)" },
+      { id: "theme:bebop", text: "Секрет: See you, space cowboy (название аниме или финальное слово главного героя)" },
+      { id: "theme:nhk", text: "Секрет: Это всё заговор! Организация против хиккикомори!" },
+      { id: "theme:gto", text: "Секрет: крутой учитель, 22 года, холост (3 буквы или фамилия)" },
+      { id: "theme:umamusume", text: "Секрет: поняшки бегают (название аниме или пропущенное слово - omatsuri ***** )" },
+      { id: "theme:souleater", text: "Секрет: пожиратель душ" },
+      { id: "theme:hentai", text: "Секрет: аниме в жанре эротика" },
+      { id: "egg:okabe", text: "Секрет: фамилия Mad Scientist" },
+      { id: "egg:12800000", text: "Секрет: окажись в 5738 году, назвав число диаметра Земли в метрах" },
+      { id: "egg:ae86", text: "Секрет: модель легендарной тойоты" },
+      { id: "egg:vinland", text: "Секрет: земля Викингов" },
+      { id: "egg:baka", text: "Секрет: перестань быть цундере. только попробуй ещё раз сказать это слово!" },
+      { id: "egg:konami", text: "Секрет: классическое комбо многих игр, выходивших на Nintendo" }
     ];
 
     // Строчки Linkin Park для раундов 1–10
@@ -1431,6 +1435,8 @@
       isLoading: false,
       currentTheme: "default",
       unlockedThemes: new Set(),
+      foundSecrets: new Set(),
+      activeClueId: null,
       keyBuffer: "",
       konamiProgress: 0,
       lastKonamiRound: -999,
@@ -1453,6 +1459,43 @@
       toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
     }
 
+    function markSecretFound(secretId) {
+      state.foundSecrets.add(secretId);
+      if (state.activeClueId === secretId) {
+        const el = document.getElementById("secretClueText");
+        if (el) el.textContent = "";
+        state.activeClueId = null;
+      }
+    }
+
+    function updateFooterClue() {
+      const el = document.getElementById("secretClueText");
+      if (!el) return;
+
+      if (state.round === 1) {
+        state.activeClueId = null;
+        el.textContent = "Секреты вводятся с клавиатуры на EN прямо во время игры — фразы или названия вводить без пробелов.";
+        return;
+      }
+
+      const available = RANDOM_CLUES.filter(c => !state.foundSecrets.has(c.id));
+      if (available.length === 0) {
+        state.activeClueId = null;
+        el.textContent = "";
+        return;
+      }
+
+      // 50% общий шанс появления подсказки в новом раунде
+      if (Math.random() < 0.5) {
+        const chosen = available[randInt(0, available.length - 1)];
+        state.activeClueId = chosen.id;
+        el.textContent = chosen.text;
+      } else {
+        state.activeClueId = null;
+        el.textContent = "";
+      }
+    }
+
     function updateLpHint() {
       const el = document.getElementById("lpLyricHint");
       if (!el) return;
@@ -1466,25 +1509,15 @@
         el.textContent = `«${LP_ROUND_LYRICS[state.round - 1]}»`;
       } else {
         el.classList.add("direct-hint");
-        el.textContent = "ладно. просто напечатай уже эту группу с клавиатуры";
+        el.textContent = "ладно. просто напечатай уже эту группу с клавиатуры (без пробелов)";
       }
-    }
-
-    function detectThemedAnime(animeObj) {
-      if (!animeObj) return null;
-      const combined = `${animeObj.name || ""} ${animeObj.russian || ""}`;
-      for (const entry of THEMED_ANIME_PATTERNS) {
-        if (entry.rx.test(combined)) {
-          return entry.themeKey;
-        }
-      }
-      return null;
     }
 
     // --- АУДИО (ae86 -> Gas Gas Gas .ogg) ---
     let eurobeatAudio = null;
 
     function playEurobeat() {
+      markSecretFound("egg:ae86");
       if (!eurobeatAudio) {
         eurobeatAudio = new Audio("./audio/gas_gas_gas.ogg");
         eurobeatAudio.volume = 0.35;
@@ -1510,8 +1543,9 @@
       document.getElementById("audioStopBtn").classList.remove("visible");
     }
 
-    // --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe) ---
+    // --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe / rintaro) ---
     function triggerDivergenceMeter() {
+      markSecretFound("egg:okabe");
       if (state.nixieRunning) return;
       state.nixieRunning = true;
 
@@ -1569,6 +1603,7 @@
     // --- ПАСХАЛКА: VINLAND (vinland) ---
     let vinlandTimer = null;
     function triggerVinland() {
+      markSecretFound("egg:vinland");
       const overlay = document.getElementById("vinlandOverlay");
       overlay.querySelectorAll(".vinland-mote").forEach(el => el.remove());
 
@@ -1594,6 +1629,7 @@
     // --- ПАСХАЛКА: DR. STONE (12800000) ---
     let petrifyTimer = null;
     function triggerPetrification() {
+      markSecretFound("egg:12800000");
       const beam = document.getElementById("petrifyBeam");
       beam.classList.remove("active");
       void beam.offsetWidth;
@@ -1657,6 +1693,7 @@
       } else {
         document.body.dataset.theme = themeKey;
         state.unlockedThemes.add(themeKey);
+        markSecretFound(`theme:${themeKey}`);
       }
 
       updateLpHint();
@@ -2146,9 +2183,6 @@
 
       const fb = document.getElementById("feedbackBox");
       fb.classList.remove("visible");
-      const hintLine = document.getElementById("themeHintLine");
-      hintLine.style.display = "none";
-      hintLine.textContent = "";
 
       document.getElementById("statusBox").style.display = "none";
       const quizArea = document.getElementById("quizArea");
@@ -2215,16 +2249,6 @@
       document.getElementById("feedbackDetails").innerHTML =
         `${extra}Тайтл: <a href="${animeUrl}" target="_blank" rel="noopener noreferrer">${title}${sub}</a> · Рейтинг: ${score}`;
 
-      // Намёк, если у выпавшего аниме есть скрытая тема (и она ещё не открыта)
-      const matchedTheme = detectThemedAnime(q.anime);
-      const hintLine = document.getElementById("themeHintLine");
-      if (matchedTheme && !state.unlockedThemes.has(matchedTheme)) {
-        hintLine.textContent = "Этот тайтл не так прост. Самое время ввести связанное с ним слово (а может, название?)";
-        hintLine.style.display = "block";
-      } else {
-        hintLine.style.display = "none";
-      }
-
       document.getElementById("feedbackBox").classList.add("visible");
     }
 
@@ -2267,6 +2291,7 @@
       } else {
         updateLpHint();
       }
+      updateFooterClue();
 
       if (state.preloadedQuestion) {
         const q = state.preloadedQuestion;
@@ -2312,7 +2337,7 @@
       }
     });
 
-    // Обработка клавиатуры: только Konami и секретные слова/числа (выбор ответов 1-4 и Пробел убраны)
+    // Обработка клавиатуры: только Konami и секретные слова/числа
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
 
@@ -2334,6 +2359,7 @@
           }
           state.lastKonamiRound = state.round;
           state.roundAttemptsLeft = 2;
+          markSecretFound("egg:konami");
           showToast("Код Конами", "Даны 2 попытки на этот вопрос");
           return;
         }
@@ -2356,6 +2382,7 @@
         if (state.keyBuffer.endsWith("baka")) {
           state.keyBuffer = "";
           state.bakaMode = true;
+          markSecretFound("egg:baka");
           showToast("B-BAKA!", "Цундэрэ-реплики активированы для ответа");
           return;
         }
