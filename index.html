@@ -1159,7 +1159,6 @@
         </div>
 
         <div class="footer-bar">
-          <span id="unlockedCounter">Темы: 0 / 10</span>
           <span class="secret-clue-text" id="secretClueText">Секреты вводятся с клавиатуры на EN прямо во время игры — фразы или названия вводить без пробелов.</span>
         </div>
       </div>
@@ -1711,7 +1710,6 @@
       document.getElementById("lblScore").textContent = theme.labels[1];
       document.getElementById("lblStreak").textContent = theme.labels[2];
       document.getElementById("nextBtn").textContent = theme.nextText;
-      document.getElementById("unlockedCounter").textContent = `Темы: ${state.unlockedThemes.size} / 10`;
 
       if (!theme.bg) {
         bgArt.classList.remove("active");
@@ -1739,7 +1737,7 @@
         if (themeKey === "default") {
           showToast("Тема сброшена", "Возврат к стандартному оформлению");
         } else {
-          showToast(`Открыта тема: ${theme.name}`, `Разблокировано: ${state.unlockedThemes.size} из 10`);
+          showToast(`Открыта тема: ${theme.name}`, "Оформление применено");
         }
       }
     }
