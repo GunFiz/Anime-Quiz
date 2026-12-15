@@ -46,8 +46,10 @@
       background-color: var(--bg-color);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 16px;
       padding: 20px;
       line-height: 1.45;
       position: relative;
@@ -742,7 +744,7 @@
       margin-top: 6px;
       font-size: 12px;
       color: #fbbf24;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .next-btn {
@@ -771,7 +773,7 @@
       margin-top: 2px;
       font-size: 11px;
       color: var(--text-muted);
-      opacity: 0.82;
+      opacity: 0.85;
     }
 
     .status-box {
@@ -792,23 +794,38 @@
       cursor: pointer;
     }
 
-    /* --- НАМЁК НА LINKIN PARK В УГЛУ ЭКРАНА --- */
+    /* --- НАМЁК НА LINKIN PARK (ЗАМЕТНАЯ ПЛАШКА ПОД КАРТОЧКОЙ) --- */
     .lp-lyric-hint {
-      position: fixed;
-      bottom: 16px;
-      left: 20px;
+      position: relative;
       z-index: 4;
-      max-width: 440px;
-      font-size: 12px;
+      max-width: 900px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(16, 20, 29, 0.72);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      font-size: 14px;
       font-style: italic;
-      color: rgba(237, 241, 248, 0.56);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      font-weight: 500;
+      letter-spacing: 0.25px;
+      color: #f8fafc;
+      text-align: center;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .lp-lyric-hint.direct-hint {
+      font-style: normal;
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(35, 14, 18, 0.82);
     }
 
     .lp-lyric-hint.hidden {
       opacity: 0;
+      transform: translateY(6px);
+      display: none;
     }
 
     /* --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe) --- */
@@ -817,11 +834,14 @@
       inset: 0;
       z-index: 45;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(6, 8, 10, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      gap: 20px;
+      padding: 20px;
+      background: rgba(6, 8, 10, 0.78);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease;
@@ -839,6 +859,7 @@
       border: 2px solid #78350f;
       border-radius: 12px;
       box-shadow: 0 0 45px rgba(245, 158, 11, 0.25), 0 24px 60px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .nixie-tube {
@@ -876,6 +897,39 @@
     .nixie-digit.locked {
       color: #ffbe55;
       text-shadow: 0 0 8px #ff9100, 0 0 22px #ff6a00, 0 0 36px rgba(255, 115, 0, 0.95);
+    }
+
+    .steins-gate-banner {
+      padding: 18px 32px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(28, 18, 10, 0.94) 0%, rgba(15, 11, 8, 0.96) 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.45), inset 0 0 18px rgba(251, 191, 36, 0.16);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .steins-gate-banner.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .steins-gate-banner .sg-main {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fde68a;
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .steins-gate-banner .sg-sub {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: #fb923c;
     }
 
     /* --- ПАСХАЛКА: VINLAND (Разоружение) --- */
@@ -1051,15 +1105,15 @@
       .footer-bar {
         display: none;
       }
-      .lp-lyric-hint {
-        display: none;
-      }
       .nixie-tube {
         width: 32px;
         height: 62px;
       }
       .nixie-digit {
         font-size: 30px;
+      }
+      .steins-gate-banner .sg-main {
+        font-size: 18px;
       }
     }
   </style>
@@ -1109,18 +1163,22 @@
 
         <div class="footer-bar">
           <span id="unlockedCounter">Темы: 0 / 10</span>
-          <span>1–4 — ответ, Пробел — дальше · секреты : попробуй ввести что-нибудь на ENG прямо с клавиатуры (когда захочешь).</span>
+          <span>секреты : попробуй ввести что-нибудь на ENG прямо с клавиатуры (когда захочешь).</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Намёк на тему Linkin Park в нижнем левом углу -->
+  <!-- Намёк на тему Linkin Park -->
   <div class="lp-lyric-hint" id="lpLyricHint">I can't feel...</div>
 
-  <!-- Оверлей измерителя дивергенции (okabe) -->
+  <!-- Оверлей измерителя дивергенции и Врат Штейна (okabe) -->
   <div class="nixie-overlay" id="nixieOverlay">
     <div class="nixie-case" id="nixieCase"></div>
+    <div class="steins-gate-banner" id="steinsGateBanner">
+      <div class="sg-main">ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА</div>
+      <div class="sg-sub">DIVERGENCE 1.048596% · EL PSY KONGROO</div>
+    </div>
   </div>
 
   <!-- Оверлей Vinland (vinland) -->
@@ -1404,8 +1462,10 @@
       }
       el.classList.remove("hidden");
       if (state.round <= LP_ROUND_LYRICS.length) {
-        el.textContent = LP_ROUND_LYRICS[state.round - 1];
+        el.classList.remove("direct-hint");
+        el.textContent = `«${LP_ROUND_LYRICS[state.round - 1]}»`;
       } else {
+        el.classList.add("direct-hint");
         el.textContent = "ладно. просто напечатай уже эту группу с клавиатуры";
       }
     }
@@ -1421,7 +1481,7 @@
       return null;
     }
 
-    // --- АУДИО (ae86 -> Gas Gas Gas) ---
+    // --- АУДИО (ae86 -> Gas Gas Gas .ogg) ---
     let eurobeatAudio = null;
 
     function playEurobeat() {
@@ -1457,9 +1517,12 @@
 
       const overlay = document.getElementById("nixieOverlay");
       const container = document.getElementById("nixieCase");
+      const banner = document.getElementById("steinsGateBanner");
       const targetChars = ["1", ".", "0", "4", "8", "5", "9", "6"];
 
+      banner.classList.remove("visible");
       container.innerHTML = "";
+
       const digitEls = targetChars.map(() => {
         const tube = document.createElement("div");
         tube.className = "nixie-tube";
@@ -1487,16 +1550,20 @@
           locked[idx] = true;
           digitEls[idx].textContent = ch;
           digitEls[idx].classList.add("locked");
-        }, 700 + idx * 210);
+        }, 650 + idx * 200);
       });
 
-      const totalTime = 700 + targetChars.length * 210 + 650;
+      const lockFinishTime = 650 + targetChars.length * 200;
       setTimeout(() => {
         clearInterval(spinInterval);
+        banner.classList.add("visible");
+      }, lockFinishTime + 150);
+
+      setTimeout(() => {
         overlay.classList.remove("active");
+        banner.classList.remove("visible");
         state.nixieRunning = false;
-        showToast("Вы достигли Врат Штейна", "Divergence: 1.048596%");
-      }, totalTime);
+      }, lockFinishTime + 2500);
     }
 
     // --- ПАСХАЛКА: VINLAND (vinland) ---
@@ -2245,7 +2312,7 @@
       }
     });
 
-    // Обработка клавиатуры: 1-4 (ответ), Пробел/Enter (дальше), Konami и секретные слова/числа
+    // Обработка клавиатуры: только Konami и секретные слова/числа (выбор ответов 1-4 и Пробел убраны)
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
 
@@ -2316,19 +2383,6 @@
           playEurobeat();
           return;
         }
-      }
-
-      if (state.isLoading || !state.currentQuestion) return;
-
-      if (!state.answered && ["1", "2", "3", "4"].includes(e.key)) {
-        const idx = parseInt(e.key, 10) - 1;
-        const buttons = document.querySelectorAll(".option-btn");
-        if (buttons[idx] && state.currentQuestion.options[idx]) {
-          handleAnswer(buttons[idx], state.currentQuestion.options[idx], state.currentQuestion);
-        }
-      } else if (state.answered && (e.key === " " || e.key === "Enter")) {
-        e.preventDefault();
-        nextRound();
       }
     });
 
