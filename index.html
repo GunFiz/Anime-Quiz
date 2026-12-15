@@ -384,7 +384,7 @@
       border-radius: var(--card-radius);
       padding: 24px 26px;
       box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+      transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease, filter 0.35s ease;
     }
 
     body.has-art .prompt-text,
@@ -427,6 +427,7 @@
       border-radius: 50%;
       background-color: var(--dot-color);
       box-shadow: 0 0 10px var(--dot-color);
+      cursor: pointer;
       transition: background-color 0.3s ease, box-shadow 0.3s ease;
     }
 
@@ -452,6 +453,31 @@
 
     .theme-badge.visible {
       display: inline-block;
+    }
+
+    .audio-stop-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: rgba(220, 38, 38, 0.24);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .audio-stop-btn.visible {
+      display: inline-flex;
+    }
+
+    .audio-stop-btn:hover {
+      background-color: rgba(220, 38, 38, 0.45);
+      border-color: #fca5a5;
     }
 
     .stats {
@@ -569,7 +595,7 @@
       display: flex;
       align-items: center;
       gap: 13px;
-      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease, opacity 0.35s ease;
     }
 
     .option-btn:hover:not(:disabled) {
@@ -636,6 +662,13 @@
 
     .option-btn.correct .opt-sub {
       color: #8ce0a3;
+    }
+
+    .option-btn.tried-wrong {
+      background-color: rgba(180, 83, 9, 0.25);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: var(--text-muted);
+      opacity: 0.72;
     }
 
     .option-btn.wrong {
@@ -705,6 +738,13 @@
       font-weight: 500;
     }
 
+    .theme-hint-line {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #fbbf24;
+      opacity: 0.9;
+    }
+
     .next-btn {
       background-color: var(--accent);
       color: #ffffff;
@@ -724,12 +764,14 @@
 
     .footer-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-top: 2px;
       font-size: 11px;
       color: var(--text-muted);
-      opacity: 0.75;
+      opacity: 0.82;
     }
 
     .status-box {
@@ -748,6 +790,202 @@
       padding: 9px 16px;
       font-size: 13px;
       cursor: pointer;
+    }
+
+    /* --- НАМЁК НА LINKIN PARK В УГЛУ ЭКРАНА --- */
+    .lp-lyric-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 20px;
+      z-index: 4;
+      max-width: 440px;
+      font-size: 12px;
+      font-style: italic;
+      color: rgba(237, 241, 248, 0.56);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .lp-lyric-hint.hidden {
+      opacity: 0;
+    }
+
+    /* --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe) --- */
+    .nixie-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 8, 10, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .nixie-overlay.active {
+      opacity: 1;
+    }
+
+    .nixie-case {
+      display: flex;
+      gap: 10px;
+      padding: 18px 22px;
+      background: linear-gradient(180deg, #1b1815 0%, #0e0c0a 100%);
+      border: 2px solid #78350f;
+      border-radius: 12px;
+      box-shadow: 0 0 45px rgba(245, 158, 11, 0.25), 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .nixie-tube {
+      width: 44px;
+      height: 82px;
+      border-radius: 22px 22px 6px 6px;
+      background: radial-gradient(circle at 50% 45%, rgba(251, 146, 60, 0.16) 0%, rgba(18, 13, 10, 0.94) 75%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nixie-tube::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 4px 4px;
+      pointer-events: none;
+    }
+
+    .nixie-digit {
+      font-family: var(--font-mono);
+      font-size: 44px;
+      font-weight: 500;
+      color: #ff9d2e;
+      text-shadow: 0 0 6px #ff7b00, 0 0 16px #ff5500, 0 0 28px rgba(255, 85, 0, 0.8);
+      user-select: none;
+    }
+
+    .nixie-digit.locked {
+      color: #ffbe55;
+      text-shadow: 0 0 8px #ff9100, 0 0 22px #ff6a00, 0 0 36px rgba(255, 115, 0, 0.95);
+    }
+
+    /* --- ПАСХАЛКА: VINLAND (Разоружение) --- */
+    .vinland-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, rgba(254, 243, 199, 0.34) 0%, rgba(217, 119, 6, 0.24) 60%, rgba(15, 12, 8, 0.62) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+      overflow: hidden;
+    }
+
+    .vinland-overlay.active {
+      opacity: 1;
+    }
+
+    .vinland-quote {
+      position: relative;
+      z-index: 2;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #fef3c7;
+      text-align: center;
+      text-shadow: 0 2px 14px rgba(120, 53, 15, 0.95), 0 0 30px rgba(245, 158, 11, 0.65);
+    }
+
+    body.vinland-calm .option-btn {
+      border-color: transparent !important;
+      background-color: rgba(254, 243, 199, 0.08) !important;
+    }
+
+    body.vinland-calm .app {
+      border-color: rgba(251, 191, 36, 0.65) !important;
+      box-shadow: 0 0 40px rgba(251, 191, 36, 0.25) !important;
+    }
+
+    @keyframes floatMote {
+      0% {
+        transform: translate(0, 0) scale(0.8);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(110px, -90px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .vinland-mote {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fde68a;
+      box-shadow: 0 0 8px #fbbf24;
+      animation: floatMote 3.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* --- ПАСХАЛКА: DR. STONE (12800000) --- */
+    .petrify-beam {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(16, 185, 129, 0.35) 35%,
+        rgba(167, 243, 208, 0.95) 50%,
+        rgba(16, 185, 129, 0.35) 65%,
+        transparent 100%
+      );
+      transform: translateX(-100%);
+    }
+
+    @keyframes petrifySweep {
+      0% {
+        opacity: 1;
+        transform: translateX(-100%);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(0%);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+    }
+
+    .petrify-beam.active {
+      animation: petrifySweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.petrified .app,
+    body.petrified .bg-art {
+      filter: grayscale(1) contrast(1.18) brightness(0.92) !important;
     }
 
     /* Плавная шторка затемнения для бесшовной смены темы и подгрузки фона */
@@ -813,6 +1051,16 @@
       .footer-bar {
         display: none;
       }
+      .lp-lyric-hint {
+        display: none;
+      }
+      .nixie-tube {
+        width: 32px;
+        height: 62px;
+      }
+      .nixie-digit {
+        font-size: 30px;
+      }
     }
   </style>
 </head>
@@ -824,9 +1072,10 @@
   <div class="app">
     <div class="header">
       <div class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-dot" id="brandDot" title="•••"></span>
         <h1 id="appTitle">Аниме-квиз</h1>
         <span class="theme-badge" id="themeBadge"></span>
+        <button class="audio-stop-btn" id="audioStopBtn" onclick="stopEurobeat()">■ GAS GAS GAS</button>
       </div>
       <div class="stats">
         <div class="stat-item"><span id="lblRound">Раунд:</span><strong id="statRound">1</strong></div>
@@ -852,6 +1101,7 @@
             <div class="feedback-info">
               <div class="feedback-title" id="feedbackTitle"></div>
               <div class="feedback-details" id="feedbackDetails"></div>
+              <div class="theme-hint-line" id="themeHintLine" style="display: none;"></div>
             </div>
             <button class="next-btn" id="nextBtn" onclick="nextRound()">Дальше →</button>
           </div>
@@ -859,11 +1109,27 @@
 
         <div class="footer-bar">
           <span id="unlockedCounter">Темы: 0 / 10</span>
-          <span>Клавиши: 1–4 — ответ, Пробел / Enter — дальше</span>
+          <span>1–4 — ответ, Пробел — дальше · секреты : попробуй ввести что-нибудь на ENG прямо с клавиатуры (когда захочешь).</span>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Намёк на тему Linkin Park в нижнем левом углу -->
+  <div class="lp-lyric-hint" id="lpLyricHint">I can't feel...</div>
+
+  <!-- Оверлей измерителя дивергенции (okabe) -->
+  <div class="nixie-overlay" id="nixieOverlay">
+    <div class="nixie-case" id="nixieCase"></div>
+  </div>
+
+  <!-- Оверлей Vinland (vinland) -->
+  <div class="vinland-overlay" id="vinlandOverlay">
+    <div class="vinland-quote">You have no enemies. No one has any enemies.</div>
+  </div>
+
+  <!-- Луч окаменения (12800000) -->
+  <div class="petrify-beam" id="petrifyBeam"></div>
 
   <div class="theme-curtain" id="themeCurtain"></div>
 
@@ -980,23 +1246,27 @@
       }
     };
 
-    // Словарь кодовых фраз (пробелы и регистр при вводе игнорируются)
+    // Словарь кодовых фраз тем (пробелы и регистр при вводе игнорируются)
     const SECRET_CODES = {
       konodioda: "jojo",
       zawarudo: "jojo",
+      jojo: "jojo",
       nerv: "eva",
       shiji: "eva",
       shinji: "eva",
       asuka: "eva",
+      evangelion: "eva",
       umamusume: "umamusume",
       mambo: "umamusume",
       agnes: "umamusume",
       bang: "bebop",
       spacecowboy: "bebop",
       bebop: "bebop",
+      cowboybebop: "bebop",
       elpsykongroo: "steinsgate",
       elpsycongroo: "steinsgate",
       tuturu: "steinsgate",
+      steinsgate: "steinsgate",
       nhk: "nhk",
       misaki: "nhk",
       gto: "gto",
@@ -1011,6 +1281,59 @@
       default: "default",
       reset: "default"
     };
+
+    // Паттерны названий аниме, для которых существует тема (для подсказки после ответа)
+    const THEMED_ANIME_PATTERNS = [
+      { themeKey: "jojo", rx: /\bjojo\b|невероятн.*приключени.*джоджо/i },
+      { themeKey: "eva", rx: /\bevangelion\b|евангелион/i },
+      { themeKey: "umamusume", rx: /\buma\s?musume\b|девушк.*пони/i },
+      { themeKey: "bebop", rx: /\bcowboy bebop\b|ковбой бибоп/i },
+      { themeKey: "steinsgate", rx: /\bsteins;?\s?gate\b|врата штейна/i },
+      { themeKey: "nhk", rx: /\bnhk ni youkoso\b|добро пожаловать в nhk/i },
+      { themeKey: "gto", rx: /\bgreat teacher onizuka\b|\bgto\b|крутой учитель онидзука/i },
+      { themeKey: "souleater", rx: /\bsoul eater\b|пожиратель душ/i }
+    ];
+
+    // Строчки Linkin Park для раундов 1–10
+    const LP_ROUND_LYRICS = [
+      "I can't feel...",
+      "And now you've become a part of me",
+      "Crawling in my skin, these wounds, they will not heal",
+      "I've become so numb, I can't feel you there",
+      "I tried so hard and got so far...",
+      "What I've done — I'll face myself",
+      "I'm breaking the habit tonight",
+      "Cause I'm only a crack in this castle of glass",
+      "When my time comes, forget the wrong that I've done",
+      "In the end, it doesn't even matter..."
+    ];
+
+    const KONAMI_SEQUENCE = [
+      "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
+      "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight",
+      "b", "a"
+    ];
+    const KONAMI_COOLDOWN = 17;
+
+    const BAKA_OK_LINES = [
+      "Дурак! Это всем известно.",
+      "Н-ну, повезло тебе в этот раз. Не зазнавайся!",
+      "Хмф, даже я бы угадала. Но ладно, засчитано.",
+      "Не то чтобы я в тебя верила... но молодец, ба-бака!",
+      "Слишком просто! Давай дальше, пока не расслабился.",
+      "Ладно-ладно, шаришь. Только не подумай, что я рада!",
+      "Угадал? Ну... допустим, ты не совсем безнадёжен."
+    ];
+
+    const BAKA_ERR_LINES = [
+      "Б-бака! Ты вообще аниме смотришь?!",
+      "Серьёзно?! Даже мне стыдно за такой ответ!",
+      "Ну ты и балбес! Соберись уже!",
+      "Хмф, я так и знала, что напортачишь, дурачок!",
+      "Мимо! Похоже, сегодня мозг ушёл в отпуск.",
+      "Эй, не смотри на меня так! Сам нажал не туда, ба-бака!",
+      "Провал! Тренируйся ещё, неуч."
+    ];
 
     // 5 тиров распределения по 150 страницам (25% / 35% / 24% / 11% / 5%)
     const TIERS = [
@@ -1050,7 +1373,15 @@
       isLoading: false,
       currentTheme: "default",
       unlockedThemes: new Set(),
-      keyBuffer: ""
+      keyBuffer: "",
+      konamiProgress: 0,
+      lastKonamiRound: -999,
+      roundAttemptsLeft: 1,
+      dotClicks: 0,
+      mercyUsed: false,
+      mercyRoundsLeft: 0,
+      bakaMode: false,
+      nixieRunning: false
     };
 
     let toastTimer = null;
@@ -1062,6 +1393,150 @@
       box.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    function updateLpHint() {
+      const el = document.getElementById("lpLyricHint");
+      if (!el) return;
+      if (state.unlockedThemes.has("lp")) {
+        el.classList.add("hidden");
+        return;
+      }
+      el.classList.remove("hidden");
+      if (state.round <= LP_ROUND_LYRICS.length) {
+        el.textContent = LP_ROUND_LYRICS[state.round - 1];
+      } else {
+        el.textContent = "ладно. просто напечатай уже эту группу с клавиатуры";
+      }
+    }
+
+    function detectThemedAnime(animeObj) {
+      if (!animeObj) return null;
+      const combined = `${animeObj.name || ""} ${animeObj.russian || ""}`;
+      for (const entry of THEMED_ANIME_PATTERNS) {
+        if (entry.rx.test(combined)) {
+          return entry.themeKey;
+        }
+      }
+      return null;
+    }
+
+    // --- АУДИО (ae86 -> Gas Gas Gas) ---
+    let eurobeatAudio = null;
+
+    function playEurobeat() {
+      if (!eurobeatAudio) {
+        eurobeatAudio = new Audio("./audio/gas_gas_gas.mp3");
+        eurobeatAudio.volume = 0.35;
+        eurobeatAudio.addEventListener("ended", () => {
+          document.getElementById("audioStopBtn").classList.remove("visible");
+        });
+        eurobeatAudio.addEventListener("error", () => {
+          document.getElementById("audioStopBtn").classList.remove("visible");
+          showToast("Аудио не найдено", "Положи файл audio/gas_gas_gas.mp3");
+        });
+      }
+      eurobeatAudio.currentTime = 0;
+      eurobeatAudio.play().then(() => {
+        document.getElementById("audioStopBtn").classList.add("visible");
+      }).catch(() => {});
+    }
+
+    function stopEurobeat() {
+      if (eurobeatAudio) {
+        eurobeatAudio.pause();
+        eurobeatAudio.currentTime = 0;
+      }
+      document.getElementById("audioStopBtn").classList.remove("visible");
+    }
+
+    // --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe) ---
+    function triggerDivergenceMeter() {
+      if (state.nixieRunning) return;
+      state.nixieRunning = true;
+
+      const overlay = document.getElementById("nixieOverlay");
+      const container = document.getElementById("nixieCase");
+      const targetChars = ["1", ".", "0", "4", "8", "5", "9", "6"];
+
+      container.innerHTML = "";
+      const digitEls = targetChars.map(() => {
+        const tube = document.createElement("div");
+        tube.className = "nixie-tube";
+        const span = document.createElement("span");
+        span.className = "nixie-digit";
+        span.textContent = "0";
+        tube.appendChild(span);
+        container.appendChild(tube);
+        return span;
+      });
+
+      overlay.classList.add("active");
+
+      const locked = new Array(targetChars.length).fill(false);
+      const spinInterval = setInterval(() => {
+        for (let i = 0; i < digitEls.length; i++) {
+          if (!locked[i]) {
+            digitEls[i].textContent = i === 1 ? "." : String(randInt(0, 9));
+          }
+        }
+      }, 45);
+
+      targetChars.forEach((ch, idx) => {
+        setTimeout(() => {
+          locked[idx] = true;
+          digitEls[idx].textContent = ch;
+          digitEls[idx].classList.add("locked");
+        }, 700 + idx * 210);
+      });
+
+      const totalTime = 700 + targetChars.length * 210 + 650;
+      setTimeout(() => {
+        clearInterval(spinInterval);
+        overlay.classList.remove("active");
+        state.nixieRunning = false;
+        showToast("Вы достигли Врат Штейна", "Divergence: 1.048596%");
+      }, totalTime);
+    }
+
+    // --- ПАСХАЛКА: VINLAND (vinland) ---
+    let vinlandTimer = null;
+    function triggerVinland() {
+      const overlay = document.getElementById("vinlandOverlay");
+      overlay.querySelectorAll(".vinland-mote").forEach(el => el.remove());
+
+      for (let i = 0; i < 18; i++) {
+        const mote = document.createElement("span");
+        mote.className = "vinland-mote";
+        mote.style.left = `${randInt(10, 90)}%`;
+        mote.style.top = `${randInt(20, 88)}%`;
+        mote.style.animationDelay = `${(Math.random() * 0.9).toFixed(2)}s`;
+        overlay.appendChild(mote);
+      }
+
+      document.body.classList.add("vinland-calm");
+      overlay.classList.add("active");
+
+      clearTimeout(vinlandTimer);
+      vinlandTimer = setTimeout(() => {
+        overlay.classList.remove("active");
+        document.body.classList.remove("vinland-calm");
+      }, 3200);
+    }
+
+    // --- ПАСХАЛКА: DR. STONE (12800000) ---
+    let petrifyTimer = null;
+    function triggerPetrification() {
+      const beam = document.getElementById("petrifyBeam");
+      beam.classList.remove("active");
+      void beam.offsetWidth;
+      beam.classList.add("active");
+
+      document.body.classList.add("petrified");
+      clearTimeout(petrifyTimer);
+      petrifyTimer = setTimeout(() => {
+        document.body.classList.remove("petrified");
+      }, 2600);
     }
 
     let themeTransitionId = 0;
@@ -1097,7 +1572,6 @@
       const curtain = document.getElementById("themeCurtain");
       const bgArt = document.getElementById("bgArt");
 
-      // Запускаем плавное затемнение экрана и одновременно грузим фон
       curtain.classList.add("active");
 
       const minFadePromise = new Promise(r => setTimeout(r, 270));
@@ -1111,13 +1585,14 @@
 
       if (transitionId !== themeTransitionId) return;
 
-      // Применяем палитру, бейджи и подписи карточки под прикрытием темноты
       if (themeKey === "default") {
         delete document.body.dataset.theme;
       } else {
         document.body.dataset.theme = themeKey;
         state.unlockedThemes.add(themeKey);
       }
+
+      updateLpHint();
 
       const badgeEl = document.getElementById("themeBadge");
       if (theme.badge) {
@@ -1144,7 +1619,6 @@
       } else {
         bgArt.classList.remove("active");
         document.body.classList.remove("has-art");
-        // Если картинка грузится дольше 1.8 сек, догрузим её мягко в фоне
         imagePromise.then((lateUrl) => {
           if (transitionId !== themeTransitionId || !lateUrl) return;
           bgArt.style.backgroundImage = `url("${lateUrl}")`;
@@ -1153,7 +1627,6 @@
         });
       }
 
-      // Плавно проявляем обновлённую сцену
       requestAnimationFrame(() => {
         curtain.classList.remove("active");
       });
@@ -1181,14 +1654,15 @@
     }
 
     function pickTier() {
-      const total = TIERS.reduce((s, x) => s + x.weight, 0);
+      const pool = state.mercyRoundsLeft > 0 ? TIERS.slice(0, 2) : TIERS;
+      const total = pool.reduce((s, x) => s + x.weight, 0);
       const roll = Math.random() * total;
       let acc = 0;
-      for (const item of TIERS) {
+      for (const item of pool) {
         acc += item.weight;
         if (roll < acc) return item;
       }
-      return TIERS[TIERS.length - 1];
+      return pool[pool.length - 1];
     }
 
     function isValidImage(imgObj) {
@@ -1564,6 +2038,7 @@
 
     function renderQuestion(q) {
       state.answered = false;
+      state.roundAttemptsLeft = 1;
       state.currentQuestion = q;
       state.usedAnimeIds.add(q.anime.id);
       if (q.character) {
@@ -1604,6 +2079,9 @@
 
       const fb = document.getElementById("feedbackBox");
       fb.classList.remove("visible");
+      const hintLine = document.getElementById("themeHintLine");
+      hintLine.style.display = "none";
+      hintLine.textContent = "";
 
       document.getElementById("statusBox").style.display = "none";
       const quizArea = document.getElementById("quizArea");
@@ -1614,6 +2092,19 @@
 
     function handleAnswer(clickedBtn, chosenOpt, q) {
       if (state.answered) return;
+      if (clickedBtn.disabled) return;
+
+      const theme = THEMES[state.currentTheme] || THEMES.default;
+      const fbTitle = document.getElementById("feedbackTitle");
+
+      if (!chosenOpt.isCorrect && state.roundAttemptsLeft > 1) {
+        state.roundAttemptsLeft -= 1;
+        clickedBtn.disabled = true;
+        clickedBtn.classList.add("tried-wrong");
+        showToast("Вторая попытка", "Неверно — осталась ещё 1 попытка в этом раунде");
+        return;
+      }
+
       state.answered = true;
 
       const buttons = document.querySelectorAll(".option-btn");
@@ -1624,17 +2115,25 @@
         }
       });
 
-      const theme = THEMES[state.currentTheme] || THEMES.default;
-      const fbTitle = document.getElementById("feedbackTitle");
       if (chosenOpt.isCorrect) {
         state.score += 1;
         state.streak += 1;
-        fbTitle.textContent = theme.okText;
+        if (state.bakaMode) {
+          fbTitle.textContent = BAKA_OK_LINES[randInt(0, BAKA_OK_LINES.length - 1)];
+          state.bakaMode = false;
+        } else {
+          fbTitle.textContent = theme.okText;
+        }
         fbTitle.className = "feedback-title ok";
       } else {
         clickedBtn.classList.add("wrong");
         state.streak = 0;
-        fbTitle.textContent = theme.errText;
+        if (state.bakaMode) {
+          fbTitle.textContent = BAKA_ERR_LINES[randInt(0, BAKA_ERR_LINES.length - 1)];
+          state.bakaMode = false;
+        } else {
+          fbTitle.textContent = theme.errText;
+        }
         fbTitle.className = "feedback-title err";
       }
 
@@ -1649,6 +2148,16 @@
       document.getElementById("feedbackDetails").innerHTML =
         `${extra}Тайтл: <a href="${animeUrl}" target="_blank" rel="noopener noreferrer">${title}${sub}</a> · Рейтинг: ${score}`;
 
+      // Намёк, если у выпавшего аниме есть скрытая тема (и она ещё не открыта)
+      const matchedTheme = detectThemedAnime(q.anime);
+      const hintLine = document.getElementById("themeHintLine");
+      if (matchedTheme && !state.unlockedThemes.has(matchedTheme)) {
+        hintLine.textContent = "Этот тайтл не так прост. Самое время ввести связанное с ним слово (а может, название?)";
+        hintLine.style.display = "block";
+      } else {
+        hintLine.style.display = "none";
+      }
+
       document.getElementById("feedbackBox").classList.add("visible");
     }
 
@@ -1659,6 +2168,7 @@
 
       const streakBox = document.getElementById("streakBox");
       streakBox.classList.toggle("streak-hot", state.streak >= 3);
+      updateLpHint();
     }
 
     function escapeHtml(str) {
@@ -1683,7 +2193,12 @@
 
       if (!isFirst) {
         state.round += 1;
+        if (state.mercyRoundsLeft > 0) {
+          state.mercyRoundsLeft -= 1;
+        }
         updateStats();
+      } else {
+        updateLpHint();
       }
 
       if (state.preloadedQuestion) {
@@ -1716,19 +2231,90 @@
       loadRound(false);
     }
 
-    // Обработка клавиатуры: 1-4 (ответ), Пробел/Enter (дальше) и ввод секретных кодов тем
+    document.getElementById("brandDot").addEventListener("click", () => {
+      if (state.mercyUsed) {
+        showToast("Поблажка недоступна", "В этой игре уже использована");
+        return;
+      }
+      state.dotClicks += 1;
+      if (state.dotClicks >= 10) {
+        state.dotClicks = 0;
+        state.mercyUsed = true;
+        state.mercyRoundsLeft = 10;
+        showToast("Поблажка активирована", "Следующие 10 вопросов будут из первых двух групп");
+      }
+    });
+
+    // Обработка клавиатуры: 1-4 (ответ), Пробел/Enter (дальше), Konami и секретные слова/числа
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
 
-      // Собираем буквенный буфер для пасхалок (игнорируем пробелы и регистр)
-      if (e.key.length === 1 && /[a-zA-Zа-яА-ЯёЁ]/.test(e.key)) {
+      // Проверка последовательности кода Конами
+      const expectedKey = KONAMI_SEQUENCE[state.konamiProgress];
+      const pressedNorm = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (pressedNorm === expectedKey) {
+        state.konamiProgress += 1;
+        if (state.konamiProgress === KONAMI_SEQUENCE.length) {
+          state.konamiProgress = 0;
+          if (state.answered || !state.currentQuestion) {
+            showToast("Перезарядка", "Активировать можно только во время активного вопроса");
+            return;
+          }
+          const roundsPassed = state.round - state.lastKonamiRound;
+          if (state.lastKonamiRound >= 0 && roundsPassed < KONAMI_COOLDOWN) {
+            showToast("Перезарядка", "Код Конами ещё на перезарядке");
+            return;
+          }
+          state.lastKonamiRound = state.round;
+          state.roundAttemptsLeft = 2;
+          showToast("Код Конами", "Даны 2 попытки на этот вопрос");
+          return;
+        }
+      } else {
+        state.konamiProgress = (pressedNorm === KONAMI_SEQUENCE[0]) ? 1 : 0;
+      }
+
+      // Собираем буквенно-цифровой буфер для тем и пасхалок (игнорируем пробелы и регистр)
+      if (e.key.length === 1 && /[a-zA-Zа-яА-ЯёЁ0-9]/.test(e.key)) {
         state.keyBuffer = (state.keyBuffer + e.key.toLowerCase()).slice(-24);
+
         for (const [code, themeKey] of Object.entries(SECRET_CODES)) {
           if (state.keyBuffer.endsWith(code)) {
             state.keyBuffer = "";
             applyTheme(themeKey);
             return;
           }
+        }
+
+        if (state.keyBuffer.endsWith("baka")) {
+          state.keyBuffer = "";
+          state.bakaMode = true;
+          showToast("B-BAKA!", "Цундэрэ-реплики активированы для ответа");
+          return;
+        }
+
+        if (state.keyBuffer.endsWith("okabe")) {
+          state.keyBuffer = "";
+          triggerDivergenceMeter();
+          return;
+        }
+
+        if (state.keyBuffer.endsWith("vinland")) {
+          state.keyBuffer = "";
+          triggerVinland();
+          return;
+        }
+
+        if (state.keyBuffer.endsWith("12800000")) {
+          state.keyBuffer = "";
+          triggerPetrification();
+          return;
+        }
+
+        if (state.keyBuffer.endsWith("ae86")) {
+          state.keyBuffer = "";
+          playEurobeat();
+          return;
         }
       }
 
