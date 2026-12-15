@@ -395,7 +395,8 @@
     body.has-art .header h1,
     body.has-art .stat-item,
     body.has-art .poster-meta,
-    body.has-art .footer-bar {
+    body.has-art .footer-bar,
+    body.has-art .lore-card-box {
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 0, 0, 0.90), 0 0 16px rgba(0, 0, 0, 0.65);
     }
 
@@ -482,6 +483,13 @@
       border-color: #fca5a5;
     }
 
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .stats {
       display: flex;
       gap: 10px;
@@ -513,6 +521,44 @@
 
     .stat-item.streak-hot strong {
       color: var(--dot-color);
+    }
+
+    /* Кнопка Grok API в шапке */
+    .grok-btn {
+      background-color: var(--stat-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .grok-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-title);
+    }
+
+    .grok-btn.active {
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #6ee7b7;
+    }
+
+    .grok-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #64748b;
+    }
+
+    .grok-btn.active .grok-dot {
+      background-color: #10b981;
+      box-shadow: 0 0 8px #10b981;
     }
 
     @keyframes fadeSlideIn {
@@ -550,6 +596,51 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
       background-color: #10141d;
       transition: opacity 0.2s ease;
+    }
+
+    /* Карточка лор-вопроса вместо постера */
+    .lore-card-box {
+      display: none;
+      width: 225px;
+      min-height: 260px;
+      border-radius: var(--opt-radius);
+      border: 1px solid var(--card-border);
+      background: linear-gradient(160deg, rgba(88, 101, 242, 0.16) 0%, rgba(16, 20, 29, 0.85) 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      padding: 22px 18px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .lore-card-box.visible {
+      display: flex;
+    }
+
+    .lore-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(88, 101, 242, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      color: #c7d2fe;
+    }
+
+    .lore-anime-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-title);
+      line-height: 1.35;
+    }
+
+    .lore-sub {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     .poster-meta {
@@ -760,13 +851,14 @@
     .footer-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       gap: 8px;
       margin-top: 2px;
       font-size: 12px;
       color: var(--text-muted);
       opacity: 0.92;
+      min-height: 18px;
     }
 
     .secret-clue-text {
@@ -790,6 +882,107 @@
       padding: 9px 16px;
       font-size: 13px;
       cursor: pointer;
+    }
+
+    /* --- МОДАЛКА ДЛЯ ВВОДА GROK API КЛЮЧА --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 8, 13, 0.80);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: #141923;
+      border: 1px solid #2e3952;
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .modal-input {
+      width: 100%;
+      background-color: #0d1118;
+      border: 1px solid #2d374d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-secondary {
+      background-color: #1e2534;
+      color: #cbd5e1;
+      border: 1px solid #2d374d;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background-color: #283145;
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background-color: rgba(220, 38, 38, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: auto;
+    }
+
+    .btn-danger:hover {
+      background-color: rgba(220, 38, 38, 0.35);
+      color: #ffffff;
     }
 
     /* --- НАМЁК НА LINKIN PARK (ЗАМЕТНАЯ ПЛАШКА ПОД КАРТОЧКОЙ) --- */
@@ -1129,10 +1322,16 @@
         <span class="theme-badge" id="themeBadge"></span>
         <button class="audio-stop-btn" id="audioStopBtn" onclick="stopEurobeat()">■ GAS GAS GAS</button>
       </div>
-      <div class="stats">
-        <div class="stat-item"><span id="lblRound">Раунд:</span><strong id="statRound">1</strong></div>
-        <div class="stat-item"><span id="lblScore">Счёт:</span><strong id="statScore">0</strong></div>
-        <div class="stat-item" id="streakBox"><span id="lblStreak">Серия:</span><strong id="statStreak">0</strong></div>
+      <div class="header-right">
+        <div class="stats">
+          <div class="stat-item"><span id="lblRound">Раунд:</span><strong id="statRound">1</strong></div>
+          <div class="stat-item"><span id="lblScore">Счёт:</span><strong id="statScore">0</strong></div>
+          <div class="stat-item" id="streakBox"><span id="lblStreak">Серия:</span><strong id="statStreak">0</strong></div>
+        </div>
+        <button class="grok-btn" id="grokStatusBtn" onclick="openGrokModal()" title="Настроить Grok API для лор-вопросов">
+          <span class="grok-dot"></span>
+          <span id="grokBtnText">Grok API</span>
+        </button>
       </div>
     </div>
 
@@ -1141,6 +1340,11 @@
     <div id="quizArea" class="quiz-grid" style="display: none;">
       <div class="poster-col">
         <img id="questionImage" src="" alt="Изображение вопроса" />
+        <div class="lore-card-box" id="loreCardBox">
+          <span class="lore-tag">Лор-вопрос · Grok</span>
+          <div class="lore-anime-title" id="loreAnimeTitle"></div>
+          <div class="lore-sub" id="loreAnimeSub"></div>
+        </div>
         <div class="poster-meta" id="posterMeta"></div>
       </div>
 
@@ -1161,6 +1365,29 @@
         <div class="footer-bar">
           <span class="secret-clue-text" id="secretClueText">Секреты вводятся с клавиатуры на EN прямо во время игры — фразы или названия вводить без пробелов.</span>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка ввода ключа Grok API -->
+  <div class="modal-backdrop" id="grokModal" onclick="if(event.target === this) closeGrokModal()">
+    <div class="modal-card">
+      <h2>Режим лор-вопросов (Grok API)</h2>
+      <p>
+        Если указать ключ xAI (Grok), игра будет пачками подгружать вопросы по лору популярных аниме (из первых трёх групп) и чередовать их с обычными вопросами по картинкам.<br /><br />
+        Ключ хранится только локально в твоём браузере. Если лимит закончится или ключ не задан — квиз продолжит работу в обычном режиме Shikimori.
+      </p>
+      <input
+        type="password"
+        id="grokKeyInput"
+        class="modal-input"
+        placeholder="xai-..."
+        autocomplete="off"
+      />
+      <div class="modal-actions">
+        <button class="btn-danger" id="clearGrokBtn" onclick="clearGrokKey()" style="display: none;">Удалить ключ</button>
+        <button class="btn-secondary" onclick="closeGrokModal()">Отмена</button>
+        <button class="next-btn" onclick="saveGrokKey()">Сохранить</button>
       </div>
     </div>
   </div>
@@ -1194,6 +1421,11 @@
 
   <script>
     const API_BASE = "https://shikimori.io";
+    const GROK_API_URL = "https://api.x.ai/v1/chat/completions";
+    const GROK_MODEL = "grok-3-mini";
+    const GROK_STORAGE_KEY = "anime_quiz_grok_api_key";
+    const GROK_BATCH_SIZE = 8;
+
     const PAGE_LIMIT = 15;
     const MAX_PAGES = 150;
 
@@ -1444,7 +1676,14 @@
       mercyUsed: false,
       mercyRoundsLeft: 0,
       bakaMode: false,
-      nixieRunning: false
+      nixieRunning: false,
+      // Состояние Grok API и очереди лор-вопросов
+      grokApiKey: localStorage.getItem(GROK_STORAGE_KEY) || "",
+      grokLoreQueue: [],
+      grokFetching: false,
+      grokLimitExhausted: false,
+      grokUsedAnimeIds: new Set(),
+      nextShouldBeLore: false
     };
 
     let toastTimer = null;
@@ -1456,6 +1695,178 @@
       box.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    // --- УПРАВЛЕНИЕ GROK API ---
+    function updateGrokButtonUI() {
+      const btn = document.getElementById("grokStatusBtn");
+      const text = document.getElementById("grokBtnText");
+      if (!btn || !text) return;
+
+      if (state.grokApiKey && !state.grokLimitExhausted) {
+        btn.classList.add("active");
+        text.textContent = "Grok API: ВКЛ";
+      } else if (state.grokApiKey && state.grokLimitExhausted) {
+        btn.classList.remove("active");
+        text.textContent = "Grok: лимит";
+      } else {
+        btn.classList.remove("active");
+        text.textContent = "Grok API";
+      }
+    }
+
+    function openGrokModal() {
+      const modal = document.getElementById("grokModal");
+      const input = document.getElementById("grokKeyInput");
+      const clearBtn = document.getElementById("clearGrokBtn");
+      input.value = state.grokApiKey || "";
+      clearBtn.style.display = state.grokApiKey ? "inline-block" : "none";
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeGrokModal() {
+      document.getElementById("grokModal").classList.remove("open");
+    }
+
+    function saveGrokKey() {
+      const val = document.getElementById("grokKeyInput").value.trim();
+      if (!val) {
+        clearGrokKey();
+        return;
+      }
+      state.grokApiKey = val;
+      state.grokLimitExhausted = false;
+      state.nextShouldBeLore = true;
+      localStorage.setItem(GROK_STORAGE_KEY, val);
+      updateGrokButtonUI();
+      closeGrokModal();
+      showToast("Grok API подключён", "Лор-вопросы будут чередоваться с обычными");
+      refillGrokLoreBatch();
+    }
+
+    function clearGrokKey() {
+      state.grokApiKey = "";
+      state.grokLoreQueue = [];
+      state.grokLimitExhausted = false;
+      state.nextShouldBeLore = false;
+      localStorage.removeItem(GROK_STORAGE_KEY);
+      updateGrokButtonUI();
+      closeGrokModal();
+      showToast("Ключ удалён", "Игра продолжается в стандартном режиме Shikimori");
+    }
+
+    function isGrokActive() {
+      return Boolean(state.grokApiKey && !state.grokLimitExhausted);
+    }
+
+    // Подгрузка пачки лор-вопросов по аниме из первых 3 тиров (страницы 1–75)
+    async function refillGrokLoreBatch() {
+      if (!isGrokActive() || state.grokFetching) return;
+      if (state.grokLoreQueue.length >= 3) return;
+
+      state.grokFetching = true;
+      try {
+        // Собираем кандидатов из тиров 1–3
+        const pool = [];
+        const targetPages = new Set([
+          randInt(1, 16),
+          randInt(17, 40),
+          randInt(41, 75),
+          randInt(1, 40)
+        ]);
+
+        for (const p of targetPages) {
+          try {
+            const list = await fetchAnimePage(p);
+            for (const a of list) {
+              if (!state.grokUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
+                pool.push(a);
+              }
+            }
+          } catch (_) {}
+        }
+
+        const selected = shuffle(pool).slice(0, GROK_BATCH_SIZE);
+        if (selected.length === 0) return;
+
+        const animePromptList = selected.map(a => ({
+          id: a.id,
+          ru: a.russian || a.name,
+          en: a.name
+        }));
+
+        const systemPrompt =
+          "Ты составитель хардкорной, но честной викторины по лору аниме на русском языке. " +
+          "Для КАЖДОГО аниме из переданного списка придумай 1 конкретный вопрос по сюжету, миру, способностям или событиям этого тайтла " +
+          "(не спрашивай год выхода, студию или имя главного героя). " +
+          "Дай 4 варианта ответа на русском языке (ровно 1 правильный и 3 правдоподобных неправильных) и короткое пояснение (1 предложение). " +
+          "Верни СТРОГО валидный JSON-объект формата: " +
+          '{"questions":[{"animeId":123,"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
+
+        const resp = await fetch(GROK_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${state.grokApiKey}`
+          },
+          body: JSON.stringify({
+            model: GROK_MODEL,
+            temperature: 0.7,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: JSON.stringify(animePromptList) }
+            ]
+          })
+        });
+
+        if (!resp.ok) {
+          if (resp.status === 401 || resp.status === 402 || resp.status === 403 || resp.status === 429) {
+            state.grokLimitExhausted = true;
+            updateGrokButtonUI();
+            showToast("Лимит Grok API исчерпан", "Продолжаем в обычном режиме с картинками");
+          }
+          return;
+        }
+
+        const data = await resp.json();
+        const rawContent = data?.choices?.[0]?.message?.content || "";
+        const cleanJson = rawContent.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(cleanJson);
+        const items = Array.isArray(parsed.questions) ? parsed.questions : [];
+
+        for (const item of items) {
+          const animeObj = selected.find(a => a.id === Number(item.animeId));
+          if (!animeObj || !item.question || !Array.isArray(item.options) || item.options.length !== 4) {
+            continue;
+          }
+          const cIdx = Number(item.correctIndex);
+          if (cIdx < 0 || cIdx > 3) continue;
+
+          state.grokUsedAnimeIds.add(animeObj.id);
+
+          const rawOpts = item.options.map((text, idx) => ({
+            title: String(text),
+            subtitle: "",
+            isCorrect: idx === cIdx
+          }));
+
+          state.grokLoreQueue.push({
+            isLore: true,
+            anime: animeObj,
+            imageUrl: "",
+            meta: `Оценка: ${animeObj.score || "—"}`,
+            prompt: String(item.question),
+            extraFeedback: item.explanation ? String(item.explanation) : "",
+            options: shuffle(rawOpts)
+          });
+        }
+      } catch (_) {
+        // При сетевой ошибке или сбое парсинга тихо остаёмся в обычном режиме
+      } finally {
+        state.grokFetching = false;
+      }
     }
 
     function markSecretFound(secretId) {
@@ -1542,7 +1953,7 @@
       document.getElementById("audioStopBtn").classList.remove("visible");
     }
 
-    // --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe / rintaro) ---
+    // --- ПАСХАЛКА: ИЗМЕРИТЕЛЬ ДИВЕРГЕНЦИИ (okabe) ---
     function triggerDivergenceMeter() {
       markSecretFound("egg:okabe");
       if (state.nixieRunning) return;
@@ -2159,9 +2570,20 @@
       }
 
       const img = document.getElementById("questionImage");
-      img.style.opacity = "0.35";
-      img.onload = () => { img.style.opacity = "1"; };
-      img.src = q.imageUrl;
+      const loreBox = document.getElementById("loreCardBox");
+
+      if (q.isLore) {
+        img.style.display = "none";
+        document.getElementById("loreAnimeTitle").textContent = getDisplayTitle(q.anime);
+        document.getElementById("loreAnimeSub").textContent = getSubTitle(q.anime);
+        loreBox.classList.add("visible");
+      } else {
+        loreBox.classList.remove("visible");
+        img.style.display = "block";
+        img.style.opacity = "0.35";
+        img.onload = () => { img.style.opacity = "1"; };
+        img.src = q.imageUrl;
+      }
 
       const optionsList = document.getElementById("optionsList");
       optionsList.innerHTML = "";
@@ -2291,6 +2713,27 @@
       }
       updateFooterClue();
 
+      // Если подключён Grok API — пополняем пачку в фоне при малом остатке
+      if (isGrokActive() && state.grokLoreQueue.length <= 2) {
+        refillGrokLoreBatch();
+      }
+
+      // Чередование: если сейчас очередь лор-вопроса и пачка не пуста — берём из неё
+      if (isGrokActive() && state.nextShouldBeLore && state.grokLoreQueue.length > 0) {
+        const loreQ = state.grokLoreQueue.shift();
+        state.nextShouldBeLore = false;
+        renderQuestion(loreQ);
+        state.isLoading = false;
+        if (state.grokLoreQueue.length <= 2) {
+          refillGrokLoreBatch();
+        }
+        return;
+      }
+
+      if (isGrokActive() && state.grokLoreQueue.length > 0) {
+        state.nextShouldBeLore = true;
+      }
+
       if (state.preloadedQuestion) {
         const q = state.preloadedQuestion;
         state.preloadedQuestion = null;
@@ -2335,9 +2778,13 @@
       }
     });
 
-    // Обработка клавиатуры: только Konami и секретные слова/числа
+    // Обработка клавиатуры: только Konami и секретные слова/числа (отключено при открытой модалке)
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
+      if (document.getElementById("grokModal").classList.contains("open")) {
+        if (e.key === "Escape") closeGrokModal();
+        return;
+      }
 
       // Проверка последовательности кода Конами
       const expectedKey = KONAMI_SEQUENCE[state.konamiProgress];
@@ -2411,6 +2858,11 @@
       }
     });
 
+    updateGrokButtonUI();
+    if (isGrokActive()) {
+      state.nextShouldBeLore = true;
+      refillGrokLoreBatch();
+    }
     loadRound(true);
   </script>
 </body>
