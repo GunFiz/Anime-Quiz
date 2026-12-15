@@ -2817,11 +2817,11 @@
       }
       updateFooterClue();
 
-      if (isGrokActive() && state.groqLoreQueue.length <= 2) {
+      if (isGroqActive() && state.groqLoreQueue.length <= 2) {
         refillGroqLoreBatch();
       }
 
-      if (isGrokActive() && state.nextShouldBeLore && state.groqLoreQueue.length > 0) {
+      if (isGroqActive() && state.nextShouldBeLore && state.groqLoreQueue.length > 0) {
         const loreQ = state.groqLoreQueue.shift();
         state.nextShouldBeLore = false;
         renderQuestion(loreQ);
@@ -2832,7 +2832,7 @@
         return;
       }
 
-      if (isGrokActive() && state.groqLoreQueue.length > 0) {
+      if (isGroqActive() && state.groqLoreQueue.length > 0) {
         state.nextShouldBeLore = true;
       }
 
