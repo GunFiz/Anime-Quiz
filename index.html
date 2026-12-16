@@ -1954,18 +1954,12 @@
     const THEME_CODE_MAP = {
       starplatinum: "jojo",
       theworld: "jojo",
-      konodioda: "jojo",
-      zawarudo: "jojo",
-      jojo: "jojo",
 
       misato: "misato",
       beer: "misato",
 
       nerv: "eva",
       shiji: "eva",
-      shinji: "eva",
-      asuka: "eva",
-      evangelion: "eva",
 
       week: "uma_ch",
       specialweek: "uma_ch",
@@ -1982,50 +1976,37 @@
       mambo: "umamusume",
 
       bang: "bebop",
-      spacecowboy: "bebop",
-      bebop: "bebop",
-      cowboybebop: "bebop",
 
       mayuri: "steinsgate",
       mayri: "steinsgate",
       mayushi: "steinsgate",
       mayishi: "steinsgate",
       tuturu: "steinsgate",
-      elpsykongroo: "steinsgate",
-      elpsycongroo: "steinsgate",
-      steinsgate: "steinsgate",
 
       misaki: "nhk",
-      nhk: "nhk",
 
       school: "gto",
       onizuka: "gto",
       gto: "gto",
 
       linkinpark: "lp",
-      intheend: "lp",
-      numb: "lp",
-      faint: "lp",
 
       meteora: "meteora",
       hybridtheory: "hybridtheory",
 
       maka: "souleater",
-      souleater: "souleater",
 
       hentai: "hentai",
       dxd: "dxd",
 
       torfin: "vinland_theme",
       torphin: "vinland_theme",
-      vinland: "vinland_theme",
 
       limpbizkit: "rock_band",
       gorillaz: "rock_band",
       eminem: "rock_band",
 
       rapeme: "nirvana",
-      nirvana: "nirvana",
 
       default: "default",
       reset: "default"
@@ -2118,26 +2099,6 @@
       "b", "a"
     ];
     const KONAMI_COOLDOWN = 17;
-
-    const BAKA_OK_LINES = [
-      "Дурак! Это всем известно.",
-      "Н-ну, повезло тебе в этот раз. Не зазнавайся!",
-      "Хмф, даже я бы угадала. Но ладно, засчитано.",
-      "Не то чтобы я в тебя верила... но молодец, ба-бака!",
-      "Слишком просто! Давай дальше, пока не расслабился.",
-      "Ладно-ладно, шаришь. Только не подумай, что я рада!",
-      "Угадал? Ну... допустим, ты не совсем безнадёжен."
-    ];
-
-    const BAKA_ERR_LINES = [
-      "Б-бака! Ты вообще аниме смотришь?!",
-      "Серьёзно?! Даже мне стыдно за такой ответ!",
-      "Ну ты и балбес! Соберись уже!",
-      "Хмф, я так и знала, что напортачишь, дурачок!",
-      "Мимо! Похоже, сегодня мозг ушёл в отпуск.",
-      "Эй, не смотри на меня так! Сам нажал не туда, ба-бака!",
-      "Провал! Тренируйся ещё, неуч."
-    ];
 
     const TIERS = [
       { minPage: 1, maxPage: 16, weight: 42 },
@@ -2365,7 +2326,6 @@
       }
     }
 
-    // --- ПАСХАЛКИ ---
     function triggerDivergenceOverlay(customCaption = "ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", clueKey = "timeline") {
       markSecretFound(clueKey);
       const caption = "ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА";
