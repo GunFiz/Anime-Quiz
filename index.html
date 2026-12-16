@@ -67,12 +67,12 @@
       }
     }
 
-    .egg-panel.alchemy-frameless {
+    .egg-panel.frameless-egg {
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      max-width: 820px;
-      padding: 12px 24px;
+      max-width: 860px;
+      padding: 16px 24px;
     }
 
     .alchemy-flash-layer {
@@ -1293,7 +1293,7 @@
 
     .lp-lyric-hint.hidden { display: none; }
 
-    /* --- ОВЕРЛЕИ ПАСХАЛОК --- */
+    /* --- СЦЕНА ПАСХАЛОК --- */
     .egg-stage {
       position: fixed;
       inset: 0;
@@ -1302,8 +1302,8 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(6, 8, 12, 0.76);
-      backdrop-filter: blur(5px);
+      background: rgba(6, 8, 12, 0.74);
+      backdrop-filter: blur(4px);
     }
 
     .egg-stage.active {
@@ -1313,14 +1313,13 @@
 
     .egg-panel {
       position: relative;
-      max-width: 720px;
+      max-width: 780px;
       width: 100%;
-      background: rgba(16, 20, 30, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px;
-      padding: 24px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 16px 20px;
       color: #fff;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
       text-align: center;
     }
 
@@ -1330,9 +1329,10 @@
       justify-content: center;
       padding: 16px 20px;
       background: linear-gradient(180deg, #1b1815 0%, #0e0c0a 100%);
-      border: 2px solid #78350f;
+      border: 2px solid #92400e;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 40px rgba(245, 158, 11, 0.35);
     }
 
     .nixie-tube {
@@ -1340,7 +1340,7 @@
       height: 74px;
       border-radius: 20px 20px 6px 6px;
       background: rgba(18, 13, 10, 0.94);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1356,112 +1356,156 @@
     .nixie-digit.locked { color: #fde68a; }
 
     .steins-gate-banner {
-      padding: 16px 24px;
-      border-radius: 10px;
-      background: rgba(28, 18, 10, 0.95);
-      border: 2px solid #f59e0b;
+      padding: 20px 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(42, 24, 10, 0.96), rgba(16, 24, 42, 0.96));
+      border: 2px solid #fbbf24;
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.5), 0 0 60px rgba(56, 189, 248, 0.25);
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .steins-gate-banner.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    @keyframes sandevistanDash {
-      0% { transform: translateX(-110vw) skewX(-22deg); opacity: 0; }
-      25% { opacity: 1; }
-      75% { opacity: 1; }
-      100% { transform: translateX(110vw) skewX(-22deg); opacity: 0; }
+    @keyframes sandevistanSwoosh {
+      0% { transform: translateX(-120vw) skewX(-24deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      50% { transform: translateX(6vw) skewX(-24deg); opacity: 1; }
+      80% { opacity: 0.95; }
+      100% { transform: translateX(120vw) skewX(-24deg); opacity: 0; }
     }
 
-    .sandevistan-streak {
-      height: 6px;
-      width: 100%;
-      background: linear-gradient(90deg, transparent, #22d3ee, #e879f9, #f43f5e, transparent);
-      animation: sandevistanDash 0.85s ease-in-out forwards;
-      margin-bottom: 14px;
+    .sandevistan-trail {
+      position: fixed;
+      left: -20%;
+      right: -20%;
+      height: 140px;
+      top: 50%;
+      margin-top: -70px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(34, 211, 238, 0.15) 18%,
+        rgba(56, 189, 248, 0.78) 45%,
+        rgba(232, 121, 249, 0.85) 55%,
+        rgba(244, 63, 94, 0.35) 80%,
+        transparent 100%
+      );
+      filter: blur(6px);
+      z-index: 46;
+      pointer-events: none;
+      animation: sandevistanSwoosh 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes slashSweep {
-      0% { transform: scaleX(0); opacity: 0.9; }
+      0% { transform: scaleX(0); opacity: 1; }
+      65% { transform: scaleX(1); opacity: 0.95; }
       100% { transform: scaleX(1); opacity: 0; }
     }
 
     .zoro-slash {
       position: fixed;
-      left: -10%;
-      right: -10%;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, #ef4444, #ffffff, #ef4444, transparent);
-      box-shadow: 0 0 18px #ef4444;
+      left: -15%;
+      right: -15%;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, #ef4444 25%, #ffffff 50%, #ef4444 75%, transparent);
+      box-shadow: 0 0 22px #ef4444, 0 0 8px #ffffff;
       z-index: 48;
       pointer-events: none;
-      animation: slashSweep 0.65s ease-out forwards;
+      animation: slashSweep 0.85s ease-out forwards;
     }
 
-    @keyframes threadPull {
-      0% { transform: scale(0.2); opacity: 0; }
-      50% { transform: scale(1.05); opacity: 1; }
-      100% { transform: scale(1); opacity: 0.95; }
+    @keyframes threadSpan {
+      0% { transform: scaleX(0); opacity: 0.2; }
+      45% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0.85; }
     }
 
     .kill-thread {
       position: fixed;
       height: 3px;
-      background: #e11d48;
-      box-shadow: 0 0 10px #fb7185;
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.2), #fb7185, #e11d48, rgba(225, 29, 72, 0.2));
+      box-shadow: 0 0 12px #e11d48;
       z-index: 47;
       pointer-events: none;
-      animation: threadPull 1.1s ease-out forwards;
+      transform-origin: center;
+      animation: threadSpan 1.35s ease-out forwards;
     }
 
     @keyframes centipedeCrawl {
-      0% { transform: translate(-15vw, var(--y, 30vh)) rotate(var(--rot, 10deg)); }
-      100% { transform: translate(115vw, calc(var(--y, 30vh) + 40px)) rotate(var(--rot, 10deg)); }
+      0% { transform: translate(-18vw, var(--y, 30vh)) rotate(var(--rot, 8deg)); }
+      100% { transform: translate(118vw, calc(var(--y, 30vh) + 45px)) rotate(var(--rot, 8deg)); }
     }
 
     .centipede-runner {
       position: fixed;
       left: 0;
       top: 0;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: -2px;
-      color: #fca5a5;
-      text-shadow: 0 0 8px #e11d48;
       z-index: 48;
       pointer-events: none;
-      animation: centipedeCrawl 2.2s linear forwards;
+      animation: centipedeCrawl 2.4s linear forwards;
     }
 
     @keyframes guitarDescend {
-      0% { transform: translateY(-120px) rotate(-12deg); opacity: 0; }
-      20% { opacity: 0.9; }
-      100% { transform: translateY(105vh) rotate(14deg); opacity: 0; }
+      0% { transform: translateY(-120px) rotate(-10deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      100% { transform: translateY(108vh) rotate(12deg); opacity: 0; }
     }
 
     .beck-guitar {
       position: fixed;
       top: 0;
-      font-size: 32px;
       z-index: 47;
       pointer-events: none;
       animation: guitarDescend 3.4s linear forwards;
     }
 
+    @keyframes waterDropFall {
+      0% { transform: translateY(-60px) scale(0.8); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translateY(105vh) scale(1.1); opacity: 0; }
+    }
+
+    .aqua-drop {
+      position: fixed;
+      top: 0;
+      z-index: 47;
+      pointer-events: none;
+      animation: waterDropFall 1.8s ease-in forwards;
+    }
+
+    @keyframes danganZoomShake {
+      0% { transform: scale(0.75) translateX(0); }
+      25% { transform: scale(1.06) translateX(-16px); }
+      50% { transform: scale(1.04) translateX(16px); }
+      75% { transform: scale(1.06) translateX(-12px); }
+      100% { transform: scale(1) translateX(0); }
+    }
+
+    .dangan-anim {
+      animation: danganZoomShake 0.85s ease-in-out infinite;
+    }
+
+    @keyframes drillThrust {
+      0% { transform: translateY(80px) scale(0.75); opacity: 0.2; }
+      55% { transform: translateY(-30px) scale(1.08); opacity: 1; }
+      100% { transform: translateY(-90px) scale(1.15); opacity: 0.9; }
+    }
+
     @keyframes ballGoal {
-      0% { transform: translate(-240px, 40px) scale(0.7); opacity: 0.2; }
-      60% { transform: translate(120px, -25px) scale(1.05); opacity: 1; }
-      100% { transform: translate(230px, -10px) scale(0.95); opacity: 0.9; }
+      0% { transform: translate(-220px, 35px) scale(0.75); opacity: 0.25; }
+      60% { transform: translate(110px, -20px) scale(1.05); opacity: 1; }
+      100% { transform: translate(210px, -8px) scale(0.95); opacity: 0.92; }
     }
 
     @keyframes griffithFlicker {
-      0% { opacity: 0.35; }
+      0% { opacity: 0.38; }
       50% { opacity: 1; }
-      100% { opacity: 0.45; }
+      100% { opacity: 0.48; }
     }
 
     .petrify-beam {
@@ -1649,7 +1693,7 @@
 
   <div class="lp-lyric-hint" id="lpLyricHint">«I can't feel...»</div>
 
-  <!-- Универсальная сцена для пасхалок -->
+  <!-- Сцена пасхалок -->
   <div class="egg-stage" id="eggStage" onclick="handleEggStageClick(event)">
     <div class="egg-panel" id="eggPanel"></div>
   </div>
@@ -1975,7 +2019,7 @@
       { id: "gorillaz", text: "Секрет: сами догадаетесь, очевидно что я добавил их" },
       { id: "eminem", text: "Секрет: белоснежка зачитывает" },
       { id: "rapeme", text: "Секрет: начало этой песни похоже на Smells like teen spirit" },
-      { id: "bakabaka", text: "Секрет: четырежды дурак! не прощу!" },
+      { id: "bakabaka", text: "Секрет: Четырежды дурак! Не прощу!" },
       { id: "smasher", text: "Секрет: Тот самый #### ###### ? Не думал, что ты существуешь" },
       { id: "mob", text: "Секрет: его сила высвобождается с его эмоциями (название аниме)" },
       { id: "subaru", text: "Секрет: почему ОН выбрал Эмилию?" },
@@ -2005,7 +2049,6 @@
       { id: "midorima", text: "Секрет: моя дистанция броска не такая короткая" },
       { id: "12800000", text: "Секрет: окажись в 5738 году, назвав число диаметра Земли в метрах" },
       { id: "ae86", text: "Секрет: модель легендарной тойоты" },
-      { id: "baka", text: "Секрет: цундэрэ-реплики на ответ" },
       { id: "konami", text: "Секрет: классическое комбо стрелок и кнопок" }
     ];
 
@@ -2098,7 +2141,6 @@
       dotClicks: 0,
       mercyUsed: false,
       mercyRoundsLeft: 0,
-      bakaMode: false,
       bakabakaMode: false,
       flipped180: false,
       lastKeyPress: "",
@@ -2248,11 +2290,12 @@
 
     let stageAutoCloseTimer = null;
 
-    function openEggStage(htmlContent, durationMs = 2800, closable = true) {
+    function openEggStage(htmlContent, durationMs = 2800, closable = true, frameless = true) {
       const stage = document.getElementById("eggStage");
       const panel = document.getElementById("eggPanel");
       clearTimeout(stageAutoCloseTimer);
       state.stageClosable = closable;
+      panel.classList.toggle("frameless-egg", frameless);
       panel.innerHTML = htmlContent;
       stage.classList.add("active");
 
@@ -2269,7 +2312,7 @@
       clearTimeout(stageAutoCloseTimer);
       const stage = document.getElementById("eggStage");
       const panel = document.getElementById("eggPanel");
-      panel.classList.remove("alchemy-frameless");
+      panel.classList.remove("frameless-egg");
       stage.classList.remove("active");
       panel.innerHTML = "";
     }
@@ -2280,7 +2323,8 @@
       }
     }
 
-    function triggerDivergenceOverlay(customCaption = "ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", clueKey = "mayuri") {
+    // --- ПАСХАЛКИ ---
+    function triggerDivergenceOverlay(customCaption = "ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", clueKey = "timeline") {
       markSecretFound(clueKey);
       const targetChars = ["1", ".", "0", "4", "8", "5", "9", "6"];
       const tubesHtml = targetChars.map(() =>
@@ -2290,10 +2334,11 @@
       openEggStage(`
         <div class="nixie-case" id="dynamicNixieCase">${tubesHtml}</div>
         <div class="steins-gate-banner" id="dynamicSgBanner">
-          <div style="font-size:20px;font-weight:800;color:#fde68a;">${escapeHtml(customCaption)}</div>
-          <div style="font-family:var(--font-mono);font-size:12px;color:#fb923c;margin-top:4px;">DIVERGENCE 1.048596%</div>
+          <div style="font-size:11px;letter-spacing:2px;color:#38bdf8;font-weight:700;margin-bottom:6px;">STEINS GATE REACHED</div>
+          <div style="font-size:22px;font-weight:900;color:#fde68a;text-shadow:0 0 16px rgba(251,191,36,0.65);">${escapeHtml(customCaption)}</div>
+          <div style="font-family:var(--font-mono);font-size:13px;color:#fb923c;margin-top:6px;">DIVERGENCE 1.048596%</div>
         </div>
-      `, 3400, true);
+      `, 3600, true, true);
 
       const digitEls = Array.from(document.querySelectorAll("#dynamicNixieCase .nixie-digit"));
       const locked = new Array(targetChars.length).fill(false);
@@ -2325,36 +2370,46 @@
 
     function triggerAdamSmasher() {
       markSecretFound("smasher");
+      const trail = document.createElement("div");
+      trail.className = "sandevistan-trail";
+      document.body.appendChild(trail);
+      setTimeout(() => trail.remove(), 1650);
+
       openEggStage(`
-        <div class="sandevistan-streak"></div>
-        <div style="font-size:20px;font-weight:700;color:#fde047;line-height:1.45;">
+        <div style="font-size:22px;font-weight:800;color:#fde047;line-height:1.5;text-shadow:0 2px 14px rgba(0,0,0,0.95), 0 0 24px rgba(34,211,238,0.45);">
           «Судя по виду, ты просто мясо для ебли. Я угадал?»
         </div>
-      `, 2800, true);
+      `, 3000, true, true);
     }
 
     function triggerMobPsycho() {
       markSecretFound("mob");
       openEggStage(`
-        <div style="font-size:13px;color:#94a3b8;margin-bottom:8px;">MOB PSYCHO 100</div>
-        <div id="mobPctVal" style="font-family:var(--font-mono);font-size:44px;font-weight:800;color:#38bdf8;">0%</div>
-        <div id="mobBurstMsg" style="margin-top:10px;font-size:18px;font-weight:800;color:#f87171;opacity:0;">Взрыв эмоций: 100%</div>
-      `, 2600, true);
+        <div id="mobPctVal" style="font-family:var(--font-mono);font-size:64px;font-weight:900;color:#38bdf8;text-shadow:0 0 24px rgba(56,189,248,0.75);">0%</div>
+        <div id="mobBurstMsg" style="margin-top:14px;font-size:24px;font-weight:900;color:#f87171;text-shadow:0 0 20px rgba(248,113,113,0.85);opacity:0;transition:opacity 0.25s ease;">Взрыв эмоций: 100%</div>
+      `, 2900, true, true);
 
-      document.getElementById("mainApp").classList.add("shake");
-      setTimeout(() => document.getElementById("mainApp").classList.remove("shake"), 500);
+      const appEl = document.getElementById("mainApp");
+      appEl.classList.add("shake");
+      setTimeout(() => appEl.classList.remove("shake"), 650);
 
       let pct = 0;
       const timer = setInterval(() => {
-        pct = Math.min(100, pct + 7);
+        pct = Math.min(100, pct + 4);
         const el = document.getElementById("mobPctVal");
-        if (el) el.textContent = `${pct}%`;
+        if (el) {
+          el.textContent = `${pct}%`;
+          if (pct >= 80) {
+            el.style.transform = `translate(${randInt(-4, 4)}px, ${randInt(-3, 3)}px)`;
+          }
+        }
         if (pct >= 100) {
           clearInterval(timer);
+          if (el) el.style.transform = "none";
           const burst = document.getElementById("mobBurstMsg");
           if (burst) burst.style.opacity = "1";
         }
-      }, 65);
+      }, 55);
     }
 
     function triggerSubaru() {
@@ -2362,36 +2417,44 @@
       state.score = 0;
       updateStats();
       openEggStage(`
-        <div style="font-size:19px;font-style:italic;color:#cbd5e1;opacity:0.82;">Я вернулся...</div>
-      `, 2200, true);
+        <div style="font-size:18px;font-style:italic;color:#cbd5e1;opacity:0.75;text-shadow:0 2px 10px rgba(0,0,0,0.9);">Я вернулся...</div>
+      `, 2200, true, true);
     }
 
     function triggerUseless() {
       markSecretFound("useless");
-      openEggStage(`
-        <div style="font-size:34px;letter-spacing:8px;margin-bottom:10px;">💦💧💦💧💦</div>
-        <div style="font-size:17px;font-weight:700;color:#7dd3fc;">Аква устроила потоп!</div>
-      `, 2200, true);
+      for (let i = 0; i < 24; i++) {
+        const drop = document.createElement("div");
+        drop.className = "aqua-drop";
+        drop.style.left = `${randInt(3, 96)}%`;
+        drop.style.width = "4px";
+        drop.style.height = `${randInt(24, 52)}px`;
+        drop.style.borderRadius = "999px";
+        drop.style.background = "linear-gradient(180deg, rgba(186,230,253,0.15), rgba(56,189,248,0.9))";
+        drop.style.boxShadow = "0 0 10px rgba(56,189,248,0.7)";
+        drop.style.animationDelay = `${(i * 0.06).toFixed(2)}s`;
+        document.body.appendChild(drop);
+        setTimeout(() => drop.remove(), 2000);
+      }
+      showToast("Аква", "Водопад слёз и бесполезности");
     }
 
     function triggerSaitama() {
       markSecretFound("saitama");
       openEggStage(`
-        <div style="display:inline-block;background:#f8fafc;color:#0f172a;font-weight:900;font-size:26px;padding:12px 26px;border-radius:6px;border:3px solid #0f172a;">
+        <div style="display:inline-block;background:#ffffff;color:#09090b;font-weight:900;font-size:32px;padding:12px 30px;border-radius:6px;border:3px solid #18181b;box-shadow:0 12px 32px rgba(0,0,0,0.75);">
           ОК.
         </div>
-      `, 1800, true);
+      `, 1900, true, true);
     }
 
     function triggerJoe() {
       markSecretFound("joe");
       openEggStage(`
-        <div style="background:#18181b;border:2px solid #71717a;border-radius:8px;padding:24px;">
-          <div style="font-size:20px;font-weight:600;color:#f4f4f5;line-height:1.5;">
-            «Я горел так ярко. Я сжёг всё до тла. Остался лишь белый пепел»
-          </div>
+        <div style="font-size:24px;font-weight:600;color:#f4f4f5;line-height:1.55;letter-spacing:0.3px;text-shadow:0 2px 18px rgba(0,0,0,0.95);">
+          «Я горел так ярко. Я сжёг всё до тла. Остался лишь белый пепел»
         </div>
-      `, 3200, true);
+      `, 3400, true, true);
     }
 
     function triggerKira() {
@@ -2408,15 +2471,19 @@
           clearInterval(kiraInterval);
           hud.classList.remove("active");
           openEggStage(`
-            <pre style="font-family:var(--font-mono);font-size:16px;line-height:1.35;color:#f8fafc;">
-  +---+
-  |   |
-  O   |
- /|\\  |
- / \\  |
-      |
-=========</pre>
-          `, 2600, true);
+            <svg viewBox="0 0 160 180" width="160" height="180" style="margin:0 auto;display:block;filter:drop-shadow(0 0 12px rgba(248,113,113,0.45));" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round">
+              <line x1="20" y1="165" x2="140" y2="165" />
+              <line x1="45" y1="165" x2="45" y2="20" />
+              <line x1="45" y1="20" x2="115" y2="20" />
+              <line x1="115" y1="20" x2="115" y2="45" stroke="#fca5a5" />
+              <circle cx="115" cy="60" r="14" />
+              <line x1="115" y1="74" x2="115" y2="118" />
+              <line x1="115" y1="86" x2="95" y2="106" />
+              <line x1="115" y1="86" x2="135" y2="106" />
+              <line x1="115" y1="118" x2="98" y2="148" />
+              <line x1="115" y1="118" x2="132" y2="148" />
+            </svg>
+          `, 2800, true, true);
           return;
         }
         const secStr = String(kiraSecondsLeft).padStart(2, "0");
@@ -2426,39 +2493,53 @@
 
     function triggerZoro() {
       markSecretFound("zoro");
-      for (let i = 0; i < 4; i++) {
+      const angles = [-28, 22, -12, 34];
+      angles.forEach((deg, i) => {
         const slash = document.createElement("div");
         slash.className = "zoro-slash";
-        slash.style.top = `${22 + i * 18}%`;
-        slash.style.transform = `rotate(${-14 + i * 9}deg)`;
+        slash.style.top = `${24 + i * 16}%`;
+        slash.style.transform = `rotate(${deg}deg)`;
+        slash.style.animationDelay = `${(i * 0.08).toFixed(2)}s`;
         document.body.appendChild(slash);
-        setTimeout(() => slash.remove(), 700);
-      }
+        setTimeout(() => slash.remove(), 1000);
+      });
 
       openEggStage(`
-        <div style="font-size:21px;font-weight:700;color:#fecaca;">Триллер Барк. Ничего не произошло</div>
-      `, 2400, true);
+        <div style="font-size:22px;font-weight:800;color:#fecaca;text-shadow:0 2px 16px rgba(0,0,0,0.95);">
+          Триллер Барк. Ничего не произошло
+        </div>
+      `, 2500, true, true);
     }
 
     function triggerLain() {
       markSecretFound("lain");
-      for (let i = 0; i < 14; i++) {
+      const glitchTimers = [];
+      for (let i = 0; i < 18; i++) {
         const g = document.createElement("div");
         g.style.position = "fixed";
-        g.style.left = `${randInt(5, 90)}vw`;
-        g.style.top = `${randInt(5, 90)}vh`;
-        g.style.width = `${randInt(30, 120)}px`;
-        g.style.height = `${randInt(8, 26)}px`;
-        g.style.background = i % 2 === 0 ? "rgba(251, 146, 60, 0.45)" : "rgba(56, 189, 248, 0.35)";
+        g.style.left = `${randInt(4, 88)}vw`;
+        g.style.top = `${randInt(6, 88)}vh`;
+        g.style.width = `${randInt(36, 140)}px`;
+        g.style.height = `${randInt(6, 22)}px`;
+        g.style.background = i % 2 === 0 ? "rgba(251, 146, 60, 0.55)" : "rgba(56, 189, 248, 0.42)";
         g.style.zIndex = "47";
         g.style.pointerEvents = "none";
         document.body.appendChild(g);
-        setTimeout(() => g.remove(), 1400);
+
+        const jitter = setInterval(() => {
+          g.style.transform = `translate(${randInt(-10, 10)}px, ${randInt(-6, 6)}px)`;
+        }, 90);
+        glitchTimers.push(jitter);
+
+        setTimeout(() => {
+          clearInterval(jitter);
+          g.remove();
+        }, 1800);
       }
 
       openEggStage(`
-        <div id="lainTypeTarget" style="font-family:var(--font-mono);font-size:24px;font-weight:700;color:#fb923c;text-shadow:0 0 14px rgba(251,146,60,0.7);"></div>
-      `, 2800, true);
+        <div id="lainTypeTarget" style="font-family:var(--font-mono);font-size:26px;font-weight:800;color:#fb923c;text-shadow:0 0 18px rgba(251,146,60,0.85), 0 2px 10px rgba(0,0,0,0.95);"></div>
+      `, 3000, true, true);
 
       const fullText = "Present days. Present time";
       let idx = 0;
@@ -2472,23 +2553,31 @@
 
     function triggerDanganronpa() {
       markSecretFound("danganronpa");
-      document.getElementById("mainApp").classList.add("shake");
-      setTimeout(() => document.getElementById("mainApp").classList.remove("shake"), 650);
-
       openEggStage(`
-        <div style="background:linear-gradient(135deg,#1e1b4b,#831843);padding:24px;border-radius:10px;border:2px solid #f472b6;">
-          <div style="font-size:22px;font-weight:900;color:#fbcfe8;">*динь-дон!* Труп обнаружен.</div>
+        <div class="dangan-anim" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <svg viewBox="0 0 240 150" width="240" height="150" style="filter:drop-shadow(0 0 22px rgba(244,114,182,0.75));" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="220" height="130" rx="10" fill="#2e1065" stroke="#f472b6" stroke-width="3" />
+            <polygon points="120,24 146,72 94,72" fill="#f43f5e" />
+            <circle cx="120" cy="56" r="5" fill="#fff" />
+            <rect x="117" y="36" width="6" height="12" fill="#fff" />
+            <line x1="36" y1="106" x2="204" y2="106" stroke="#fbcfe8" stroke-width="2" stroke-dasharray="6 4" />
+            <circle cx="85" cy="96" r="10" stroke="#f472b6" stroke-width="2.5" />
+            <line x1="95" y1="98" x2="158" y2="102" stroke="#f472b6" stroke-width="2.5" />
+          </svg>
+          <div style="font-size:22px;font-weight:900;color:#fbcfe8;text-shadow:0 2px 14px rgba(0,0,0,0.95);">
+            *динь-дон!* Труп обнаружен.
+          </div>
         </div>
-      `, 2500, true);
+      `, 2700, true, true);
     }
 
     function triggerMadoka() {
       markSecretFound("madoka");
       openEggStage(`
-        <div id="madokaCard" style="background:linear-gradient(135deg,#fbcfe8,#f9a8d4);color:#4a044e;border:3px dashed #db2777;border-radius:18px;padding:24px;font-weight:800;font-size:20px;transition:all 0.35s ease;">
+        <div id="madokaCard" style="background:linear-gradient(135deg,#fbcfe8,#f9a8d4);color:#4a044e;border:3px dashed #db2777;border-radius:18px;padding:24px;font-weight:800;font-size:22px;transition:all 0.35s ease;box-shadow:0 16px 40px rgba(0,0,0,0.7);">
           Стань волшебницей!
         </div>
-      `, 3000, true);
+      `, 3100, true, true);
 
       setTimeout(() => {
         const mc = document.getElementById("madokaCard");
@@ -2505,22 +2594,29 @@
     function triggerHiragi() {
       markSecretFound("hiragi");
       openEggStage(`
-        <div style="background:linear-gradient(145deg,#4c0519,#701a75);border:2px solid #f472b6;border-radius:14px;padding:22px;">
-          <div style="font-size:24px;margin-bottom:8px;">✦ 💋 ✦</div>
-          <div style="font-size:18px;font-weight:700;color:#fce7f3;">
+        <div style="background:linear-gradient(145deg,#500724,#701a75);border:2px solid #f472b6;border-radius:16px;padding:24px;box-shadow:0 0 36px rgba(244,114,182,0.5);">
+          <div style="font-size:22px;letter-spacing:6px;color:#fbcfe8;margin-bottom:8px;">✦ ♡ ✦</div>
+          <div style="font-size:19px;font-weight:800;color:#fce7f3;">
             Ну что, героиня справедливости, пора на воспитание~
           </div>
         </div>
-      `, 2800, true);
+      `, 2900, true, true);
     }
 
     function triggerBitesTheDust() {
       markSecretFound("bitesthedust");
-      openEggStage(`
-        <div style="font-size:24px;font-weight:900;color:#fde047;text-shadow:0 0 20px #ef4444;">
-          💥 BITES THE DUST // ВРЕМЯ ОТМОТАНО!
-        </div>
-      `, 2000, true);
+      const flash = document.createElement("div");
+      flash.style.position = "fixed";
+      flash.style.inset = "0";
+      flash.style.zIndex = "46";
+      flash.style.pointerEvents = "none";
+      flash.style.background = "radial-gradient(circle at center, rgba(254,240,138,0.95), rgba(239,68,68,0.55) 55%, transparent 80%)";
+      flash.style.animation = "alchemyFlashBang 0.95s ease-out forwards";
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 1000);
+
+      document.getElementById("mainApp").classList.add("shake");
+      setTimeout(() => document.getElementById("mainApp").classList.remove("shake"), 600);
 
       if (state.answered) {
         state.answered = false;
@@ -2531,6 +2627,7 @@
           btn.classList.remove("correct", "wrong", "tried-wrong");
         });
       }
+      showToast("BITES THE DUST", "Время отмотано назад");
     }
 
     function triggerExcalibur() {
@@ -2542,16 +2639,16 @@
         "правило второе — восхищайся каждой деталью; правило третье — не смей зевать, пока я рассказываю о моём величии!";
 
       openEggStage(`
-        <div style="background:#fef3c7;color:#291d0e;border:4px double #92400e;border-radius:8px;padding:22px;text-align:left;">
-          <div style="font-weight:800;font-size:16px;margin-bottom:10px;">📜 СВИТОК ЭКСКАЛИБУРА</div>
-          <div id="excaliburScrollText" style="font-size:14px;line-height:1.55;max-height:220px;overflow-y:auto;"></div>
-          <div style="margin-top:16px;text-align:right;">
+        <div style="background:linear-gradient(180deg,#fef3c7,#fde68a);color:#291d0e;border:4px solid #92400e;border-radius:10px;padding:26px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,0.85);">
+          <div style="font-weight:900;font-size:20px;margin-bottom:12px;color:#78350f;">СВИТОК ЭКСКАЛИБУРА</div>
+          <div id="excaliburScrollText" style="font-size:22px;font-weight:600;line-height:1.5;max-height:280px;overflow-y:auto;"></div>
+          <div style="margin-top:18px;text-align:right;">
             <button id="excaliburCloseBtn" class="btn-secondary" disabled onclick="state.stageClosable = true; closeEggStage();">
               Закрыть (20с)
             </button>
           </div>
         </div>
-      `, 0, false);
+      `, 0, false, true);
 
       let pos = 0;
       const typeTimer = setInterval(() => {
@@ -2559,7 +2656,7 @@
         const el = document.getElementById("excaliburScrollText");
         if (el) el.textContent = story.slice(0, pos);
         if (pos >= story.length) clearInterval(typeTimer);
-      }, 30);
+      }, 32);
 
       let lockSec = 20;
       const lockTimer = setInterval(() => {
@@ -2581,98 +2678,171 @@
 
     function triggerBocchi() {
       markSecretFound("bocchi");
+      const appEl = document.getElementById("mainApp");
+      appEl.classList.add("shake");
+      setTimeout(() => appEl.classList.remove("shake"), 650);
+
+      for (let i = 0; i < 12; i++) {
+        const shard = document.createElement("div");
+        shard.style.position = "fixed";
+        shard.style.left = `${randInt(10, 85)}vw`;
+        shard.style.top = `${randInt(15, 80)}vh`;
+        shard.style.width = `${randInt(20, 65)}px`;
+        shard.style.height = `${randInt(12, 34)}px`;
+        shard.style.background = i % 2 === 0 ? "rgba(244,114,182,0.5)" : "rgba(56,189,248,0.35)";
+        shard.style.zIndex = "47";
+        shard.style.pointerEvents = "none";
+        document.body.appendChild(shard);
+        setTimeout(() => shard.remove(), 1300);
+      }
+
       openEggStage(`
-        <div style="font-size:20px;font-weight:700;color:#f9a8d4;">
+        <div style="font-size:22px;font-weight:800;color:#f9a8d4;text-shadow:0 2px 16px rgba(0,0,0,0.95), 0 0 20px rgba(244,114,182,0.65);">
           А-а-а, не смотрите на меня, хочу стать прозрачной!
         </div>
-      `, 2300, true);
+      `, 2500, true, true);
     }
 
     function triggerMonster() {
       markSecretFound("monster");
       openEggStage(`
-        <div style="background:#f5f0e6;color:#1f1d1a;border:2px solid #57534e;border-radius:6px;padding:24px;font-family:Georgia, serif;">
-          <div style="font-size:12px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;">Книга с картинками</div>
-          <div style="font-size:18px;font-style:italic;">«Сказка о чудовище без имени»</div>
+        <div style="background:#f5f0e6;color:#1f1d1a;border:3px solid #57534e;border-radius:6px;padding:28px;font-family:Georgia, serif;box-shadow:0 20px 50px rgba(0,0,0,0.85);">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#78716c;margin-bottom:10px;">Книга с картинками</div>
+          <div style="font-size:22px;font-style:italic;font-weight:600;">«Сказка о чудовище без имени»</div>
         </div>
-      `, 2600, true);
+      `, 2800, true, true);
     }
 
     function triggerSimon() {
       markSecretFound("simon");
       openEggStage(`
-        <div style="font-size:46px;margin-bottom:8px;">🌀⬆️</div>
-        <div style="font-size:20px;font-weight:800;color:#60a5fa;">GIGA DRILL BREAKER!</div>
-      `, 2400, true);
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;animation:drillThrust 1.4s ease-out forwards;">
+          <svg viewBox="0 0 180 180" width="180" height="180" style="filter:drop-shadow(0 0 24px rgba(96,165,250,0.85));" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="90,14 148,146 32,146" fill="rgba(59,130,246,0.28)" stroke="#93c5fd" stroke-width="3" />
+            <line x1="56" y1="92" x2="124" y2="92" stroke="#e0f2fe" stroke-width="2.5" />
+            <line x1="66" y1="68" x2="114" y2="68" stroke="#60a5fa" stroke-width="2.5" />
+            <line x1="45" y1="118" x2="135" y2="118" stroke="#60a5fa" stroke-width="2.5" />
+            <line x1="90" y1="4" x2="90" y2="170" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" />
+          </svg>
+          <div style="font-size:23px;font-weight:900;color:#93c5fd;text-shadow:0 2px 16px rgba(0,0,0,0.95);">
+            GIGA DRILL BREAKER!
+          </div>
+        </div>
+      `, 2500, true, true);
     }
 
     function triggerGeass() {
       markSecretFound("geass");
       openEggStage(`
-        <div style="font-size:44px;margin-bottom:8px;">🦅👁️</div>
-        <div style="font-size:21px;font-weight:800;color:#f87171;">Лелуш Британский повелевает!</div>
-      `, 2500, true);
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <svg viewBox="0 0 220 110" width="220" height="110" style="filter:drop-shadow(0 0 24px rgba(239,68,68,0.85));" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12,55 Q110,-10 208,55 Q110,120 12,55 Z" fill="rgba(127,29,29,0.45)" stroke="#f87171" stroke-width="3" />
+            <circle cx="110" cy="55" r="24" fill="#ef4444" fill-opacity="0.35" stroke="#fca5a5" stroke-width="2.5" />
+            <circle cx="110" cy="55" r="8" fill="#ffffff" />
+          </svg>
+          <div style="font-size:23px;font-weight:900;color:#fca5a5;text-shadow:0 2px 16px rgba(0,0,0,0.95);">
+            Лелуш Британский повелевает!
+          </div>
+        </div>
+      `, 2600, true, true);
     }
 
     function triggerReze() {
       openEggStage(`
         <div style="display:flex;flex-direction:column;align-items:center;">
-          <img src="./assets/reze.gif?t=${Date.now()}" alt="Reze" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+          <img src="./assets/reze.gif?t=${Date.now()}" alt="Reze" style="max-width:440px;max-height:320px;border-radius:10px;box-shadow:0 18px 48px rgba(0,0,0,0.8);" onerror="this.style.display='none'" />
         </div>
-      `, 5000, true);
+      `, 5000, true, true);
     }
 
     function triggerGriffit() {
       markSecretFound("griffit");
       const quote = "Но если твоя мечта ещё жива, если этот замок всё ещё сверкает в твоих глазах, вымости путь оставшимися камнями что окружают тебя";
+      const stepMs = 42;
+      const durationMs = quote.length * stepMs + 2200;
+
       openEggStage(`
-        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-          <img src="./assets/griffith.webp?t=${Date.now()}" alt="Griffith" style="max-width:260px;max-height:240px;border-radius:8px;animation:griffithFlicker 0.45s infinite alternate;" onerror="this.style.display='none'" />
-          <div id="griffithQuoteText" style="font-size:15px;line-height:1.5;color:#f8fafc;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+          <img src="./assets/griffith.webp?t=${Date.now()}" alt="Griffith" style="max-width:420px;max-height:320px;border-radius:10px;box-shadow:0 18px 48px rgba(0,0,0,0.85);animation:griffithFlicker 0.5s infinite alternate;" onerror="this.style.display='none'" />
+          <div id="griffithQuoteText" style="font-size:18px;font-weight:600;line-height:1.55;color:#f8fafc;max-width:740px;text-shadow:0 2px 14px rgba(0,0,0,0.95);"></div>
         </div>
-      `, 4200, true);
+      `, durationMs, true, true);
 
       let i = 0;
       const t = setInterval(() => {
         i += 1;
         const el = document.getElementById("griffithQuoteText");
-        if (el) el.textContent = quote.slice(0, i);
+        if (!el || !document.getElementById("eggStage")?.classList.contains("active")) {
+          clearInterval(t);
+          return;
+        }
+        el.textContent = quote.slice(0, i);
         if (i >= quote.length) clearInterval(t);
-      }, 32);
+      }, stepMs);
     }
 
     function triggerFriks() {
       markSecretFound("friks");
       openEggStage(`
-        <div style="font-size:38px;margin-bottom:10px;">✊ ✌️ 🖐️ → ✊</div>
-        <div style="font-size:20px;font-weight:800;color:#fde047;">Сначала камень...</div>
-      `, 2400, true);
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+          <svg viewBox="0 0 240 110" width="240" height="110" style="filter:drop-shadow(0 0 18px rgba(250,204,21,0.65));" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="52" cy="55" r="24" fill="rgba(250,204,21,0.25)" stroke="#fde047" stroke-width="3" />
+            <line x1="100" y1="38" x2="142" y2="72" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+            <line x1="142" y1="38" x2="100" y2="72" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+            <rect x="166" y="30" width="42" height="50" rx="8" fill="rgba(56,189,248,0.22)" stroke="#7dd3fc" stroke-width="3" />
+          </svg>
+          <div style="font-size:22px;font-weight:900;color:#fde047;text-shadow:0 2px 14px rgba(0,0,0,0.95);">
+            Сначала камень...
+          </div>
+        </div>
+      `, 2500, true, true);
     }
 
     function triggerKaneki() {
       markSecretFound("kaneki");
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 8; i++) {
         const cent = document.createElement("div");
         cent.className = "centipede-runner";
-        cent.textContent = "≈≈≈≈≈≈≈≈";
-        cent.style.setProperty("--y", `${15 + i * 13}vh`);
-        cent.style.setProperty("--rot", `${-8 + i * 3}deg`);
+        cent.innerHTML = `
+          <svg viewBox="0 0 140 24" width="140" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8,12 Q35,4 62,12 T116,12 T134,12" stroke="#fda4af" stroke-width="3" stroke-linecap="round" />
+            <line x1="22" y1="8" x2="18" y2="20" stroke="#fb7185" stroke-width="2" />
+            <line x1="42" y1="10" x2="38" y2="22" stroke="#fb7185" stroke-width="2" />
+            <line x1="62" y1="12" x2="58" y2="22" stroke="#fb7185" stroke-width="2" />
+            <line x1="82" y1="10" x2="78" y2="22" stroke="#fb7185" stroke-width="2" />
+            <line x1="102" y1="12" x2="98" y2="22" stroke="#fb7185" stroke-width="2" />
+          </svg>
+        `;
+        cent.style.setProperty("--y", `${10 + i * 11}vh`);
+        cent.style.setProperty("--rot", `${-10 + i * 3}deg`);
+        cent.style.animationDelay = `${(i * 0.14).toFixed(2)}s`;
         document.body.appendChild(cent);
-        setTimeout(() => cent.remove(), 2300);
+        setTimeout(() => cent.remove(), 2600);
       }
 
       let cur = 1000;
-      const nums = [];
-      while (cur >= 930) {
-        nums.push(cur);
+      const spawnedNums = [];
+      for (let k = 0; k < 10 && cur > 0; k++) {
+        const badge = document.createElement("div");
+        badge.textContent = String(cur);
+        badge.style.position = "fixed";
+        badge.style.left = `${randInt(8, 86)}vw`;
+        badge.style.top = `${randInt(10, 84)}vh`;
+        badge.style.fontFamily = "var(--font-mono)";
+        badge.style.fontSize = `${randInt(20, 32)}px`;
+        badge.style.fontWeight = "900";
+        badge.style.color = "#f87171";
+        badge.style.textShadow = "0 0 14px rgba(248,113,113,0.85), 0 2px 8px rgba(0,0,0,0.95)";
+        badge.style.zIndex = "48";
+        badge.style.pointerEvents = "none";
+        document.body.appendChild(badge);
+        spawnedNums.push(badge);
         cur -= 7;
       }
 
-      openEggStage(`
-        <div style="font-family:var(--font-mono);font-size:22px;font-weight:800;color:#f87171;">
-          ${nums.join(" · ")}
-        </div>
-      `, 2600, true);
+      setTimeout(() => {
+        spawnedNums.forEach(el => el.remove());
+      }, 2500);
     }
 
     function triggerAlchemy() {
@@ -2682,7 +2852,7 @@
         "Однако, пройдя тернистый путь страданий и преодолев его, человек получает в награду сердце, волю которого невозможно сломить. Да, стальное сердце!";
 
       const panel = document.getElementById("eggPanel");
-      panel.classList.add("alchemy-frameless");
+      panel.classList.add("frameless-egg");
 
       const flash = document.createElement("div");
       flash.className = "alchemy-flash-layer";
@@ -2718,14 +2888,8 @@
             <circle cx="100" cy="100" r="7" fill="#e0f2fe" />
           </svg>
         </div>
-        <div id="alchemyQuoteBox" style="font-size:16px;line-height:1.62;text-align:center;max-width:740px;margin:0 auto;min-height:100px;"></div>
-      `, totalDurationMs, true);
-
-      setTimeout(() => {
-        if (!document.getElementById("eggStage")?.classList.contains("active")) {
-          panel.classList.remove("alchemy-frameless");
-        }
-      }, totalDurationMs + 50);
+        <div id="alchemyQuoteBox" style="font-size:17px;line-height:1.62;text-align:center;max-width:740px;margin:0 auto;min-height:100px;"></div>
+      `, totalDurationMs, true, true);
 
       const box = document.getElementById("alchemyQuoteBox");
       if (box) box.innerHTML = "";
@@ -2738,7 +2902,7 @@
       const t = setInterval(() => {
         const targetBox = document.getElementById("alchemyQuoteBox");
         if (!targetBox || !document.getElementById("eggStage")?.classList.contains("active")) {
-          panel.classList.remove("alchemy-frameless");
+          panel.classList.remove("frameless-egg");
           clearInterval(t);
           return;
         }
@@ -2780,40 +2944,49 @@
 
     function triggerKillLaKill() {
       markSecretFound("killlakill");
-      for (let i = 0; i < 10; i++) {
+      const edgeAngles = [-42, 36, -18, 52, 14, -64, 28, -32, 44, -10];
+      edgeAngles.forEach((deg, i) => {
         const th = document.createElement("div");
         th.className = "kill-thread";
-        th.style.width = `${randInt(140, 320)}px`;
-        th.style.left = `${randInt(5, 70)}vw`;
-        th.style.top = `${randInt(10, 85)}vh`;
-        th.style.transform = `rotate(${randInt(-65, 65)}deg)`;
+        th.style.width = "160vw";
+        th.style.left = "-30vw";
+        th.style.top = `${6 + i * 9.5}vh`;
+        th.style.transform = `rotate(${deg}deg)`;
+        th.style.animationDelay = `${(i * 0.06).toFixed(2)}s`;
         document.body.appendChild(th);
-        setTimeout(() => th.remove(), 1200);
-      }
+        setTimeout(() => th.remove(), 1550);
+      });
 
       openEggStage(`
-        <div style="font-size:22px;font-weight:900;color:#fb7185;">Синхронизация нитей жизни: 100%</div>
-      `, 2200, true);
+        <div style="font-size:24px;font-weight:900;color:#fda4af;text-shadow:0 2px 16px rgba(0,0,0,0.95), 0 0 22px rgba(225,29,72,0.8);">
+          Синхронизация нитей жизни: 100%
+        </div>
+      `, 2300, true, true);
     }
 
     function triggerKon() {
       markSecretFound("kon");
       openEggStage(`
         <div style="display:flex;flex-direction:column;align-items:center;">
-          <img src="./assets/kon.gif?t=${Date.now()}" alt="K-On!" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+          <img src="./assets/kon.gif?t=${Date.now()}" alt="K-On!" style="max-width:440px;max-height:320px;border-radius:10px;box-shadow:0 18px 48px rgba(0,0,0,0.8);" onerror="this.style.display='none'" />
         </div>
-      `, 5000, true);
+      `, 5000, true, true);
     }
 
     function triggerBeck() {
       markSecretFound("beck");
-      const guitars = ["🎸", "🪕", "🎻", "🎸"];
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 9; i++) {
         const g = document.createElement("div");
         g.className = "beck-guitar";
-        g.textContent = guitars[i % guitars.length];
-        g.style.left = `${8 + i * 9}%`;
-        g.style.animationDelay = `${(i * 0.16).toFixed(2)}s`;
+        g.innerHTML = `
+          <svg viewBox="0 0 48 96" width="48" height="96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="22" y="6" width="4" height="44" fill="#cbd5e1" />
+            <ellipse cx="24" cy="64" rx="14" ry="18" fill="#ef4444" stroke="#fca5a5" stroke-width="2" />
+            <circle cx="24" cy="62" r="5" fill="#18181b" />
+          </svg>
+        `;
+        g.style.left = `${8 + i * 10}%`;
+        g.style.animationDelay = `${(i * 0.18).toFixed(2)}s`;
         document.body.appendChild(g);
         setTimeout(() => g.remove(), 3600);
       }
@@ -2822,37 +2995,50 @@
 
     function triggerHaruhi() {
       markSecretFound("haruhi");
-      document.getElementById("mainApp").classList.add("shake");
-      setTimeout(() => document.getElementById("mainApp").classList.remove("shake"), 550);
+      const appEl = document.getElementById("mainApp");
+      appEl.classList.add("shake");
+      setTimeout(() => appEl.classList.remove("shake"), 600);
 
       openEggStage(`
-        <div style="border:2px solid #ef4444;background:#1e1b24;padding:20px;border-radius:8px;">
-          <div style="font-size:12px;letter-spacing:2px;color:#f87171;font-weight:800;margin-bottom:8px;">SOS BRIGADE // УВЕДОМЛЕНИЕ</div>
-          <div style="font-size:17px;font-weight:700;color:#fff;">
+        <div style="border:2px solid #ef4444;background:rgba(24,20,34,0.94);padding:20px 24px;border-radius:10px;box-shadow:0 18px 46px rgba(0,0,0,0.8);">
+          <div style="font-size:12px;letter-spacing:2px;color:#f87171;font-weight:800;margin-bottom:8px;">SOS BRIGADE // ШТАМП</div>
+          <div style="font-size:18px;font-weight:700;color:#fff;">
             Уведомление: пришельцы, пришельцы с путешествиями во времени и экстрасенсы — срочно явиться
           </div>
         </div>
-      `, 2800, true);
+      `, 2800, true, true);
     }
 
     function triggerNagi() {
       markSecretFound("nagi");
       openEggStage(`
-        <div style="position:relative;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,0.25);border-radius:8px;overflow:hidden;">
-          <div style="font-size:34px;animation:ballGoal 1.1s ease-out forwards;">⚽</div>
-          <div style="position:absolute;right:18px;font-size:36px;opacity:0.65;">🥅</div>
+        <div style="position:relative;height:140px;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;border-bottom:3px solid #e2e8f0;">
+          <div style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,#cbd5e1);border:2px solid #0f172a;box-shadow:0 0 14px rgba(255,255,255,0.6);animation:ballGoal 1.1s ease-out forwards;"></div>
+          <svg viewBox="0 0 70 80" width="70" height="80" style="position:absolute;right:18px;bottom:0;" fill="none" stroke="#f8fafc" stroke-width="2.5">
+            <path d="M12,78 L12,18 L64,18 L64,78" />
+            <line x1="12" y1="36" x2="64" y2="36" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="12" y1="56" x2="64" y2="56" stroke-width="1" stroke-dasharray="4 4" />
+          </svg>
         </div>
-      `, 2000, true);
+      `, 2100, true, true);
     }
 
     function triggerMidorima() {
       markSecretFound("midorima");
       openEggStage(`
-        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-          <div style="font-size:34px;animation:ballGoal 1.1s ease-out forwards;">🏀 → 🗑️</div>
-          <div style="font-size:22px;font-weight:900;color:#4ade80;">Трёхочковый!</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="position:relative;height:110px;width:360px;display:flex;align-items:center;justify-content:center;">
+            <div style="width:24px;height:24px;border-radius:50%;background:#f97316;border:2px solid #fed7aa;box-shadow:0 0 12px rgba(249,115,22,0.8);animation:ballGoal 1.1s ease-out forwards;"></div>
+            <svg viewBox="0 0 70 60" width="70" height="60" style="position:absolute;right:16px;top:16px;" fill="none" stroke="#4ade80" stroke-width="2.5">
+              <ellipse cx="35" cy="20" rx="22" ry="8" />
+              <path d="M16,22 L22,52 L48,52 L54,22" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div style="font-size:23px;font-weight:900;color:#4ade80;text-shadow:0 2px 16px rgba(0,0,0,0.95);">
+            Трёхочковый!
+          </div>
         </div>
-      `, 2200, true);
+      `, 2300, true, true);
     }
 
     function triggerPetrification() {
@@ -3608,9 +3794,6 @@
         if (state.bakabakaMode) {
           fbTitle.textContent = "Четырежды дурак! Не прощу!";
           state.bakabakaMode = false;
-        } else if (state.bakaMode) {
-          fbTitle.textContent = BAKA_OK_LINES[randInt(0, BAKA_OK_LINES.length - 1)];
-          state.bakaMode = false;
         } else {
           fbTitle.textContent = theme.okText;
         }
@@ -3621,9 +3804,6 @@
         if (state.bakabakaMode) {
           fbTitle.textContent = "Четырежды дурак! Не прощу!";
           state.bakabakaMode = false;
-        } else if (state.bakaMode) {
-          fbTitle.textContent = BAKA_ERR_LINES[randInt(0, BAKA_ERR_LINES.length - 1)];
-          state.bakaMode = false;
         } else {
           fbTitle.textContent = theme.errText;
         }
@@ -3866,8 +4046,9 @@
             applyTheme(themeKey, THEME_BG_OVERRIDES[code] || null);
             if (code === "torfin" || code === "torphin") {
               openEggStage(
-                `<div style="font-size:21px;font-weight:700;color:#fef3c7;">«Я, Торфинн, сын Торса, воин Исландии»</div>`,
+                `<div style="font-size:22px;font-weight:800;color:#fef3c7;text-shadow:0 2px 16px rgba(0,0,0,0.95);">«Я, Торфинн, сын Торса, воин Исландии»</div>`,
                 2800,
+                true,
                 true
               );
             }
@@ -3885,18 +4066,6 @@
           state.bakabakaMode = true;
           markSecretFound("bakabaka");
           showToast("bakabakabakabaka", "Четырежды дурак! Не прощу!");
-          return;
-        }
-        if (buf.endsWith("baka")) {
-          state.keyBuffer = "";
-          state.bakaMode = true;
-          markSecretFound("baka");
-          showToast("B-BAKA!", "Цундэрэ-реплики активированы для ответа");
-          return;
-        }
-        if (buf.endsWith("okabe")) {
-          state.keyBuffer = "";
-          triggerDivergenceOverlay("ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", "mayuri");
           return;
         }
         if (buf.endsWith("adamsmasher")) {
