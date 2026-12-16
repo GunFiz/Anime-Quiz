@@ -11,7 +11,7 @@
       padding: 0;
     }
 
-@keyframes alchemyFlashBang {
+    @keyframes alchemyFlashBang {
       0% { opacity: 0; }
       12% { opacity: 0.95; background: radial-gradient(circle at center, rgba(186, 230, 253, 0.92) 0%, rgba(2, 132, 199, 0.42) 42%, transparent 74%); }
       100% { opacity: 0; }
@@ -133,7 +133,7 @@
       animation: alchemyBolt 1.5s linear infinite;
     }
 
-   .alchemy-word {
+    .alchemy-word {
       display: inline-block;
       white-space: nowrap;
     }
@@ -142,7 +142,7 @@
       display: inline;
       animation: alchemyLetterFade 0.65s ease forwards;
     }
-    
+
     :root {
       --bg-color: #0d1017;
       --bg-overlay: radial-gradient(circle at 18% 18%, rgba(88, 101, 242, 0.16) 0%, transparent 46%),
@@ -1670,14 +1670,13 @@
     const GROQ_STORAGE_KEY = "anime_quiz_groq_api_key";
     const GROQ_MODEL_KEY = "anime_quiz_groq_model";
     const GROQ_BATCH_SIZE = 8;
-    const GROQ_TOP200_MAX_PAGE = 14; // 14 * 15 = 210 тайтлов по популярности
+    const GROQ_TOP200_MAX_PAGE = 14;
 
     let GROQ_MODEL = localStorage.getItem(GROQ_MODEL_KEY) || "llama-3.1-8b-instant";
 
     const PAGE_LIMIT = 15;
     const MAX_PAGES = 150;
 
-    // Конфигурация тем и .webp фонов
     const THEMES = {
       default: {
         name: "Стандарт",
@@ -2186,7 +2185,6 @@
       }
     }
 
-    // --- СОН КАРТОЧКИ ПРИ ДОЛГОМ РАЗДУМЬЕ ---
     function resetThoughtTimer() {
       clearTimeout(state.thoughtTimer);
       const zzzBox = document.getElementById("sleepZzzContainer");
@@ -2211,7 +2209,6 @@
       }, 16000);
     }
 
-    // --- 180° РЕВЕРС ---
     function toggleFlip180() {
       state.flipped180 = !state.flipped180;
       document.body.classList.toggle("flipped-180", state.flipped180);
@@ -2221,7 +2218,6 @@
       );
     }
 
-    // --- АУДИО ae86 ---
     let eurobeatAudio = null;
     function playEurobeat() {
       markSecretFound("ae86");
@@ -2250,7 +2246,6 @@
       document.getElementById("audioStopBtn").classList.remove("visible");
     }
 
-    // --- УНИВЕРСАЛЬНЫЙ ОВЕРЛЕЙ СЦЕН ---
     let stageAutoCloseTimer = null;
 
     function openEggStage(htmlContent, durationMs = 2800, closable = true) {
@@ -2285,7 +2280,6 @@
       }
     }
 
-    // --- ПАСХАЛКИ ---
     function triggerDivergenceOverlay(customCaption = "ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", clueKey = "mayuri") {
       markSecretFound(clueKey);
       const targetChars = ["1", ".", "0", "4", "8", "5", "9", "6"];
@@ -2621,12 +2615,12 @@
     }
 
     function triggerReze() {
-  openEggStage(`
-    <div style="display:flex;flex-direction:column;align-items:center;">
-      <img src="./assets/reze.gif?t=${Date.now()}" alt="Reze" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
-    </div>
-  `, 5000, true);
-}
+      openEggStage(`
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <img src="./assets/reze.gif?t=${Date.now()}" alt="Reze" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+        </div>
+      `, 5000, true);
+    }
 
     function triggerGriffit() {
       markSecretFound("griffit");
@@ -2733,8 +2727,7 @@
         }
       }, totalDurationMs + 50);
 
-      let idx = 0;
-const box = document.getElementById("alchemyQuoteBox");
+      const box = document.getElementById("alchemyQuoteBox");
       if (box) box.innerHTML = "";
 
       const tokens = quote.split(/(\s+)/);
@@ -2783,6 +2776,7 @@ const box = document.getElementById("alchemyQuoteBox");
           charIdx = 0;
         }
       }, stepMs);
+    }
 
     function triggerKillLaKill() {
       markSecretFound("killlakill");
@@ -2803,13 +2797,13 @@ const box = document.getElementById("alchemyQuoteBox");
     }
 
     function triggerKon() {
-  markSecretFound("kon");
-  openEggStage(`
-    <div style="display:flex;flex-direction:column;align-items:center;">
-      <img src="./assets/kon.gif?t=${Date.now()}" alt="K-On!" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
-    </div>
-  `, 5000, true);
-}
+      markSecretFound("kon");
+      openEggStage(`
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <img src="./assets/kon.gif?t=${Date.now()}" alt="K-On!" style="max-width:340px;max-height:240px;border-radius:8px;" onerror="this.style.display='none'" />
+        </div>
+      `, 5000, true);
+    }
 
     function triggerBeck() {
       markSecretFound("beck");
@@ -2874,7 +2868,6 @@ const box = document.getElementById("alchemyQuoteBox");
       }, 2600);
     }
 
-    // --- ТЕМАТИЧЕСКИЙ ПЕРЕКЛЮЧАТЕЛЬ ---
     let themeTransitionId = 0;
 
     function preloadThemeImage(url) {
@@ -2950,7 +2943,6 @@ const box = document.getElementById("alchemyQuoteBox");
       }
     }
 
-    // --- GROQ API (ТОП-200 И АНТИ-БРЕД) ---
     function updateGroqButtonUI() {
       const btn = document.getElementById("groqStatusBtn");
       const text = document.getElementById("groqBtnText");
@@ -3171,7 +3163,6 @@ const box = document.getElementById("alchemyQuoteBox");
       }
     }
 
-    // --- SHIKIMORI И ГЕНЕРАЦИЯ ВОПРОСОВ ---
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
@@ -3743,7 +3734,6 @@ const box = document.getElementById("alchemyQuoteBox");
       loadRound(false);
     }
 
-    // 10 кликов по точке -> Поблажка (10 вопросов строго из 1-й группы)
     document.getElementById("brandDot").addEventListener("click", () => {
       if (state.flipped180) return;
       if (state.mercyUsed) {
@@ -3759,7 +3749,6 @@ const box = document.getElementById("alchemyQuoteBox");
       }
     });
 
-    // Тройной клик по счётчикам
     ["roundStatBox", "scoreStatBox", "streakBox"].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -3775,7 +3764,6 @@ const box = document.getElementById("alchemyQuoteBox");
       });
     });
 
-    // Обработка клавиатуры
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
       if (document.getElementById("groqModal").classList.contains("open")) {
@@ -3789,7 +3777,6 @@ const box = document.getElementById("alchemyQuoteBox");
 
       const pressedLower = e.key.toLowerCase();
 
-      // «Пулемёт» — 15 быстрых нажатий одной и той же клавиши
       if (pressedLower === state.lastKeyPress) {
         state.rapidKeyCount += 1;
       } else {
@@ -3809,7 +3796,6 @@ const box = document.getElementById("alchemyQuoteBox");
         return;
       }
 
-      // Код Конами
       const expectedKey = KONAMI_SEQUENCE[state.konamiProgress];
       if (pressedLower === expectedKey) {
         state.konamiProgress += 1;
@@ -3838,7 +3824,6 @@ const box = document.getElementById("alchemyQuoteBox");
         state.keyBuffer = (state.keyBuffer + pressedLower).slice(-36);
         const buf = state.keyBuffer;
 
-        // Анти-тролль фильтр
         for (const bad of ANTI_TROLL_CODES) {
           if (buf.endsWith(bad)) {
             state.keyBuffer = "";
@@ -3847,7 +3832,6 @@ const box = document.getElementById("alchemyQuoteBox");
           }
         }
 
-        // Темы
         for (const [code, themeKey] of Object.entries(THEME_CODE_MAP)) {
           if (buf.endsWith(code)) {
             state.keyBuffer = "";
@@ -3891,7 +3875,6 @@ const box = document.getElementById("alchemyQuoteBox");
           }
         }
 
-        // Пасхалки
         if (buf.endsWith("thisisnotmytimeline")) {
           state.keyBuffer = "";
           triggerDivergenceOverlay("этонемоявременнаялиния", "timeline");
