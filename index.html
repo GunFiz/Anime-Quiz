@@ -11,6 +11,59 @@
       padding: 0;
     }
 
+@keyframes alchemySpinSlow {
+      0% { transform: rotate(0deg) scale(0.94); filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55)); }
+      50% { transform: rotate(180deg) scale(1.03); filter: drop-shadow(0 0 22px rgba(125, 211, 252, 0.95)); }
+      100% { transform: rotate(360deg) scale(0.94); filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55)); }
+    }
+
+    @keyframes alchemySpinReverse {
+      0% { transform: rotate(360deg); transform-origin: 100px 100px; }
+      100% { transform: rotate(0deg); transform-origin: 100px 100px; }
+    }
+
+    @keyframes alchemyArcFlash {
+      0%, 100% { opacity: 0.25; }
+      20% { opacity: 1; }
+      45% { opacity: 0.35; }
+      70% { opacity: 0.95; }
+    }
+
+    @keyframes charFadeIn {
+      0% { opacity: 0; color: #7dd3fc; text-shadow: 0 0 10px rgba(56, 189, 248, 0.85); }
+      45% { opacity: 0.55; color: #bae6fd; }
+      100% { opacity: 1; color: #e0f2fe; text-shadow: none; }
+    }
+
+    .alchemy-circle-wrap {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: alchemySpinSlow 6.5s linear infinite;
+    }
+
+    .alchemy-circle-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .alchemy-inner-rot {
+      animation: alchemySpinReverse 11s linear infinite;
+    }
+
+    .alchemy-spark {
+      animation: alchemyArcFlash 1.3s ease-in-out infinite;
+    }
+
+    .alchemy-char {
+      display: inline;
+      animation: charFadeIn 0.55s ease forwards;
+    }
+    
     :root {
       --bg-color: #0d1017;
       --bg-overlay: radial-gradient(circle at 18% 18%, rgba(88, 101, 242, 0.16) 0%, transparent 46%),
@@ -2554,20 +2607,45 @@
         "Ни один урок невозможно усвоить, не испытав боль. Ведь нельзя получить желаемое, ничем не пожертвовав. " +
         "Однако, пройдя тернистый путь страданий и преодолев его, человек получает в награду сердце, волю которого невозможно сломить. Да, стальное сердце!";
 
+      const stepMs = 58;
+      const totalDurationMs = quote.length * stepMs + 2200;
+
       openEggStage(`
-        <div style="border:2px solid rgba(56,189,248,0.65);border-radius:999px;width:90px;height:90px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(56,189,248,0.5);">
-          ✦
+        <div class="alchemy-circle-wrap">
+          <svg class="alchemy-circle-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="90" stroke="#38bdf8" stroke-width="2" />
+            <circle cx="100" cy="100" r="82" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="5 4" />
+            <g class="alchemy-inner-rot">
+              <polygon points="100,16 173,142 27,142" stroke="#38bdf8" stroke-width="1.8" />
+              <rect x="46" y="46" width="108" height="108" stroke="#bae6fd" stroke-width="1.4" transform="rotate(45 100 100)" />
+              <circle cx="100" cy="100" r="34" stroke="#38bdf8" stroke-width="1.5" />
+            </g>
+            <path class="alchemy-spark" d="M100,8 L106,36 L93,64 L109,92 L95,124" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="alchemy-spark" style="animation-delay:0.45s" d="M182,62 L152,78 L134,104 L108,118" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="alchemy-spark" style="animation-delay:0.85s" d="M22,140 L54,122 L76,94 L100,76" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="100" cy="100" r="5" fill="#e0f2fe" />
+          </svg>
         </div>
-        <div id="alchemyQuoteBox" style="font-size:15px;line-height:1.5;color:#e0f2fe;"></div>
-      `, 4800, true);
+        <div id="alchemyQuoteBox" style="font-size:15px;line-height:1.55;text-align:left;min-height:96px;"></div>
+      `, totalDurationMs, true);
 
       let idx = 0;
       const t = setInterval(() => {
-        idx += 1;
         const box = document.getElementById("alchemyQuoteBox");
-        if (box) box.textContent = quote.slice(0, idx);
-        if (idx >= quote.length) clearInterval(t);
-      }, 28);
+        if (!box || !document.getElementById("eggStage")?.classList.contains("active")) {
+          clearInterval(t);
+          return;
+        }
+        if (idx >= quote.length) {
+          clearInterval(t);
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = "alchemy-char";
+        span.textContent = quote[idx];
+        box.appendChild(span);
+        idx += 1;
+      }, stepMs);
     }
 
     function triggerKillLaKill() {
