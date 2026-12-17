@@ -17,6 +17,56 @@
       100% { opacity: 0; }
     }
 
+    @keyframes vinlandGoldGlow {
+  0% { opacity: 0; }
+  22% { opacity: 0.65; }
+  78% { opacity: 0.58; }
+  100% { opacity: 0; }
+}
+
+@keyframes vinlandAshFall {
+  0% {
+    transform: translate(0, -10vh) rotate(0deg) scale(var(--ash-sc, 1));
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--ash-op, 0.85);
+  }
+  50% {
+    transform: translate(var(--ash-drift1, 28px), 48vh) rotate(140deg) scale(var(--ash-sc, 1));
+    opacity: var(--ash-op, 0.78);
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(var(--ash-drift2, -22px), 112vh) rotate(290deg) scale(calc(var(--ash-sc, 1) * 0.85));
+    opacity: 0;
+  }
+}
+
+.vinland-gold-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 224, 102, 0.24) 0%, rgba(217, 155, 38, 0.34) 62%, rgba(120, 80, 12, 0.52) 100%);
+  animation: vinlandGoldGlow 3.6s ease-in-out forwards;
+}
+
+.vinland-gold-ash {
+  position: fixed;
+  top: 0;
+  z-index: 46;
+  pointer-events: none;
+  border-radius: 35% 65% 48% 52% / 55% 38% 62% 45%;
+  background: radial-gradient(circle at 35% 35%, #fff7cc 0%, #fbbf24 55%, #b45309 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
+  animation-name: vinlandAshFall;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+    
     @keyframes alchemyRingAppear {
       0% { transform: scale(0.55) rotate(-35deg); opacity: 0; }
       35% { transform: scale(1.06) rotate(0deg); opacity: 1; }
@@ -2905,15 +2955,38 @@
     }
 
     function triggerVinlandNoEnemies() {
-      markSecretFound("tors");
-      openEggStage(`
-        <div style="background:linear-gradient(135deg,#b8860b 0%,#ffd700 48%,#daa520 100%);color:#1a1204;border:3px solid #fff3b0;border-radius:16px;padding:34px 36px;box-shadow:0 0 50px rgba(255,215,0,0.65),0 20px 50px rgba(0,0,0,0.85);max-width:740px;margin:0 auto;">
-          <div style="font-size:28px;font-weight:900;letter-spacing:0.4px;line-height:1.4;">
-            You have no enemies. No one has any enemies.
-          </div>
-        </div>
-      `, 3400, true, true);
-    }
+  markSecretFound("tors");
+
+  const goldScreen = document.createElement("div");
+  goldScreen.className = "vinland-gold-screen";
+  document.body.appendChild(goldScreen);
+  setTimeout(() => goldScreen.remove(), 3700);
+
+  for (let i = 0; i < 46; i++) {
+    const ash = document.createElement("div");
+    ash.className = "vinland-gold-ash";
+    const sz = randInt(4, 11);
+    ash.style.width = `${sz}px`;
+    ash.style.height = `${Math.max(3, Math.round(sz * randInt(60, 115) / 100))}px`;
+    ash.style.left = `${randInt(2, 98)}%`;
+    ash.style.setProperty("--ash-sc", (randInt(75, 135) / 100).toFixed(2));
+    ash.style.setProperty("--ash-op", (randInt(55, 92) / 100).toFixed(2));
+    ash.style.setProperty("--ash-drift1", `${randInt(-55, 55)}px`);
+    ash.style.setProperty("--ash-drift2", `${randInt(-65, 65)}px`);
+    const dur = (randInt(240, 380) / 100).toFixed(2);
+    const delay = (randInt(0, 140) / 100).toFixed(2);
+    ash.style.animationDuration = `${dur}s`;
+    ash.style.animationDelay = `${delay}s`;
+    document.body.appendChild(ash);
+    setTimeout(() => ash.remove(), (parseFloat(dur) + parseFloat(delay) + 0.3) * 1000);
+  }
+
+  openEggStage(`
+    <div style="font-size:32px;font-weight:900;letter-spacing:0.6px;line-height:1.4;color:#fff8dc;text-shadow:0 2px 18px rgba(0,0,0,0.92), 0 0 28px rgba(255,215,0,0.75);">
+      You have no enemies. No one has any enemies.
+    </div>
+  `, 3600, true, true);
+}
 
     function triggerDrPepperSteins() {
       markSecretFound("drpepper");
