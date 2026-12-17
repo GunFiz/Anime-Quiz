@@ -143,27 +143,40 @@
       animation: alchemyLetterFade 0.65s ease forwards;
     }
 
-    @keyframes sandevistanSweepLeft {
-      0% { transform: translateX(120vw) skewX(-22deg); opacity: 0; }
-      18% { opacity: 0.9; }
-      82% { opacity: 0.9; }
-      100% { transform: translateX(-125vw) skewX(-22deg); opacity: 0; }
+    @keyframes sandGhostRunRight {
+      0% { transform: translateX(-12vw) scaleX(1) skewX(-14deg); opacity: 0; }
+      12% { opacity: var(--ghost-op, 0.72); }
+      88% { opacity: var(--ghost-op, 0.65); }
+      100% { transform: translateX(112vw) scaleX(1) skewX(-14deg); opacity: 0; }
     }
 
-    @keyframes sandevistanSweepRight {
-      0% { transform: translateX(-125vw) skewX(22deg); opacity: 0; }
-      18% { opacity: 0.9; }
-      82% { opacity: 0.9; }
-      100% { transform: translateX(120vw) skewX(22deg); opacity: 0; }
+    @keyframes sandGhostRunLeft {
+      0% { transform: translateX(112vw) scaleX(-1) skewX(-14deg); opacity: 0; }
+      12% { opacity: var(--ghost-op, 0.72); }
+      88% { opacity: var(--ghost-op, 0.65); }
+      100% { transform: translateX(-12vw) scaleX(-1) skewX(-14deg); opacity: 0; }
     }
 
-    .sandevistan-streak {
+    .sandevistan-ghost {
       position: fixed;
+      top: 50%;
       left: 0;
-      right: 0;
+      width: 170px;
+      height: 290px;
+      margin-top: -145px;
       z-index: 46;
       pointer-events: none;
-      filter: blur(3px);
+      transform-origin: center bottom;
+      filter: drop-shadow(0 0 18px var(--ghost-glow, #22d3ee));
+    }
+
+    .sandevistan-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 43;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(34, 211, 238, 0.08) 0%, rgba(16, 185, 129, 0.14) 65%, rgba(88, 28, 135, 0.25) 100%);
+      animation: subaruVeilAnim 2.3s ease-in-out forwards;
     }
 
     @keyframes subaruVeilAnim {
@@ -251,11 +264,25 @@
     }
 
     /* === BECK === */
-    @keyframes beckChordWave {
-      0% { transform: translateY(105vh) scale(0.85); opacity: 0; }
-      20% { opacity: 0.95; }
-      85% { opacity: 0.9; }
-      100% { transform: translateY(-16vh) scale(1.1); opacity: 0; }
+    @keyframes beckNoteFall {
+      0% {
+        transform: translate(0, -14vh) rotate(var(--r0, -12deg)) scale(var(--sc, 1));
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate(var(--sway, 34px), 48vh) rotate(var(--r1, 18deg)) scale(var(--sc, 1));
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(var(--sway2, -24px), 114vh) rotate(var(--r2, -22deg)) scale(var(--sc, 1));
+        opacity: 0;
+      }
     }
 
     .beck-guitar {
@@ -263,7 +290,9 @@
       top: 0;
       z-index: 47;
       pointer-events: none;
-      animation: beckChordWave 2.8s ease-out forwards;
+      animation-name: beckNoteFall;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: forwards;
     }
 
     /* === DEATH NOTE ECG === */
@@ -329,31 +358,72 @@
     }
 
     /* === ABYSS === */
-    @keyframes abyssVortex {
-      0% { opacity: 0; transform: scale(1.6) rotate(0deg); }
-      25% { opacity: 0.95; }
-      75% { opacity: 0.9; transform: scale(0.85) rotate(160deg); }
-      100% { opacity: 0; transform: scale(0.45) rotate(260deg); }
+    @keyframes abyssBackdropPulse {
+      0% { opacity: 0; }
+      16% { opacity: 0.96; }
+      52% { opacity: 0.86; }
+      74% { opacity: 0.98; }
+      100% { opacity: 0; }
     }
 
-    @keyframes abyssSink {
-      0% { transform: scale(1) perspective(800px) rotateX(0deg); filter: none; }
-      35% { transform: scale(0.91) perspective(800px) rotateX(9deg) translateY(18px); filter: hue-rotate(42deg) saturate(1.4) blur(1.5px); }
-      70% { transform: scale(0.88) perspective(800px) rotateX(-5deg) translateY(24px); filter: hue-rotate(-30deg) contrast(1.25) blur(1px); }
-      100% { transform: scale(1) perspective(800px) rotateX(0deg); filter: none; }
+    @keyframes abyssDepthRing {
+      0% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+      25% { opacity: 0.78; }
+      100% { transform: translate(-50%, -50%) scale(0.22); opacity: 0; }
     }
 
-    .abyss-overlay {
+    @keyframes abyssBleedCrack {
+      0% { opacity: 0; transform: scale(1.08); }
+      20% { opacity: 0.95; transform: scale(1); }
+      55% { opacity: 0.65; }
+      78% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes abyssCurseDistort {
+      0% { transform: scale(1) translateY(0); filter: none; }
+      15% { transform: scale(0.96) translateY(-10px); filter: blur(1.5px) contrast(1.35) saturate(1.4); }
+      35% { transform: scale(0.93) translateY(14px) skewX(-2deg); filter: blur(2.5px) hue-rotate(-24deg) contrast(1.5); }
+      55% { transform: scale(0.95) translateY(-6px) skewX(1.8deg); filter: blur(1px) saturate(1.8) brightness(0.82); }
+      75% { transform: scale(0.92) translateY(10px); filter: blur(2px) contrast(1.4) brightness(0.75); }
+      100% { transform: scale(1) translateY(0); filter: none; }
+    }
+
+    .abyss-curtain {
       position: fixed;
-      inset: -20%;
-      z-index: 50;
+      inset: 0;
+      z-index: 44;
       pointer-events: none;
-      background: radial-gradient(circle at center, transparent 10%, rgba(30, 27, 75, 0.65) 42%, rgba(88, 28, 135, 0.88) 72%, rgba(2, 6, 23, 0.98) 100%);
-      animation: abyssVortex 2.6s ease-in-out forwards;
+      background:
+        radial-gradient(circle at center, rgba(15, 23, 42, 0.12) 18%, rgba(46, 16, 101, 0.72) 56%, rgba(88, 12, 34, 0.9) 82%, rgba(2, 6, 23, 0.98) 100%);
+      animation: abyssBackdropPulse 3s ease-in-out forwards;
+    }
+
+    .abyss-ring {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 110vmax;
+      height: 110vmax;
+      border-radius: 50%;
+      border: 2px solid rgba(192, 132, 252, 0.55);
+      box-shadow: 0 0 38px rgba(139, 92, 246, 0.45), inset 0 0 38px rgba(225, 29, 72, 0.25);
+      z-index: 45;
+      pointer-events: none;
+      animation: abyssDepthRing 2.1s cubic-bezier(0.2, 0.6, 0.35, 1) forwards;
+    }
+
+    .abyss-vignette-blood {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      pointer-events: none;
+      box-shadow: inset 0 0 110px 38px rgba(159, 18, 57, 0.85), inset 0 0 220px 65px rgba(88, 28, 135, 0.65);
+      animation: abyssBleedCrack 3s ease-in-out forwards;
     }
 
     .abyss-sink {
-      animation: abyssSink 2.5s ease-in-out;
+      animation: abyssCurseDistort 2.9s ease-in-out;
     }
 
     /* === NAGI & MIDORIMA === */
@@ -2889,34 +2959,62 @@
 
     function triggerSandevistan() {
       markSecretFound("sandevistan");
-      const streaks = [
-        { top: "14%", h: "42px", dir: "left", delay: "0s", dur: "0.52s", bg: "linear-gradient(90deg, transparent, rgba(34,211,238,0.85), rgba(232,121,249,0.85), transparent)" },
-        { top: "36%", h: "64px", dir: "right", delay: "0.14s", dur: "0.48s", bg: "linear-gradient(90deg, transparent, rgba(255,31,90,0.82), rgba(56,189,248,0.88), transparent)" },
-        { top: "62%", h: "50px", dir: "left", delay: "0.28s", dur: "0.50s", bg: "linear-gradient(90deg, transparent, rgba(56,189,248,0.88), rgba(250,204,21,0.75), transparent)" },
-        { top: "24%", h: "46px", dir: "right", delay: "0.62s", dur: "0.46s", bg: "linear-gradient(90deg, transparent, rgba(232,121,249,0.85), rgba(34,211,238,0.85), transparent)" },
-        { top: "54%", h: "68px", dir: "left", delay: "0.78s", dur: "0.48s", bg: "linear-gradient(90deg, transparent, rgba(255,31,90,0.85), rgba(34,211,238,0.85), transparent)" },
-        { top: "76%", h: "40px", dir: "right", delay: "0.94s", dur: "0.50s", bg: "linear-gradient(90deg, transparent, rgba(56,189,248,0.85), rgba(232,121,249,0.8), transparent)" },
-        { top: "20%", h: "56px", dir: "left", delay: "1.28s", dur: "0.45s", bg: "linear-gradient(90deg, transparent, rgba(34,211,238,0.9), rgba(255,31,90,0.85), transparent)" },
-        { top: "48%", h: "62px", dir: "right", delay: "1.42s", dur: "0.45s", bg: "linear-gradient(90deg, transparent, rgba(250,204,21,0.8), rgba(56,189,248,0.9), transparent)" },
-        { top: "70%", h: "48px", dir: "left", delay: "1.56s", dur: "0.46s", bg: "linear-gradient(90deg, transparent, rgba(232,121,249,0.88), rgba(34,211,238,0.88), transparent)" }
+      const tint = document.createElement("div");
+      tint.className = "sandevistan-tint";
+      document.body.appendChild(tint);
+      setTimeout(() => tint.remove(), 2400);
+
+      const palette = ["#22d3ee", "#10b981", "#e879f9", "#facc15", "#38bdf8", "#fb7185"];
+      const runnerSvg = (color) => `
+        <svg viewBox="0 0 120 200" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g fill="${color}" fill-opacity="0.72">
+            <!-- голова в наклоне вперёд -->
+            <ellipse cx="74" cy="28" rx="14" ry="15" />
+            <!-- корпус в спринте -->
+            <path d="M58,44 L80,50 L62,108 L38,100 Z" />
+            <!-- передняя рука -->
+            <path d="M74,52 L106,68 L98,78 L66,64 Z" />
+            <!-- задняя рука -->
+            <path d="M54,54 L22,76 L30,86 L60,66 Z" />
+            <!-- передняя нога -->
+            <path d="M56,102 L94,132 L82,144 L48,112 Z" />
+            <path d="M88,136 L76,184 L64,180 L76,132 Z" />
+            <!-- задняя нога -->
+            <path d="M44,100 L18,138 L30,146 L54,110 Z" />
+            <path d="M22,138 L2,172 L14,178 L32,144 Z" />
+          </g>
+        </svg>
+      `;
+
+      // 3 прохода туда-обратно, каждый со шлейфом из 6 остаточных силуэтов
+      const passes = [
+        { dir: "right", baseDelay: 0.0, topPct: 48, dur: 0.62 },
+        { dir: "left",  baseDelay: 0.68, topPct: 52, dur: 0.58 },
+        { dir: "right", baseDelay: 1.32, topPct: 46, dur: 0.56 }
       ];
 
-      streaks.forEach(s => {
-        const el = document.createElement("div");
-        el.className = "sandevistan-streak";
-        el.style.top = s.top;
-        el.style.height = s.h;
-        el.style.background = s.bg;
-        el.style.animation = `${s.dir === "left" ? "sandevistanSweepLeft" : "sandevistanSweepRight"} ${s.dur} cubic-bezier(0.16, 1, 0.3, 1) ${s.delay} forwards`;
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 2300);
+      passes.forEach(pass => {
+        for (let i = 0; i < 6; i++) {
+          const ghost = document.createElement("div");
+          ghost.className = "sandevistan-ghost";
+          const col = palette[i % palette.length];
+          ghost.style.top = `${pass.topPct + (i - 2) * 0.8}%`;
+          ghost.style.setProperty("--ghost-glow", col);
+          ghost.style.setProperty("--ghost-op", (0.85 - i * 0.11).toFixed(2));
+          const delay = (pass.baseDelay + i * 0.045).toFixed(3);
+          const anim = pass.dir === "right" ? "sandGhostRunRight" : "sandGhostRunLeft";
+          ghost.style.animation = `${anim} ${pass.dur}s cubic-bezier(0.22, 0.8, 0.32, 1) ${delay}s forwards`;
+          ghost.innerHTML = runnerSvg(col);
+          document.body.appendChild(ghost);
+          setTimeout(() => ghost.remove(), (pass.baseDelay + pass.dur + 0.5) * 1000);
+        }
       });
 
       openEggStage(`
-        <div style="font-size:28px;font-weight:900;letter-spacing:0.5px;color:#fde047;line-height:1.45;text-shadow:0 2px 18px rgba(0,0,0,0.98), 0 0 28px rgba(34,211,238,0.75);">
+        <div style="font-size:28px;font-weight:900;letter-spacing:0.5px;color:#fde047;line-height:1.45;text-shadow:0 2px 18px rgba(0,0,0,0.98), 0 0 28px rgba(34,211,238,0.85);">
           Это базовый имплант
         </div>
-      `, 2350, true, true);
+      `, 2500, true, true);
     }
 
     function triggerRem() {
@@ -3004,22 +3102,42 @@
 
     function triggerAbyss() {
       markSecretFound("abyss");
-      const ov = document.createElement("div");
-      ov.className = "abyss-overlay";
-      document.body.appendChild(ov);
-      setTimeout(() => ov.remove(), 2700);
+
+      const curtain = document.createElement("div");
+      curtain.className = "abyss-curtain";
+      document.body.appendChild(curtain);
+      setTimeout(() => curtain.remove(), 3100);
+
+      const blood = document.createElement("div");
+      blood.className = "abyss-vignette-blood";
+      document.body.appendChild(blood);
+      setTimeout(() => blood.remove(), 3100);
+
+      // Концентрические кольца глубины, сходящиеся к центру
+      [0, 320, 640, 960, 1280].forEach(delay => {
+        setTimeout(() => {
+          const ring = document.createElement("div");
+          ring.className = "abyss-ring";
+          document.body.appendChild(ring);
+          setTimeout(() => ring.remove(), 2200);
+        }, delay);
+      });
 
       const appEl = document.getElementById("mainApp");
       appEl.classList.remove("abyss-sink");
       void appEl.offsetWidth;
       appEl.classList.add("abyss-sink");
-      setTimeout(() => appEl.classList.remove("abyss-sink"), 2600);
+      setTimeout(() => appEl.classList.remove("abyss-sink"), 3000);
 
       openEggStage(`
-        <div style="font-size:28px;font-weight:800;letter-spacing:2px;color:#e9d5ff;text-shadow:0 0 28px rgba(168,85,247,0.95), 0 2px 14px rgba(0,0,0,0.98);">
-          Проклятие Бездны...
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 32px;border-radius:16px;background:rgba(12,6,22,0.72);border:1px solid rgba(192,132,252,0.45);box-shadow:0 0 55px rgba(159,18,57,0.55), inset 0 0 32px rgba(88,28,135,0.45);">
+          <div style="font-size:11px;letter-spacing:4px;color:#fda4af;font-weight:800;opacity:0.9;">6-Й УРОВЕНЬ // ПОДЪЁМ</div>
+          <div style="font-size:30px;font-weight:900;letter-spacing:1.5px;color:#f3e8ff;text-shadow:0 0 28px rgba(192,132,252,0.95), 0 0 12px rgba(225,29,72,0.85);">
+            Проклятие Бездны
+          </div>
+          <div style="font-size:13px;color:#e9d5ff;opacity:0.82;">Потеря человечности или смерть</div>
         </div>
-      `, 2400, true, true);
+      `, 2900, true, true);
     }
 
     function triggerTrigun() {
@@ -3027,62 +3145,78 @@
       openEggStage(`
         <div class="trigun-stage-wrap">
           <div class="trigun-gun-mover" id="trigunGunMover">
-            <svg viewBox="0 0 460 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 480 230" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="steelBody" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#e2e8f0" />
-                  <stop offset="28%" stop-color="#94a3b8" />
-                  <stop offset="68%" stop-color="#475569" />
-                  <stop offset="100%" stop-color="#1e293b" />
+                <linearGradient id="aglSilver" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="22%" stop-color="#cbd5e1" />
+                  <stop offset="58%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#334155" />
                 </linearGradient>
-                <linearGradient id="steelDark" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#64748b" />
-                  <stop offset="50%" stop-color="#334155" />
+                <linearGradient id="aglDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="55%" stop-color="#1e293b" />
                   <stop offset="100%" stop-color="#0f172a" />
                 </linearGradient>
-                <linearGradient id="gripWood" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#5c3a21" />
-                  <stop offset="55%" stop-color="#3d2314" />
-                  <stop offset="100%" stop-color="#1c0e07" />
-                </linearGradient>
-                <linearGradient id="barrelHighlight" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.7" />
-                  <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.15" />
+                <linearGradient id="aglGrip" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#451a03" />
+                  <stop offset="55%" stop-color="#292524" />
+                  <stop offset="100%" stop-color="#0c0a09" />
                 </linearGradient>
               </defs>
 
-              <path d="M58,198 C50,164 62,126 86,104 L124,104 L110,192 C106,204 82,210 58,198 Z"
-                    fill="url(#gripWood)" stroke="#0f172a" stroke-width="2.5" />
-              <path d="M68,186 C64,160 72,132 90,114" stroke="#854d0e" stroke-width="1.5" stroke-opacity="0.55" />
-              <circle cx="88" cy="176" r="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="1" />
+              <!-- Рукоять Вэша -->
+              <path d="M52,212 C42,172 56,128 84,102 L126,102 L114,202 C108,216 80,222 52,212 Z"
+                    fill="url(#aglGrip)" stroke="#0f172a" stroke-width="2.5" />
+              <path d="M62,198 C56,168 68,136 90,114" stroke="#78350f" stroke-width="1.4" stroke-opacity="0.55" />
+              <circle cx="88" cy="188" r="5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2" />
 
-              <path d="M108,82 C100,66 86,58 76,62 C84,70 90,82 94,94 L116,94 Z"
-                    fill="url(#steelDark)" stroke="#0f172a" stroke-width="2" />
+              <!-- Курок (низко у оси) -->
+              <path d="M110,96 C98,84 86,78 78,84 C88,92 94,100 98,108 L120,108 Z"
+                    fill="url(#aglDark)" stroke="#0f172a" stroke-width="2" />
 
-              <path d="M96,94 L232,94 L232,126 L186,126 L176,142 L112,142 L96,122 Z"
-                    fill="url(#steelBody)" stroke="#0f172a" stroke-width="2.5" />
+              <!-- Верхняя переломная часть рамки -->
+              <path d="M110,56 L246,56 L246,72 L132,72 L110,88 Z"
+                    fill="url(#aglSilver)" stroke="#0f172a" stroke-width="2.4" />
+              <rect x="116" y="48" width="18" height="8" rx="1" fill="url(#aglDark)" stroke="#0f172a" stroke-width="1.6" />
 
-              <rect x="138" y="64" width="66" height="58" rx="6" fill="url(#steelDark)" stroke="#0f172a" stroke-width="2.5" />
-              <rect x="148" y="70" width="46" height="10" rx="4" fill="#0f172a" opacity="0.65" />
-              <rect x="148" y="88" width="46" height="10" rx="4" fill="#0f172a" opacity="0.65" />
-              <rect x="148" y="106" width="46" height="10" rx="4" fill="#0f172a" opacity="0.65" />
-              <line x1="158" y1="64" x2="158" y2="122" stroke="#94a3b8" stroke-width="1" opacity="0.35" />
+              <!-- Массивный барабан (6 камор) -->
+              <rect x="142" y="70" width="76" height="64" rx="5" fill="url(#aglDark)" stroke="#0f172a" stroke-width="2.6" />
+              <rect x="150" y="76" width="60" height="11" rx="4" fill="#0f172a" opacity="0.72" />
+              <rect x="150" y="96" width="60" height="11" rx="4" fill="#0f172a" opacity="0.72" />
+              <rect x="150" y="116" width="60" height="11" rx="4" fill="#0f172a" opacity="0.72" />
+              <line x1="168" y1="70" x2="168" y2="134" stroke="#94a3b8" stroke-width="1" opacity="0.3" />
+              <line x1="194" y1="70" x2="194" y2="134" stroke="#94a3b8" stroke-width="1" opacity="0.3" />
 
-              <rect x="204" y="84" width="218" height="34" rx="4" fill="url(#steelBody)" stroke="#0f172a" stroke-width="2.5" />
-              <rect x="212" y="90" width="204" height="6" rx="2" fill="url(#barrelHighlight)" />
-              <rect x="234" y="102" width="18" height="6" rx="2" fill="#0f172a" />
-              <rect x="260" y="102" width="18" height="6" rx="2" fill="#0f172a" />
-              <rect x="286" y="102" width="18" height="6" rx="2" fill="#0f172a" />
-              <rect x="312" y="102" width="18" height="6" rx="2" fill="#0f172a" />
+              <!-- Нижняя рабочая рамка -->
+              <path d="M108,118 L244,118 L244,144 L188,144 L178,158 L118,158 L108,136 Z"
+                    fill="url(#aglSilver)" stroke="#0f172a" stroke-width="2.5" />
 
-              <rect x="204" y="64" width="206" height="16" rx="3" fill="url(#steelDark)" stroke="#0f172a" stroke-width="2.2" />
-              <polygon points="392,64 404,64 402,54 394,54" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
-              <rect x="114" y="60" width="14" height="10" rx="1" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+              <!-- Высокий кожух ствола (характерный для AGL Arms .45 Long Colt) -->
+              <path d="M218,56 L444,56 L450,64 L450,118 L442,126 L218,126 Z"
+                    fill="url(#aglSilver)" stroke="#0f172a" stroke-width="2.6" />
+              <!-- Верхний прицельный гребень с прорезями -->
+              <rect x="226" y="48" width="212" height="10" rx="2" fill="url(#aglDark)" stroke="#0f172a" stroke-width="2" />
+              <polygon points="424,48 436,48 434,36 426,36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+              <!-- Вентиляционные окна вдоль кожуха -->
+              <rect x="242" y="66" width="38" height="14" rx="2" fill="#0f172a" />
+              <rect x="292" y="66" width="38" height="14" rx="2" fill="#0f172a" />
+              <rect x="342" y="66" width="38" height="14" rx="2" fill="#0f172a" />
+              <rect x="392" y="66" width="38" height="14" rx="2" fill="#0f172a" />
 
-              <path d="M126,142 C126,166 170,166 174,142" stroke="#cbd5e1" stroke-width="4" fill="none" />
-              <path d="M148,142 C146,154 140,156 138,158" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+              <!-- Нижний рабочий ствол -->
+              <rect x="226" y="96" width="224" height="24" rx="3" fill="url(#aglDark)" stroke="#0f172a" stroke-width="2.2" />
+              <rect x="234" y="102" width="208" height="4" rx="2" fill="#cbd5e1" opacity="0.45" />
 
-              <rect x="418" y="88" width="12" height="26" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+              <!-- Надпись-акцент на кожухе -->
+              <line x1="234" y1="88" x2="432" y2="88" stroke="#f8fafc" stroke-width="1.4" opacity="0.55" />
+
+              <!-- Спусковая скоба и крючок -->
+              <path d="M128,158 C128,184 176,184 180,158" stroke="#e2e8f0" stroke-width="4.5" fill="none" />
+              <path d="M152,158 C150,170 144,172 142,175" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Дульный срез (ниже, чем у обычного револьвера) -->
+              <rect x="444" y="96" width="12" height="24" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
             </svg>
 
             <svg class="trigun-muzzle-flash" id="trigunMuzzleFlash" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -3641,6 +3775,12 @@
         document.body.appendChild(slash);
         setTimeout(() => slash.remove(), 2200);
       });
+
+      openEggStage(`
+        <div style="font-size:26px;font-weight:900;letter-spacing:0.6px;color:#fda4af;text-shadow:0 2px 18px rgba(0,0,0,0.98), 0 0 26px rgba(225,29,72,0.9);">
+          Синхронизация жизненных нитей: 100%
+        </div>
+      `, 2300, true, true);
     }
 
     function triggerKon() {
@@ -3654,21 +3794,31 @@
 
     function triggerBeck() {
       markSecretFound("beck");
-      for (let i = 0; i < 8; i++) {
+      const glyphs = [
+        `<svg viewBox="0 0 54 64" width="100%" height="100%" fill="none"><path d="M18,46 L18,12 L44,8 L44,42" stroke="#f87171" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /><line x1="18" y1="16" x2="44" y2="12" stroke="#fca5a5" stroke-width="4" /><ellipse cx="13" cy="47" rx="7" ry="5" fill="#ef4444" /><ellipse cx="39" cy="43" rx="7" ry="5" fill="#ef4444" /></svg>`,
+        `<svg viewBox="0 0 40 60" width="100%" height="100%" fill="none"><path d="M22,46 L22,10 C30,14 36,20 34,28" stroke="#fb923c" stroke-width="3.4" stroke-linecap="round" /><ellipse cx="15" cy="47" rx="8" ry="6" fill="#f97316" /></svg>`
+      ];
+
+      for (let i = 0; i < 16; i++) {
         const note = document.createElement("div");
         note.className = "beck-guitar";
-        note.innerHTML = `
-          <svg viewBox="0 0 54 64" width="54" height="64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18,46 L18,12 L44,8 L44,42" stroke="#f87171" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-            <line x1="18" y1="16" x2="44" y2="12" stroke="#fca5a5" stroke-width="4" />
-            <ellipse cx="13" cy="47" rx="7" ry="5" fill="#ef4444" />
-            <ellipse cx="39" cy="43" rx="7" ry="5" fill="#ef4444" />
-          </svg>
-        `;
-        note.style.left = `${10 + i * 11}%`;
-        note.style.animationDelay = `${(i * 0.16).toFixed(2)}s`;
+        const sz = randInt(32, 62);
+        note.style.width = `${sz}px`;
+        note.style.height = `${Math.round(sz * 1.15)}px`;
+        note.style.left = `${randInt(4, 92)}%`;
+        note.style.setProperty("--sc", (randInt(80, 125) / 100).toFixed(2));
+        note.style.setProperty("--r0", `${randInt(-40, 40)}deg`);
+        note.style.setProperty("--r1", `${randInt(-45, 45)}deg`);
+        note.style.setProperty("--r2", `${randInt(-55, 55)}deg`);
+        note.style.setProperty("--sway", `${randInt(-70, 70)}px`);
+        note.style.setProperty("--sway2", `${randInt(-80, 80)}px`);
+        const dur = (randInt(180, 320) / 100).toFixed(2);
+        const delay = (randInt(0, 110) / 100).toFixed(2);
+        note.style.animationDuration = `${dur}s`;
+        note.style.animationDelay = `${delay}s`;
+        note.innerHTML = glyphs[randInt(0, glyphs.length - 1)];
         document.body.appendChild(note);
-        setTimeout(() => note.remove(), 3100);
+        setTimeout(() => note.remove(), (parseFloat(dur) + parseFloat(delay) + 0.3) * 1000);
       }
       showToast("BECK", "Восточная ударная группа");
     }
