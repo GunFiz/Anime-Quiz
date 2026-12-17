@@ -2065,19 +2065,17 @@
     }
 
     .theme-curtain {
-position: fixed;
-inset: 0;
-z-index: 40;
-background: radial-gradient(circle at center, rgba(10, 13, 20, 0.92) 0%, rgba(5, 7, 11, 0.98) 100%);
-opacity: 0;
-pointer-events: none;
-transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: #07090d;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
 
-    .theme-curtain.active {
-opacity: 0.88;
-transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
+    .theme-curtain.active { opacity: 0.92; }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -4052,17 +4050,10 @@ transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         });
       }
 
-            await new Promise(r => setTimeout(r, 230));
+      await new Promise(r => setTimeout(r, 180));
       if (transitionId !== themeTransitionId) return;
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (transitionId === themeTransitionId) {
-            curtain.classList.remove("active");
-          }
-        });
-      });
-
+      requestAnimationFrame(() => curtain.classList.remove("active"));
 
       if (!silent) {
         showToast(themeKey === "default" ? "Тема сброшена" : `Тема: ${theme.name}`, theme.name);
