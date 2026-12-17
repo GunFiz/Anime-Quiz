@@ -381,7 +381,7 @@
       background-position: center;
       background-repeat: no-repeat;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.3s ease;
       pointer-events: none;
     }
 
@@ -394,7 +394,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(8, 10, 15, 0.05) 0%, rgba(8, 10, 15, 0.38) 100%);
+      background: radial-gradient(circle at center, rgba(8, 10, 15, 0.08) 0%, rgba(8, 10, 15, 0.44) 100%);
       opacity: 0;
       transition: opacity 0.35s ease;
     }
@@ -403,368 +403,605 @@
       opacity: 1;
     }
 
-    body[data-theme="jojo"] {
-      --bg-color: #160921;
-      --bg-overlay: radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.22), transparent 52%), radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.22), transparent 52%);
-      --card-bg: rgba(24, 10, 36, 0.22);
-      --card-border: rgba(232, 121, 249, 0.82);
-      --card-top: #e879f9;
-      --card-radius: 8px;
-      --card-shadow: 6px 6px 0px rgba(192, 38, 211, 0.35), 0 20px 50px rgba(0, 0, 0, 0.42);
-      --divider: rgba(232, 121, 249, 0.38);
-      --text-title: #f5d0fe;
-      --accent: #c026d3;
-      --accent-hover: #d946ef;
-      --dot-color: #e879f9;
-      --stat-bg: rgba(22, 9, 34, 0.32);
-      --opt-bg: rgba(28, 12, 42, 0.28);
-      --opt-hover: rgba(88, 28, 135, 0.58);
-      --opt-border: rgba(232, 121, 249, 0.48);
-      --num-bg: rgba(112, 26, 117, 0.75);
-      --fb-bg: rgba(20, 8, 32, 0.55);
-    }
-
-    body[data-theme="misato"] {
-      --bg-color: #15172b;
-      --bg-overlay: radial-gradient(circle at 75% 45%, rgba(251, 146, 60, 0.22), transparent 50%), radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.22), transparent 52%);
-      --card-bg: rgba(21, 24, 46, 0.26);
-      --card-border: rgba(251, 146, 60, 0.82);
-      --card-top: #fb923c;
-      --card-radius: 10px;
-      --divider: rgba(251, 146, 60, 0.38);
-      --text-title: #fed7aa;
-      --accent: #ea580c;
-      --accent-hover: #f97316;
-      --dot-color: #fb923c;
-      --stat-bg: rgba(19, 22, 42, 0.35);
-      --opt-bg: rgba(24, 28, 52, 0.30);
-      --opt-hover: rgba(49, 46, 129, 0.56);
-      --opt-border: rgba(251, 146, 60, 0.48);
-      --num-bg: rgba(154, 52, 18, 0.72);
-      --fb-bg: rgba(17, 20, 38, 0.58);
-    }
-
-    body[data-theme="eva"] {
-      --bg-color: #121318;
-      --bg-overlay: radial-gradient(circle at 35% 40%, rgba(239, 68, 68, 0.22), transparent 52%);
-      --card-bg: rgba(16, 17, 22, 0.20);
-      --card-border: rgba(248, 113, 113, 0.82);
-      --card-top: #ef4444;
-      --card-radius: 4px;
-      --divider: rgba(248, 113, 113, 0.40);
-      --text-title: #fecaca;
-      --accent: #dc2626;
-      --accent-hover: #ef4444;
-      --dot-color: #ef4444;
-      --stat-bg: rgba(14, 15, 20, 0.30);
-      --opt-bg: rgba(20, 21, 28, 0.25);
-      --opt-hover: rgba(69, 10, 10, 0.58);
-      --opt-border: rgba(248, 113, 113, 0.48);
-      --num-bg: rgba(127, 29, 29, 0.72);
-      --fb-bg: rgba(14, 15, 20, 0.55);
-    }
-
-    body[data-theme="umamusume"] {
-      --bg-color: #0b2218;
-      --bg-overlay: radial-gradient(circle at 30% 75%, rgba(34, 197, 94, 0.24), transparent 52%), radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.22), transparent 52%);
-      --card-bg: rgba(10, 28, 21, 0.38);
-      --card-border: rgba(250, 204, 21, 0.85);
-      --card-top: #facc15;
-      --card-radius: 16px;
-      --divider: rgba(74, 222, 128, 0.42);
-      --text-title: #fef08a;
-      --accent: #16a34a;
-      --accent-hover: #22c55e;
-      --dot-color: #facc15;
-      --stat-bg: rgba(9, 24, 18, 0.46);
-      --opt-bg: rgba(12, 33, 25, 0.42);
-      --opt-hover: rgba(21, 128, 61, 0.58);
-      --opt-border: rgba(250, 204, 21, 0.50);
-      --num-bg: rgba(20, 83, 45, 0.78);
-      --fb-bg: rgba(9, 24, 18, 0.65);
-    }
-
-    body[data-theme="uma_ch"] {
-      --bg-color: #161829;
-      --bg-overlay: radial-gradient(circle at 50% 45%, rgba(244, 114, 182, 0.18), transparent 55%), radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.18), transparent 50%);
-      --card-bg: rgba(20, 22, 38, 0.30);
-      --card-border: rgba(244, 114, 182, 0.80);
-      --card-top: #f472b6;
-      --card-radius: 14px;
-      --divider: rgba(244, 114, 182, 0.38);
-      --text-title: #fbcfe8;
-      --accent: #db2777;
-      --accent-hover: #ec4899;
-      --dot-color: #f472b6;
-      --stat-bg: rgba(18, 20, 34, 0.38);
-      --opt-bg: rgba(24, 26, 44, 0.34);
-      --opt-hover: rgba(131, 24, 67, 0.55);
-      --opt-border: rgba(244, 114, 182, 0.48);
-      --num-bg: rgba(157, 23, 77, 0.74);
-      --fb-bg: rgba(16, 18, 30, 0.60);
-    }
-
-    body[data-theme="bebop"] {
-      --bg-color: #121324;
-      --bg-overlay: radial-gradient(circle at 65% 20%, rgba(251, 146, 60, 0.25), transparent 50%), radial-gradient(circle at 25% 75%, rgba(99, 102, 241, 0.22), transparent 52%);
-      --card-bg: rgba(18, 20, 38, 0.24);
-      --card-border: rgba(251, 146, 60, 0.84);
-      --card-top: #f97316;
-      --card-radius: 8px;
-      --divider: rgba(251, 146, 60, 0.40);
-      --text-title: #fed7aa;
-      --accent: #ea580c;
-      --accent-hover: #f97316;
-      --dot-color: #f97316;
-      --stat-bg: rgba(16, 18, 34, 0.32);
-      --opt-bg: rgba(22, 24, 44, 0.28);
-      --opt-hover: rgba(67, 56, 202, 0.52);
-      --opt-border: rgba(251, 146, 60, 0.50);
-      --num-bg: rgba(154, 52, 18, 0.75);
-      --fb-bg: rgba(14, 16, 30, 0.58);
-    }
-
-    body[data-theme="steinsgate"] {
-      --bg-color: #18120c;
-      --bg-overlay: radial-gradient(circle at 20% 45%, rgba(245, 158, 11, 0.24), transparent 50%), radial-gradient(circle at 85% 55%, rgba(56, 189, 248, 0.18), transparent 50%);
-      --card-bg: rgba(24, 18, 12, 0.24);
-      --card-border: rgba(245, 158, 11, 0.85);
-      --card-top: #f59e0b;
-      --card-radius: 10px;
-      --divider: rgba(245, 158, 11, 0.40);
-      --text-title: #fde68a;
-      --accent: #d97706;
-      --accent-hover: #f59e0b;
-      --dot-color: #38bdf8;
-      --stat-bg: rgba(20, 15, 10, 0.34);
-      --opt-bg: rgba(28, 21, 14, 0.28);
-      --opt-hover: rgba(120, 53, 15, 0.55);
-      --opt-border: rgba(245, 158, 11, 0.50);
-      --num-bg: rgba(146, 64, 14, 0.75);
-      --fb-bg: rgba(18, 14, 10, 0.58);
-    }
-
-    body[data-theme="nhk"] {
-      --bg-color: #111118;
-      --bg-overlay: radial-gradient(circle at 75% 45%, rgba(165, 180, 252, 0.20), transparent 50%);
-      --card-bg: rgba(17, 17, 24, 0.24);
-      --card-border: rgba(165, 180, 252, 0.78);
-      --card-top: #a5b4fc;
-      --card-radius: 8px;
-      --divider: rgba(165, 180, 252, 0.36);
-      --text-title: #e0e7ff;
-      --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --dot-color: #a5b4fc;
-      --stat-bg: rgba(15, 15, 22, 0.34);
-      --opt-bg: rgba(20, 20, 28, 0.28);
-      --opt-hover: rgba(49, 46, 129, 0.52);
-      --opt-border: rgba(165, 180, 252, 0.45);
-      --num-bg: rgba(55, 48, 163, 0.72);
-      --fb-bg: rgba(14, 14, 20, 0.58);
-    }
-
-    body[data-theme="gto"] {
-      --bg-color: #141912;
-      --bg-overlay: radial-gradient(circle at 45% 25%, rgba(163, 230, 53, 0.22), transparent 52%), radial-gradient(circle at 75% 55%, rgba(250, 204, 21, 0.20), transparent 50%);
-      --card-bg: rgba(20, 25, 18, 0.28);
-      --card-border: rgba(163, 230, 53, 0.82);
-      --card-top: #a3e635;
-      --card-radius: 10px;
-      --divider: rgba(163, 230, 53, 0.38);
-      --text-title: #ecfccb;
-      --accent: #65a30d;
-      --accent-hover: #84cc16;
-      --dot-color: #facc15;
-      --stat-bg: rgba(18, 22, 16, 0.36);
-      --opt-bg: rgba(24, 30, 22, 0.32);
-      --opt-hover: rgba(54, 83, 20, 0.58);
-      --opt-border: rgba(163, 230, 53, 0.48);
-      --num-bg: rgba(63, 98, 18, 0.75);
-      --fb-bg: rgba(16, 20, 15, 0.60);
-    }
-
-    body[data-theme="lp"] {
-      --bg-color: #211514;
-      --bg-overlay: radial-gradient(circle at 65% 45%, rgba(245, 158, 11, 0.22), transparent 52%), radial-gradient(circle at 85% 15%, rgba(220, 38, 38, 0.22), transparent 48%);
-      --card-bg: rgba(30, 19, 17, 0.28);
-      --card-border: rgba(245, 158, 11, 0.82);
-      --card-top: #ef4444;
-      --card-radius: 8px;
-      --divider: rgba(245, 158, 11, 0.38);
-      --text-title: #fef3c7;
-      --accent: #dc2626;
-      --accent-hover: #ef4444;
-      --dot-color: #f59e0b;
-      --stat-bg: rgba(26, 16, 15, 0.36);
-      --opt-bg: rgba(34, 21, 19, 0.32);
-      --opt-hover: rgba(127, 29, 29, 0.55);
-      --opt-border: rgba(245, 158, 11, 0.48);
-      --num-bg: rgba(153, 27, 27, 0.75);
-      --fb-bg: rgba(24, 15, 14, 0.60);
-    }
-
-    body[data-theme="meteora"] {
-      --bg-color: #171614;
-      --bg-overlay: radial-gradient(circle at 50% 45%, rgba(214, 211, 209, 0.16), transparent 55%);
-      --card-bg: rgba(23, 22, 20, 0.30);
-      --card-border: rgba(214, 211, 209, 0.78);
-      --card-top: #e7e5e4;
-      --card-radius: 6px;
-      --divider: rgba(214, 211, 209, 0.36);
-      --text-title: #f5f5f4;
-      --accent: #57534e;
-      --accent-hover: #78716c;
-      --dot-color: #e7e5e4;
-      --stat-bg: rgba(20, 19, 17, 0.38);
-      --opt-bg: rgba(28, 27, 24, 0.34);
-      --opt-hover: rgba(68, 64, 60, 0.58);
-      --opt-border: rgba(214, 211, 209, 0.45);
-      --num-bg: rgba(41, 37, 36, 0.78);
-      --fb-bg: rgba(18, 17, 15, 0.62);
-    }
-
-    body[data-theme="hybridtheory"] {
-      --bg-color: #151618;
-      --bg-overlay: radial-gradient(circle at 50% 50%, rgba(226, 232, 240, 0.16), transparent 55%);
-      --card-bg: rgba(20, 22, 25, 0.32);
-      --card-border: rgba(203, 213, 225, 0.78);
-      --card-top: #f8fafc;
-      --card-radius: 6px;
-      --divider: rgba(203, 213, 225, 0.36);
-      --text-title: #f8fafc;
-      --accent: #475569;
-      --accent-hover: #64748b;
-      --dot-color: #f8fafc;
-      --stat-bg: rgba(18, 20, 23, 0.40);
-      --opt-bg: rgba(24, 26, 30, 0.36);
-      --opt-hover: rgba(51, 65, 85, 0.58);
-      --opt-border: rgba(203, 213, 225, 0.45);
-      --num-bg: rgba(30, 41, 59, 0.78);
-      --fb-bg: rgba(16, 18, 21, 0.62);
-    }
-
+    /* === 30 ТЕМ ПОД ЗАГРУЖЕННЫЕ ОБОИ === */
     body[data-theme="souleater"] {
-      --bg-color: #09211d;
-      --bg-overlay: radial-gradient(circle at 35% 45%, rgba(45, 212, 191, 0.24), transparent 52%), radial-gradient(circle at 65% 75%, rgba(225, 29, 72, 0.22), transparent 50%);
-      --card-bg: rgba(10, 31, 27, 0.26);
-      --card-border: rgba(45, 212, 191, 0.85);
-      --card-top: #f43f5e;
-      --card-radius: 12px;
-      --divider: rgba(45, 212, 191, 0.40);
-      --text-title: #99f6e4;
-      --accent: #0d9488;
-      --accent-hover: #14b8a6;
-      --dot-color: #f43f5e;
-      --stat-bg: rgba(9, 27, 24, 0.35);
-      --opt-bg: rgba(12, 36, 32, 0.30);
-      --opt-hover: rgba(19, 78, 74, 0.58);
-      --opt-border: rgba(45, 212, 191, 0.50);
-      --num-bg: rgba(136, 19, 55, 0.75);
-      --fb-bg: rgba(8, 24, 21, 0.60);
+      --bg-color: #160508;
+      --card-bg: rgba(22, 5, 8, 0.62);
+      --card-border: rgba(232, 139, 33, 0.82);
+      --card-top: #e88b21;
+      --divider: rgba(232, 139, 33, 0.35);
+      --text-main: #fff4e6;
+      --text-title: #ffd29d;
+      --text-muted: #e0b494;
+      --accent: #d62828;
+      --accent-hover: #e88b21;
+      --dot-color: #e88b21;
+      --stat-bg: rgba(22, 5, 8, 0.68);
+      --opt-bg: rgba(28, 7, 11, 0.66);
+      --opt-hover: rgba(214, 40, 40, 0.36);
+      --opt-border: rgba(232, 139, 33, 0.48);
+      --num-bg: rgba(214, 40, 40, 0.72);
+      --fb-bg: rgba(22, 5, 8, 0.78);
     }
 
-    body[data-theme="hentai"] {
-      --bg-color: #0d233a;
-      --bg-overlay: radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.24), transparent 52%), radial-gradient(circle at 30% 45%, rgba(244, 114, 182, 0.18), transparent 50%);
-      --card-bg: rgba(15, 32, 50, 0.34);
-      --card-border: rgba(244, 114, 182, 0.82);
-      --card-top: #38bdf8;
-      --card-radius: 16px;
-      --divider: rgba(125, 211, 252, 0.40);
-      --text-title: #fce7f3;
-      --accent: #0284c7;
-      --accent-hover: #0ea5e9;
-      --dot-color: #f472b6;
-      --stat-bg: rgba(13, 28, 44, 0.42);
-      --opt-bg: rgba(18, 38, 58, 0.38);
-      --opt-hover: rgba(3, 105, 161, 0.58);
-      --opt-border: rgba(244, 114, 182, 0.48);
-      --num-bg: rgba(131, 24, 67, 0.75);
-      --fb-bg: rgba(11, 24, 38, 0.62);
+    body[data-theme="eclipsefirst"] {
+      --bg-color: #1d2024;
+      --card-bg: rgba(29, 32, 36, 0.66);
+      --card-border: rgba(154, 143, 106, 0.85);
+      --card-top: #9a8f6a;
+      --divider: rgba(154, 143, 106, 0.35);
+      --text-main: #f3f1ea;
+      --text-title: #e6dec3;
+      --text-muted: #b5b0a2;
+      --accent: #6d5d9a;
+      --accent-hover: #8372b5;
+      --dot-color: #9a8f6a;
+      --stat-bg: rgba(29, 32, 36, 0.72);
+      --opt-bg: rgba(34, 38, 44, 0.70);
+      --opt-hover: rgba(109, 93, 154, 0.42);
+      --opt-border: rgba(154, 143, 106, 0.48);
+      --num-bg: rgba(109, 93, 154, 0.68);
+      --fb-bg: rgba(29, 32, 36, 0.80);
     }
 
-    body[data-theme="dxd"] {
-      --bg-color: #26101d;
-      --bg-overlay: radial-gradient(circle at 45% 45%, rgba(244, 63, 94, 0.24), transparent 52%), radial-gradient(circle at 80% 40%, rgba(168, 85, 247, 0.20), transparent 50%);
-      --card-bg: rgba(34, 14, 26, 0.36);
-      --card-border: rgba(251, 113, 133, 0.85);
-      --card-top: #fb7185;
-      --card-radius: 14px;
-      --divider: rgba(251, 113, 133, 0.40);
-      --text-title: #ffe4e6;
-      --accent: #e11d48;
-      --accent-hover: #f43f5e;
-      --dot-color: #fb7185;
-      --stat-bg: rgba(30, 12, 23, 0.44);
-      --opt-bg: rgba(40, 16, 30, 0.38);
-      --opt-hover: rgba(136, 19, 55, 0.58);
-      --opt-border: rgba(251, 113, 133, 0.50);
-      --num-bg: rgba(159, 18, 57, 0.78);
-      --fb-bg: rgba(26, 10, 20, 0.64);
+    body[data-theme="goldship"] {
+      --bg-color: #102338;
+      --card-bg: rgba(16, 35, 56, 0.62);
+      --card-border: rgba(212, 163, 74, 0.85);
+      --card-top: #d4a34a;
+      --divider: rgba(126, 200, 242, 0.38);
+      --text-main: #f2f8fc;
+      --text-title: #ffe29e;
+      --text-muted: #b8d6eb;
+      --accent: #b52424;
+      --accent-hover: #d43535;
+      --dot-color: #d4a34a;
+      --stat-bg: rgba(16, 35, 56, 0.68);
+      --opt-bg: rgba(20, 43, 68, 0.66);
+      --opt-hover: rgba(181, 36, 36, 0.42);
+      --opt-border: rgba(126, 200, 242, 0.48);
+      --num-bg: rgba(181, 36, 36, 0.75);
+      --fb-bg: rgba(16, 35, 56, 0.78);
     }
 
-    body[data-theme="vinland_theme"] {
-      --bg-color: #161426;
-      --bg-overlay: radial-gradient(circle at 45% 25%, rgba(192, 132, 252, 0.22), transparent 55%), radial-gradient(circle at 80% 60%, rgba(251, 146, 60, 0.18), transparent 50%);
-      --card-bg: rgba(22, 20, 38, 0.24);
-      --card-border: rgba(216, 180, 254, 0.82);
-      --card-top: #c084fc;
-      --card-radius: 10px;
-      --divider: rgba(216, 180, 254, 0.38);
-      --text-title: #f3e8ff;
-      --accent: #7e22ce;
-      --accent-hover: #9333ea;
-      --dot-color: #fb923c;
-      --stat-bg: rgba(19, 17, 33, 0.34);
-      --opt-bg: rgba(26, 24, 44, 0.28);
-      --opt-hover: rgba(88, 28, 135, 0.55);
-      --opt-border: rgba(216, 180, 254, 0.48);
-      --num-bg: rgba(107, 33, 168, 0.75);
-      --fb-bg: rgba(16, 14, 28, 0.58);
+    body[data-theme="vinland"] {
+      --bg-color: #161a1e;
+      --card-bg: rgba(22, 26, 30, 0.64);
+      --card-border: rgba(224, 184, 92, 0.82);
+      --card-top: #e0b85c;
+      --divider: rgba(224, 184, 92, 0.34);
+      --text-main: #f4f1ea;
+      --text-title: #f5dc9c;
+      --text-muted: #bcc4cc;
+      --accent: #3b6998;
+      --accent-hover: #4f82b8;
+      --dot-color: #e0b85c;
+      --stat-bg: rgba(22, 26, 30, 0.70);
+      --opt-bg: rgba(27, 32, 38, 0.68);
+      --opt-hover: rgba(59, 105, 152, 0.45);
+      --opt-border: rgba(224, 184, 92, 0.45);
+      --num-bg: rgba(59, 105, 152, 0.72);
+      --fb-bg: rgba(22, 26, 30, 0.80);
     }
 
-    body[data-theme="rock_band"] {
-      --bg-color: #14121c;
-      --bg-overlay: radial-gradient(circle at 25% 60%, rgba(250, 204, 21, 0.20), transparent 50%), radial-gradient(circle at 60% 45%, rgba(99, 102, 241, 0.22), transparent 52%);
-      --card-bg: rgba(20, 18, 28, 0.26);
-      --card-border: rgba(250, 204, 21, 0.82);
-      --card-top: #facc15;
-      --card-radius: 8px;
-      --divider: rgba(250, 204, 21, 0.38);
-      --text-title: #fef9c3;
-      --accent: #ca8a04;
-      --accent-hover: #eab308;
-      --dot-color: #818cf8;
-      --stat-bg: rgba(18, 16, 25, 0.35);
-      --opt-bg: rgba(24, 22, 34, 0.30);
-      --opt-hover: rgba(79, 70, 229, 0.52);
-      --opt-border: rgba(250, 204, 21, 0.48);
-      --num-bg: rgba(133, 77, 14, 0.75);
-      --fb-bg: rgba(16, 14, 22, 0.60);
+    body[data-theme="gorillaz"] {
+      --bg-color: #01131d;
+      --card-bg: rgba(1, 19, 29, 0.68);
+      --card-border: rgba(238, 244, 247, 0.78);
+      --card-top: #eef4f7;
+      --divider: rgba(238, 244, 247, 0.28);
+      --text-main: #eef4f7;
+      --text-title: #ffffff;
+      --text-muted: #9eb3bf;
+      --accent: #5f7f56;
+      --accent-hover: #739968;
+      --dot-color: #6e2c36;
+      --stat-bg: rgba(1, 19, 29, 0.75);
+      --opt-bg: rgba(4, 26, 38, 0.72);
+      --opt-hover: rgba(95, 127, 86, 0.42);
+      --opt-border: rgba(238, 244, 247, 0.42);
+      --num-bg: rgba(110, 44, 54, 0.78);
+      --fb-bg: rgba(1, 19, 29, 0.82);
     }
 
     body[data-theme="nirvana"] {
-      --bg-color: #09090b;
-      --bg-overlay: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.16), transparent 52%);
-      --card-bg: rgba(12, 12, 14, 0.24);
-      --card-border: rgba(250, 204, 21, 0.85);
-      --card-top: #facc15;
-      --card-radius: 6px;
-      --divider: rgba(250, 204, 21, 0.40);
-      --text-title: #fef08a;
-      --accent: #eab308;
-      --accent-hover: #facc15;
-      --dot-color: #facc15;
-      --stat-bg: rgba(10, 10, 12, 0.34);
-      --opt-bg: rgba(15, 15, 18, 0.28);
-      --opt-hover: rgba(113, 63, 18, 0.55);
-      --opt-border: rgba(250, 204, 21, 0.50);
-      --num-bg: #eab308;
-      --fb-bg: rgba(10, 10, 12, 0.60);
+      --bg-color: #1f1b16;
+      --card-bg: rgba(31, 27, 22, 0.74);
+      --card-border: rgba(184, 163, 99, 0.82);
+      --card-top: #b8a363;
+      --divider: rgba(184, 163, 99, 0.35);
+      --text-main: #f2ece1;
+      --text-title: #e6d7a8;
+      --text-muted: #bfb49e;
+      --accent: #731c19;
+      --accent-hover: #942521;
+      --dot-color: #731c19;
+      --stat-bg: rgba(31, 27, 22, 0.80);
+      --opt-bg: rgba(38, 33, 27, 0.76);
+      --opt-hover: rgba(115, 28, 25, 0.48);
+      --opt-border: rgba(184, 163, 99, 0.45);
+      --num-bg: rgba(115, 28, 25, 0.80);
+      --fb-bg: rgba(31, 27, 22, 0.86);
     }
-    body[data-theme="nirvana"] .opt-num {
-      color: #09090b;
+
+    body[data-theme="linkinpark"] {
+      --bg-color: #1e1310;
+      --card-bg: rgba(30, 19, 16, 0.70);
+      --card-border: rgba(232, 156, 48, 0.82);
+      --card-top: #e89c30;
+      --divider: rgba(184, 42, 42, 0.38);
+      --text-main: #f7efe6;
+      --text-title: #ffd28a;
+      --text-muted: #cbb7a6;
+      --accent: #b82a2a;
+      --accent-hover: #d43535;
+      --dot-color: #2d9a84;
+      --stat-bg: rgba(30, 19, 16, 0.76);
+      --opt-bg: rgba(38, 24, 20, 0.72);
+      --opt-hover: rgba(184, 42, 42, 0.42);
+      --opt-border: rgba(232, 156, 48, 0.48);
+      --num-bg: rgba(45, 154, 132, 0.72);
+      --fb-bg: rgba(30, 19, 16, 0.84);
+    }
+
+    body[data-theme="madkid"] {
+      --bg-color: #1a0912;
+      --card-bg: rgba(26, 9, 18, 0.66);
+      --card-border: rgba(209, 77, 135, 0.85);
+      --card-top: #d14d87;
+      --divider: rgba(209, 77, 135, 0.36);
+      --text-main: #f2e6ea;
+      --text-title: #ffc2dc;
+      --text-muted: #ccaab8;
+      --accent: #d14d87;
+      --accent-hover: #e6639d;
+      --dot-color: #d14d87;
+      --stat-bg: rgba(26, 9, 18, 0.72);
+      --opt-bg: rgba(34, 12, 24, 0.68);
+      --opt-hover: rgba(209, 77, 135, 0.38);
+      --opt-border: rgba(209, 77, 135, 0.48);
+      --num-bg: rgba(145, 42, 88, 0.75);
+      --fb-bg: rgba(26, 9, 18, 0.82);
+    }
+
+    body[data-theme="cyberpunk"] {
+      --bg-color: #14101a;
+      --card-bg: rgba(20, 16, 26, 0.66);
+      --card-border: rgba(255, 31, 90, 0.85);
+      --card-top: #ff1f5a;
+      --divider: rgba(26, 255, 122, 0.34);
+      --text-main: #f4f2fa;
+      --text-title: #a6ffd0;
+      --text-muted: #b8b0cc;
+      --accent: #3a2bff;
+      --accent-hover: #5245ff;
+      --dot-color: #1aff7a;
+      --stat-bg: rgba(20, 16, 26, 0.72);
+      --opt-bg: rgba(26, 21, 34, 0.68);
+      --opt-hover: rgba(255, 31, 90, 0.34);
+      --opt-border: rgba(26, 255, 122, 0.46);
+      --num-bg: rgba(58, 43, 255, 0.75);
+      --fb-bg: rgba(20, 16, 26, 0.82);
+    }
+
+    body[data-theme="csm"] {
+      --bg-color: #181012;
+      --card-bg: rgba(24, 16, 18, 0.68);
+      --card-border: rgba(230, 195, 141, 0.80);
+      --card-top: #e6c38d;
+      --divider: rgba(156, 45, 45, 0.42);
+      --text-main: #f7efe8;
+      --text-title: #f5dfb8;
+      --text-muted: #c9b5aa;
+      --accent: #9c2d2d;
+      --accent-hover: #bd3b3b;
+      --dot-color: #e6c38d;
+      --stat-bg: rgba(24, 16, 18, 0.74);
+      --opt-bg: rgba(31, 21, 24, 0.70);
+      --opt-hover: rgba(156, 45, 45, 0.44);
+      --opt-border: rgba(230, 195, 141, 0.45);
+      --num-bg: rgba(156, 45, 45, 0.76);
+      --fb-bg: rgba(24, 16, 18, 0.84);
+    }
+
+    body[data-theme="aot"] {
+      --bg-color: #1a110d;
+      --card-bg: rgba(26, 17, 13, 0.68);
+      --card-border: rgba(217, 122, 67, 0.82);
+      --card-top: #d97a43;
+      --divider: rgba(217, 122, 67, 0.36);
+      --text-main: #f2d6b3;
+      --text-title: #ffe4c2;
+      --text-muted: #c9a784;
+      --accent: #b55928;
+      --accent-hover: #d97a43;
+      --dot-color: #d97a43;
+      --stat-bg: rgba(26, 17, 13, 0.74);
+      --opt-bg: rgba(34, 22, 17, 0.70);
+      --opt-hover: rgba(181, 89, 40, 0.42);
+      --opt-border: rgba(217, 122, 67, 0.46);
+      --num-bg: rgba(138, 62, 22, 0.78);
+      --fb-bg: rgba(26, 17, 13, 0.84);
+    }
+
+    body[data-theme="tokyoghoul"] {
+      --bg-color: #090405;
+      --card-bg: rgba(9, 4, 5, 0.70);
+      --card-border: rgba(212, 23, 23, 0.85);
+      --card-top: #d41717;
+      --divider: rgba(212, 23, 23, 0.38);
+      --text-main: #f7ebeb;
+      --text-title: #ff9e9e;
+      --text-muted: #c7a9a9;
+      --accent: #d41717;
+      --accent-hover: #f02626;
+      --dot-color: #d41717;
+      --stat-bg: rgba(9, 4, 5, 0.76);
+      --opt-bg: rgba(16, 7, 9, 0.72);
+      --opt-hover: rgba(212, 23, 23, 0.38);
+      --opt-border: rgba(212, 23, 23, 0.48);
+      --num-bg: rgba(153, 15, 15, 0.78);
+      --fb-bg: rgba(9, 4, 5, 0.84);
+    }
+
+    body[data-theme="jjk"] {
+      --bg-color: #12091c;
+      --card-bg: rgba(18, 9, 28, 0.66);
+      --card-border: rgba(196, 77, 255, 0.85);
+      --card-top: #c44dff;
+      --divider: rgba(196, 77, 255, 0.36);
+      --text-main: #d8d0ff;
+      --text-title: #f0e8ff;
+      --text-muted: #ada0d6;
+      --accent: #9b30ff;
+      --accent-hover: #c44dff;
+      --dot-color: #c44dff;
+      --stat-bg: rgba(18, 9, 28, 0.72);
+      --opt-bg: rgba(25, 13, 38, 0.68);
+      --opt-hover: rgba(155, 48, 255, 0.40);
+      --opt-border: rgba(196, 77, 255, 0.48);
+      --num-bg: rgba(112, 28, 196, 0.76);
+      --fb-bg: rgba(18, 9, 28, 0.82);
+    }
+
+    body[data-theme="bleach"] {
+      --bg-color: #170b0a;
+      --card-bg: rgba(23, 11, 10, 0.72);
+      --card-border: rgba(207, 196, 180, 0.78);
+      --card-top: #9e1b1b;
+      --divider: rgba(207, 196, 180, 0.32);
+      --text-main: #cfc4b4;
+      --text-title: #ebe2d5;
+      --text-muted: #a69b8c;
+      --accent: #9e1b1b;
+      --accent-hover: #c42525;
+      --dot-color: #9e1b1b;
+      --stat-bg: rgba(23, 11, 10, 0.78);
+      --opt-bg: rgba(31, 15, 14, 0.74);
+      --opt-hover: rgba(158, 27, 27, 0.42);
+      --opt-border: rgba(207, 196, 180, 0.42);
+      --num-bg: rgba(158, 27, 27, 0.78);
+      --fb-bg: rgba(23, 11, 10, 0.85);
+    }
+
+    body[data-theme="initiald"] {
+      --bg-color: #0a181e;
+      --card-bg: rgba(10, 24, 30, 0.66);
+      --card-border: rgba(78, 242, 194, 0.82);
+      --card-top: #4ef2c2;
+      --divider: rgba(78, 242, 194, 0.34);
+      --text-main: #e8faf5;
+      --text-title: #9cfce0;
+      --text-muted: #9ec4bd;
+      --accent: #22b88d;
+      --accent-hover: #4ef2c2;
+      --dot-color: #c7b446;
+      --stat-bg: rgba(10, 24, 30, 0.72);
+      --opt-bg: rgba(14, 33, 41, 0.68);
+      --opt-hover: rgba(34, 184, 141, 0.36);
+      --opt-border: rgba(78, 242, 194, 0.46);
+      --num-bg: rgba(28, 128, 100, 0.76);
+      --fb-bg: rgba(10, 24, 30, 0.82);
+    }
+
+    body[data-theme="hentai"] {
+      --bg-color: #171426;
+      --card-bg: rgba(23, 20, 38, 0.76);
+      --card-border: rgba(240, 190, 158, 0.82);
+      --card-top: #6ec3f7;
+      --divider: rgba(240, 190, 158, 0.35);
+      --text-main: #f7efe9;
+      --text-title: #ffd8c2;
+      --text-muted: #c9b8b4;
+      --accent: #d96b94;
+      --accent-hover: #ec82aa;
+      --dot-color: #6ec3f7;
+      --stat-bg: rgba(23, 20, 38, 0.82);
+      --opt-bg: rgba(30, 26, 48, 0.78);
+      --opt-hover: rgba(217, 107, 148, 0.40);
+      --opt-border: rgba(240, 190, 158, 0.46);
+      --num-bg: rgba(166, 66, 105, 0.78);
+      --fb-bg: rgba(23, 20, 38, 0.88);
+    }
+
+    body[data-theme="steinsgate"] {
+      --bg-color: #151c18;
+      --card-bg: rgba(21, 28, 24, 0.70);
+      --card-border: rgba(184, 140, 74, 0.84);
+      --card-top: #b88c4a;
+      --divider: rgba(139, 164, 176, 0.35);
+      --text-main: #eef3f0;
+      --text-title: #ebd09c;
+      --text-muted: #a6b8b0;
+      --accent: #9c7235;
+      --accent-hover: #b88c4a;
+      --dot-color: #8ba4b0;
+      --stat-bg: rgba(21, 28, 24, 0.76);
+      --opt-bg: rgba(27, 36, 31, 0.72);
+      --opt-hover: rgba(156, 114, 53, 0.42);
+      --opt-border: rgba(184, 140, 74, 0.46);
+      --num-bg: rgba(112, 80, 34, 0.78);
+      --fb-bg: rgba(21, 28, 24, 0.84);
+    }
+
+    body[data-theme="jojo"] {
+      --bg-color: #080306;
+      --card-bg: rgba(8, 3, 6, 0.68);
+      --card-border: rgba(230, 21, 67, 0.85);
+      --card-top: #e61543;
+      --divider: rgba(92, 62, 230, 0.40);
+      --text-main: #f7eef2;
+      --text-title: #ff9cb3;
+      --text-muted: #c2acc0;
+      --accent: #e61543;
+      --accent-hover: #ff2e5c;
+      --dot-color: #5c3ee6;
+      --stat-bg: rgba(8, 3, 6, 0.74);
+      --opt-bg: rgba(15, 6, 12, 0.70);
+      --opt-hover: rgba(230, 21, 67, 0.38);
+      --opt-border: rgba(230, 21, 67, 0.48);
+      --num-bg: rgba(92, 62, 230, 0.76);
+      --fb-bg: rgba(8, 3, 6, 0.84);
+    }
+
+    body[data-theme="frieren"] {
+      --bg-color: #1d2636;
+      --card-bg: rgba(29, 38, 54, 0.68);
+      --card-border: rgba(105, 184, 240, 0.82);
+      --card-top: #69b8f0;
+      --divider: rgba(207, 217, 230, 0.34);
+      --text-main: #cfd9e6;
+      --text-title: #e8f4ff;
+      --text-muted: #9eb0c7;
+      --accent: #4694cc;
+      --accent-hover: #69b8f0;
+      --dot-color: #69b8f0;
+      --stat-bg: rgba(29, 38, 54, 0.74);
+      --opt-bg: rgba(36, 48, 68, 0.70);
+      --opt-hover: rgba(70, 148, 204, 0.42);
+      --opt-border: rgba(105, 184, 240, 0.46);
+      --num-bg: rgba(52, 108, 150, 0.76);
+      --fb-bg: rgba(29, 38, 54, 0.84);
+    }
+
+    body[data-theme="naruto"] {
+      --bg-color: #171210;
+      --card-bg: rgba(23, 18, 16, 0.68);
+      --card-border: rgba(184, 37, 37, 0.84);
+      --card-top: #b82525;
+      --divider: rgba(232, 200, 155, 0.34);
+      --text-main: #e8c89b;
+      --text-title: #ffe5c2;
+      --text-muted: #bfa382;
+      --accent: #b82525;
+      --accent-hover: #d63333;
+      --dot-color: #e8c89b;
+      --stat-bg: rgba(23, 18, 16, 0.74);
+      --opt-bg: rgba(31, 24, 21, 0.70);
+      --opt-hover: rgba(184, 37, 37, 0.40);
+      --opt-border: rgba(184, 37, 37, 0.48);
+      --num-bg: rgba(145, 28, 28, 0.78);
+      --fb-bg: rgba(23, 18, 16, 0.84);
+    }
+
+    body[data-theme="konosuba"] {
+      --bg-color: #1b1426;
+      --card-bg: rgba(27, 20, 38, 0.72);
+      --card-border: rgba(201, 138, 75, 0.82);
+      --card-top: #c98a4b;
+      --divider: rgba(107, 212, 200, 0.34);
+      --text-main: #f3ecfa;
+      --text-title: #f5cb9c;
+      --text-muted: #b8acc9;
+      --accent: #3d9e93;
+      --accent-hover: #6bd4c8;
+      --dot-color: #6bd4c8;
+      --stat-bg: rgba(27, 20, 38, 0.78);
+      --opt-bg: rgba(35, 26, 49, 0.74);
+      --opt-hover: rgba(201, 138, 75, 0.36);
+      --opt-border: rgba(201, 138, 75, 0.46);
+      --num-bg: rgba(45, 128, 118, 0.76);
+      --fb-bg: rgba(27, 20, 38, 0.85);
+    }
+
+    body[data-theme="bocchi"] {
+      --bg-color: #1a1012;
+      --card-bg: rgba(26, 16, 18, 0.68);
+      --card-border: rgba(242, 121, 166, 0.85);
+      --card-top: #f279a6;
+      --divider: rgba(245, 200, 56, 0.34);
+      --text-main: #fff0f5;
+      --text-title: #ffc2d9;
+      --text-muted: #d1b3be;
+      --accent: #e03e36;
+      --accent-hover: #f279a6;
+      --dot-color: #f5c838;
+      --stat-bg: rgba(26, 16, 18, 0.74);
+      --opt-bg: rgba(34, 21, 24, 0.70);
+      --opt-hover: rgba(242, 121, 166, 0.36);
+      --opt-border: rgba(242, 121, 166, 0.48);
+      --num-bg: rgba(59, 111, 217, 0.76);
+      --fb-bg: rgba(26, 16, 18, 0.84);
+    }
+
+    body[data-theme="summertime"] {
+      --bg-color: #0d1424;
+      --card-bg: rgba(13, 20, 36, 0.76);
+      --card-border: rgba(77, 166, 255, 0.84);
+      --card-top: #4da6ff;
+      --divider: rgba(77, 166, 255, 0.36);
+      --text-main: #eef5ff;
+      --text-title: #a8d4ff;
+      --text-muted: #9eb3cf;
+      --accent: #2c5c94;
+      --accent-hover: #4da6ff;
+      --dot-color: #4da6ff;
+      --stat-bg: rgba(13, 20, 36, 0.82);
+      --opt-bg: rgba(18, 28, 50, 0.78);
+      --opt-hover: rgba(77, 166, 255, 0.34);
+      --opt-border: rgba(77, 166, 255, 0.46);
+      --num-bg: rgba(44, 92, 148, 0.80);
+      --fb-bg: rgba(13, 20, 36, 0.88);
+    }
+
+    body[data-theme="zombieland"] {
+      --bg-color: #17111d;
+      --card-bg: rgba(23, 17, 29, 0.76);
+      --card-border: rgba(230, 92, 138, 0.84);
+      --card-top: #e65c8a;
+      --divider: rgba(94, 194, 179, 0.35);
+      --text-main: #f7eff7;
+      --text-title: #ffbad2;
+      --text-muted: #c4b2c7;
+      --accent: #c94270;
+      --accent-hover: #e65c8a;
+      --dot-color: #f2b738;
+      --stat-bg: rgba(23, 17, 29, 0.82);
+      --opt-bg: rgba(31, 23, 39, 0.78);
+      --opt-hover: rgba(230, 92, 138, 0.36);
+      --opt-border: rgba(230, 92, 138, 0.46);
+      --num-bg: rgba(52, 138, 125, 0.78);
+      --fb-bg: rgba(23, 17, 29, 0.88);
+    }
+
+    body[data-theme="azumanga"] {
+      --bg-color: #16222e;
+      --card-bg: rgba(22, 34, 46, 0.72);
+      --card-border: rgba(230, 184, 53, 0.84);
+      --card-top: #e6b835;
+      --divider: rgba(217, 115, 115, 0.36);
+      --text-main: #f2f6fa;
+      --text-title: #ffe07d;
+      --text-muted: #b0c2d4;
+      --accent: #d97373;
+      --accent-hover: #e68a8a;
+      --dot-color: #e6b835;
+      --stat-bg: rgba(22, 34, 46, 0.78);
+      --opt-bg: rgba(29, 45, 61, 0.74);
+      --opt-hover: rgba(230, 184, 53, 0.32);
+      --opt-border: rgba(230, 184, 53, 0.46);
+      --num-bg: rgba(168, 72, 72, 0.78);
+      --fb-bg: rgba(22, 34, 46, 0.85);
+    }
+
+    body[data-theme="luckystar"] {
+      --bg-color: #0d1d38;
+      --card-bg: rgba(13, 29, 56, 0.70);
+      --card-border: rgba(158, 140, 230, 0.84);
+      --card-top: #387de6;
+      --divider: rgba(158, 140, 230, 0.36);
+      --text-main: #eef4ff;
+      --text-title: #d6ccff;
+      --text-muted: #aec2e3;
+      --accent: #387de6;
+      --accent-hover: #5596f7;
+      --dot-color: #9e8ce6;
+      --stat-bg: rgba(13, 29, 56, 0.76);
+      --opt-bg: rgba(18, 39, 74, 0.72);
+      --opt-hover: rgba(56, 125, 230, 0.40);
+      --opt-border: rgba(158, 140, 230, 0.48);
+      --num-bg: rgba(98, 82, 168, 0.78);
+      --fb-bg: rgba(13, 29, 56, 0.84);
+    }
+
+    body[data-theme="zom100"] {
+      --bg-color: #131822;
+      --card-bg: rgba(19, 24, 34, 0.68);
+      --card-border: rgba(232, 154, 56, 0.84);
+      --card-top: #e89a38;
+      --divider: rgba(56, 201, 184, 0.35);
+      --text-main: #f4f7fc;
+      --text-title: #ffd08c;
+      --text-muted: #aeb8cc;
+      --accent: #d93838;
+      --accent-hover: #e89a38;
+      --dot-color: #38c9b8;
+      --stat-bg: rgba(19, 24, 34, 0.74);
+      --opt-bg: rgba(26, 33, 46, 0.70);
+      --opt-hover: rgba(217, 56, 56, 0.38);
+      --opt-border: rgba(232, 154, 56, 0.48);
+      --num-bg: rgba(34, 138, 126, 0.78);
+      --fb-bg: rgba(19, 24, 34, 0.84);
+    }
+
+    body[data-theme="akira"] {
+      --bg-color: #1c0c0e;
+      --card-bg: rgba(28, 12, 14, 0.78);
+      --card-border: rgba(217, 35, 35, 0.88);
+      --card-top: #d92323;
+      --divider: rgba(122, 138, 153, 0.35);
+      --text-main: #f7efef;
+      --text-title: #ff9c9c;
+      --text-muted: #c2b2b4;
+      --accent: #d92323;
+      --accent-hover: #f23838;
+      --dot-color: #d92323;
+      --stat-bg: rgba(28, 12, 14, 0.84);
+      --opt-bg: rgba(38, 16, 19, 0.80);
+      --opt-hover: rgba(217, 35, 35, 0.42);
+      --opt-border: rgba(217, 35, 35, 0.50);
+      --num-bg: rgba(153, 20, 20, 0.82);
+      --fb-bg: rgba(28, 12, 14, 0.88);
+    }
+
+    body[data-theme="oshinoko"] {
+      --bg-color: #0e091c;
+      --card-bg: rgba(14, 9, 28, 0.68);
+      --card-border: rgba(217, 92, 242, 0.85);
+      --card-top: #d95cf2;
+      --divider: rgba(201, 184, 255, 0.35);
+      --text-main: #f5efff;
+      --text-title: #f0baff;
+      --text-muted: #bfb2de;
+      --accent: #b838d4;
+      --accent-hover: #d95cf2;
+      --dot-color: #d95cf2;
+      --stat-bg: rgba(14, 9, 28, 0.74);
+      --opt-bg: rgba(21, 14, 41, 0.70);
+      --opt-hover: rgba(217, 92, 242, 0.38);
+      --opt-border: rgba(217, 92, 242, 0.48);
+      --num-bg: rgba(128, 34, 148, 0.78);
+      --fb-bg: rgba(14, 9, 28, 0.84);
+    }
+
+    body[data-theme="ladno"] {
+      --bg-color: #0d1c1c;
+      --card-bg: rgba(13, 28, 28, 0.70);
+      --card-border: rgba(212, 184, 59, 0.84);
+      --card-top: #d4b83b;
+      --divider: rgba(107, 120, 140, 0.36);
+      --text-main: #f2f5f2;
+      --text-title: #f5df7d;
+      --text-muted: #b0bcc2;
+      --accent: #6b788c;
+      --accent-hover: #8594ab;
+      --dot-color: #d4b83b;
+      --stat-bg: rgba(13, 28, 28, 0.76);
+      --opt-bg: rgba(18, 38, 38, 0.72);
+      --opt-hover: rgba(212, 184, 59, 0.32);
+      --opt-border: rgba(212, 184, 59, 0.46);
+      --num-bg: rgba(82, 93, 110, 0.78);
+      --fb-bg: rgba(13, 28, 28, 0.84);
     }
 
     .app {
@@ -777,7 +1014,7 @@
       border-top: 3px solid var(--card-top);
       border-radius: var(--card-radius);
       padding: 24px 26px;
-      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease, filter 0.35s ease, transform 0.25s ease;
     }
 
@@ -792,10 +1029,10 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 0, 0, 0.92), 0 0 16px rgba(0, 0, 0, 0.72);
     }
 
-    @supports (backdrop-filter: blur(3px)) {
+    @supports (backdrop-filter: blur(4px)) {
       .app {
-        backdrop-filter: blur(3px) saturate(120%);
-        -webkit-backdrop-filter: blur(3px) saturate(120%);
+        backdrop-filter: blur(4px) saturate(120%);
+        -webkit-backdrop-filter: blur(4px) saturate(120%);
       }
     }
 
@@ -1583,10 +1820,10 @@
       background-color: #07090d;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.26s ease;
+      transition: opacity 0.22s ease;
     }
 
-    .theme-curtain.active { opacity: 0.94; }
+    .theme-curtain.active { opacity: 0.92; }
 
     .toast {
       position: fixed;
@@ -1723,7 +1960,7 @@
       <input type="password" id="groqKeyInput" class="modal-input" placeholder="gsk_..." autocomplete="off" />
       <div class="modal-label">Модель Groq:</div>
       <div class="modal-row">
-        <input type="text" id="groqModelInput" class="modal-input" placeholder="llama-3.1-8b-instant" autocomplete="off" />
+        <input type="text" id="groqModelInput" class="modal-input" placeholder="openai/gpt-oss-120b" autocomplete="off" />
         <button class="btn-secondary" type="button" onclick="detectGroqModel()">Найти модель</button>
       </div>
       <div class="modal-actions">
@@ -1755,10 +1992,13 @@
     const GROQ_MODELS_URL = `${GROQ_BASE_URL}/models`;
     const GROQ_STORAGE_KEY = "anime_quiz_groq_api_key";
     const GROQ_MODEL_KEY = "anime_quiz_groq_model";
+    const SESSION_HISTORY_KEY = "anime_quiz_session_history_v1";
     const GROQ_BATCH_SIZE = 8;
     const GROQ_TOP200_MAX_PAGE = 14;
+    const ANIME_COOLDOWN_SIZE = 32;
+    const CHAR_COOLDOWN_SIZE = 48;
 
-    let GROQ_MODEL = localStorage.getItem(GROQ_MODEL_KEY) || "llama-3.1-8b-instant";
+    let GROQ_MODEL = localStorage.getItem(GROQ_MODEL_KEY) || "openai/gpt-oss-120b";
 
     const PAGE_LIMIT = 15;
     const MAX_PAGES = 150;
@@ -1773,121 +2013,139 @@
         errText: "Неверно",
         nextText: "Дальше →"
       },
-      jojo: {
-        name: "JoJo's Bizarre Adventure",
-        badge: "STAR / WORLD",
-        bg: "./backgrounds/jojo.webp",
-        labels: ["Раунд:", "Счёт:", "Серия:"],
-        okText: "YES! YES! YES!",
-        errText: "To Be Continued...",
-        nextText: "Следующий ход →"
-      },
-      misato: {
-        name: "Мисато — работница NERV",
-        badge: "NERV · BEER",
-        bg: "./backgrounds/misato.webp",
-        labels: ["Брифинг:", "Банки:", "Серия:"],
-        okText: "Отлично! По пивку!",
-        errText: "Тц, опять мимо...",
-        nextText: "Дальше →"
-      },
-      eva: {
-        name: "NERV // MAGI System",
-        badge: "MAGI-01",
-        bg: "./backgrounds/eva.webp",
-        labels: ["ФАЗА:", "СИНХР.:", "СЕРИЯ:"],
-        okText: "СИНХРОНИЗАЦИЯ 100%",
-        errText: "ОШИБКА // PATTERN BLUE",
-        nextText: "ПРОДОЛЖИТЬ →"
-      },
-      umamusume: {
-        name: "Umamusume: Pretty Derby",
-        badge: "URA FINALE",
-        bg: "./backgrounds/umamusume.webp",
-        labels: ["Забег:", "Очки:", "Серия:"],
-        okText: "Финиш первым!",
-        errText: "Сход с дистанции",
-        nextText: "Следующий забег →"
-      },
-      uma_ch: {
-        name: "Umamusume Character",
-        badge: "WINNING LIVE",
-        bg: "./backgrounds/week.webp",
-        labels: ["Забег:", "Очки:", "Серия:"],
-        okText: "Умапёй!",
-        errText: "Оступилась...",
-        nextText: "Дальше →"
-      },
-      bebop: {
-        name: "Cowboy Bebop",
-        badge: "3, 2, 1, LET'S JAM",
-        bg: "./backgrounds/bebop.webp",
-        labels: ["Сессия:", "Вулонги:", "Серия:"],
-        okText: "BANG.",
-        errText: "Мимо цели...",
-        nextText: "See You Space Cowboy →"
-      },
-      steinsgate: {
-        name: "Steins;Gate",
-        badge: "1.048596%",
-        bg: "./backgrounds/steinsgate.webp",
-        labels: ["Мир:", "Счёт:", "Серия:"],
-        okText: "El Psy Kongroo!",
-        errText: "Сдвиг мировой линии...",
-        nextText: "Дальше →"
-      },
-      nhk: {
-        name: "Welcome to the NHK",
-        badge: "N.H.K.",
-        bg: "./backgrounds/nhk.webp",
-        labels: ["День:", "Счёт:", "Серия:"],
-        okText: "Заговор раскрыт!",
-        errText: "Это происки N.H.K.!",
-        nextText: "Дальше →"
-      },
-      gto: {
-        name: "Great Teacher Onizuka",
-        badge: "22 ГОДА, ХОЛОСТ",
-        bg: "./backgrounds/gto.webp",
-        labels: ["Урок:", "Баллы:", "Серия:"],
-        okText: "Отлично, садись!",
-        errText: "Неуд! На пересдачу",
-        nextText: "Следующий урок →"
-      },
-      lp: {
-        name: "Linkin Park AMV",
-        badge: "AMV 2007",
-        bg: "./backgrounds/linkinpark.webp",
-        labels: ["Трек:", "Счёт:", "Серия:"],
-        okText: "In The End — в точку!",
-        errText: "I've become so numb...",
-        nextText: "Next Track →"
-      },
-      meteora: {
-        name: "Meteora",
-        badge: "METEORA",
-        bg: "./backgrounds/meteora.webp",
-        labels: ["Трек:", "Счёт:", "Серия:"],
-        okText: "Somewhere I Belong!",
-        errText: "Numb...",
-        nextText: "Дальше →"
-      },
-      hybridtheory: {
-        name: "Hybrid Theory",
-        badge: "HYBRID THEORY",
-        bg: "./backgrounds/hybridtheory.webp",
-        labels: ["Трек:", "Счёт:", "Серия:"],
-        okText: "In The End!",
-        errText: "Crawling...",
-        nextText: "Дальше →"
-      },
       souleater: {
         name: "Soul Eater",
-        badge: "ШИБУСЕН",
+        badge: "SOUL RESONANCE",
         bg: "./backgrounds/souleater.webp",
         labels: ["Душа:", "Счёт:", "Резонанс:"],
         okText: "Резонанс душ!",
-        errText: "Глупец! (Excalibur)",
+        errText: "Глупец!",
+        nextText: "Дальше →"
+      },
+      eclipsefirst: {
+        name: "Umamusume: Eclipse First",
+        badge: "ECLIPSE FIRST",
+        bg: "./backgrounds/eclipsefirst.webp",
+        labels: ["Забег:", "Очки:", "Серия:"],
+        okText: "Eclipse first!",
+        errText: "The rest nowhere...",
+        nextText: "Дальше →"
+      },
+      goldship: {
+        name: "Umamusume: Gold Ship",
+        badge: "GOLD SHIP",
+        bg: "./backgrounds/goldship.webp",
+        labels: ["Забег:", "Очки:", "Серия:"],
+        okText: "Умапёй!",
+        errText: "Голши пошла вразнос",
+        nextText: "Дальше →"
+      },
+      vinland: {
+        name: "Сага о Винланде",
+        badge: "VINLAND",
+        bg: "./backgrounds/vinland.webp",
+        labels: ["Путь:", "Счёт:", "Серия:"],
+        okText: "Истинный воин",
+        errText: "Без меча",
+        nextText: "Дальше →"
+      },
+      gorillaz: {
+        name: "Gorillaz",
+        badge: "DEMON DAYS",
+        bg: "./backgrounds/gorillaz.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "Feel Good!",
+        errText: "Dirty Harry...",
+        nextText: "Дальше →"
+      },
+      nirvana: {
+        name: "Nirvana",
+        badge: "IN UTERO",
+        bg: "./backgrounds/nirvana.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "В точку",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      linkinpark: {
+        name: "Linkin Park",
+        badge: "LINKIN PARK",
+        bg: "./backgrounds/linkinpark.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "In The End — в точку!",
+        errText: "Numb...",
+        nextText: "Дальше →"
+      },
+      madkid: {
+        name: "MADKID",
+        badge: "MADKID",
+        bg: "./backgrounds/madkid.webp",
+        labels: ["Трек:", "Счёт:", "Серия:"],
+        okText: "Первый миллион!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      cyberpunk: {
+        name: "Cyberpunk: Edgerunners",
+        badge: "NIGHT CITY",
+        bg: "./backgrounds/cyberpunk.webp",
+        labels: ["Заказ:", "Эдди:", "Серия:"],
+        okText: "Хром в порядке!",
+        errText: "Киберпсихоз...",
+        nextText: "Дальше →"
+      },
+      csm: {
+        name: "Chainsaw Man",
+        badge: "PUBLIC SAFETY",
+        bg: "./backgrounds/csm.webp",
+        labels: ["Выезд:", "Счёт:", "Серия:"],
+        okText: "Бензопила в деле!",
+        errText: "В кинотеатре мимо",
+        nextText: "Дальше →"
+      },
+      aot: {
+        name: "Attack on Titan",
+        badge: "SURVEY CORPS",
+        bg: "./backgrounds/aot.webp",
+        labels: ["Вылазка:", "Счёт:", "Серия:"],
+        okText: "Посвяти сердце!",
+        errText: "Тросами мимо",
+        nextText: "Дальше →"
+      },
+      tokyoghoul: {
+        name: "Tokyo Ghoul",
+        badge: "ANTEIKU",
+        bg: "./backgrounds/tokyoghoul.webp",
+        labels: ["Вечер:", "Кофе:", "Серия:"],
+        okText: "Кофе готов!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      jjk: {
+        name: "Jujutsu Kaisen",
+        badge: "HOLLOW PURPLE",
+        bg: "./backgrounds/jjk.webp",
+        labels: ["Инцидент:", "Счёт:", "Серия:"],
+        okText: "Фиолетовый!",
+        errText: "Проклятие не снято",
+        nextText: "Дальше →"
+      },
+      bleach: {
+        name: "Bleach",
+        badge: "VISORED",
+        bg: "./backgrounds/bleach.webp",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "Перевёрнуто!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      initiald: {
+        name: "Initial D",
+        badge: "EUROBEAT",
+        bg: "./backgrounds/initiald.webp",
+        labels: ["Заезд:", "Счёт:", "Серия:"],
+        okText: "Дрифт на спусках!",
+        errText: "Вылет с трассы",
         nextText: "Дальше →"
       },
       hentai: {
@@ -1895,118 +2153,195 @@
         badge: "18+ CULTURED",
         bg: "./backgrounds/hentai.webp",
         labels: ["Раунд:", "Счёт:", "Серия:"],
-        okText: "Ах, как хорошо~",
-        errText: "Ямэтэ кудасай!",
-        nextText: "Ещё разик →"
-      },
-      dxd: {
-        name: "High School DxD",
-        badge: "BOOSTED GEAR",
-        bg: "./backgrounds/dxd.webp",
-        labels: ["Раунд:", "Счёт:", "Серия:"],
-        okText: "Boost!",
-        errText: "Transfer...",
-        nextText: "Дальше →"
-      },
-      vinland_theme: {
-        name: "Vinland Saga",
-        badge: "VINLAND",
-        bg: "./backgrounds/torfin.webp",
-        labels: ["Путь:", "Счёт:", "Серия:"],
-        okText: "Верно",
-        errText: "Мимо",
-        nextText: "Дальше →"
-      },
-      rock_band: {
-        name: "Soundtrack",
-        badge: "TRACK",
-        bg: "./backgrounds/gorillaz.webp",
-        labels: ["Трек:", "Счёт:", "Серия:"],
         okText: "Попал!",
         errText: "Мимо",
         nextText: "Дальше →"
       },
-      nirvana: {
-        name: "Nirvana",
-        badge: "NIRVANA",
-        bg: "./backgrounds/nirvana.webp",
-        labels: ["Трек:", "Счёт:", "Серия:"],
-        okText: "Точно",
+      steinsgate: {
+        name: "Steins;Gate",
+        badge: "IBN 5100",
+        bg: "./backgrounds/steinsgate.webp",
+        labels: ["Мир:", "Счёт:", "Серия:"],
+        okText: "El Psy Kongroo!",
+        errText: "Сдвиг мировой линии",
+        nextText: "Дальше →"
+      },
+      jojo: {
+        name: "JoJo's Bizarre Adventure",
+        badge: "SCARY MONSTERS",
+        bg: "./backgrounds/jojo.webp",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "YES!",
+        errText: "Muda...",
+        nextText: "Дальше →"
+      },
+      frieren: {
+        name: "Frieren",
+        badge: "ZOLTRAAK",
+        bg: "./backgrounds/frieren.webp",
+        labels: ["Путь:", "Счёт:", "Серия:"],
+        okText: "Золтраак попал!",
         errText: "Мимо",
         nextText: "Дальше →"
+      },
+      naruto: {
+        name: "Naruto",
+        badge: "AKATSUKI",
+        bg: "./backgrounds/naruto.webp",
+        labels: ["Миссия:", "Счёт:", "Серия:"],
+        okText: "Искусство — это взрыв!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      konosuba: {
+        name: "KonoSuba",
+        badge: "KONOSUBA",
+        bg: "./backgrounds/konosuba.webp",
+        labels: ["Квест:", "Счёт:", "Серия:"],
+        okText: "Зачёт!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      bocchi: {
+        name: "Bocchi the Rock!",
+        badge: "KESSOKU BAND",
+        bg: "./backgrounds/bocchi.webp",
+        labels: ["Репетиция:", "Счёт:", "Серия:"],
+        okText: "Кессоку банд!",
+        errText: "Боччи спряталась",
+        nextText: "Дальше →"
+      },
+      summertime: {
+        name: "Summertime Render",
+        badge: "24 JULY",
+        bg: "./backgrounds/summertime.webp",
+        labels: ["Петля:", "Счёт:", "Серия:"],
+        okText: "Успели!",
+        errText: "Новая петля...",
+        nextText: "Дальше →"
+      },
+      zombieland: {
+        name: "Zombie Land Saga",
+        badge: "FRANCHOUCHOU",
+        bg: "./backgrounds/zombieland.webp",
+        labels: ["Концерт:", "Счёт:", "Серия:"],
+        okText: "Айдолы спасли Сагу!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      azumanga: {
+        name: "Azumanga Daioh",
+        badge: "BRAINROT",
+        bg: "./backgrounds/azumanga.webp",
+        labels: ["Урок:", "Счёт:", "Серия:"],
+        okText: "Осака одобряет",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      luckystar: {
+        name: "Lucky Star",
+        badge: "LUCKY STAR",
+        bg: "./backgrounds/luckystar.webp",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "Щвабодная касса!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      zom100: {
+        name: "Zom 100",
+        badge: "NO WORK",
+        bg: "./backgrounds/zom100.webp",
+        labels: ["Пункт:", "Счёт:", "Серия:"],
+        okText: "На работу не идём!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      akira: {
+        name: "AKIRA",
+        badge: "NEO-TOKYO",
+        bg: "./backgrounds/akira.webp",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "Культовая классика!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      oshinoko: {
+        name: "Oshi no Ko",
+        badge: "B-KOMACHI",
+        bg: "./backgrounds/oshinoko.webp",
+        labels: ["Сцена:", "Счёт:", "Серия:"],
+        okText: "Идеальный айдол!",
+        errText: "Мимо",
+        nextText: "Дальше →"
+      },
+      ladno: {
+        name: "Ладно",
+        badge: "LADNO",
+        bg: "./backgrounds/ladno.webp",
+        labels: ["Раунд:", "Счёт:", "Серия:"],
+        okText: "Ладно",
+        errText: "Ладно...",
+        nextText: "Ладно →"
       }
     };
 
-    const THEME_BG_OVERRIDES = {
-      week: "./backgrounds/week.webp",
-      silence: "./backgrounds/silence.webp",
-      oguri: "./backgrounds/oguri.webp",
-      urara: "./backgrounds/urara.webp",
-      agnes: "./backgrounds/agnes.webp",
-      torfin: "./backgrounds/torfin.webp",
-      torphin: "./backgrounds/torfin.webp",
-      limpbizkit: "./backgrounds/limpbizkit.webp",
-      gorillaz: "./backgrounds/gorillaz.webp",
-      eminem: "./backgrounds/eminem.webp",
-      rapeme: "./backgrounds/nirvana.webp"
-    };
-
     const THEME_CODE_MAP = {
-      starplatinum: "jojo",
-      theworld: "jojo",
+      soulresonance: "souleater",
+      eclipsefirst: "eclipsefirst",
+      goldship: "goldship",
+      tors: "vinland",
+      demondays: "gorillaz",
+      kurtcobain: "nirvana",
+      chester: "linkinpark",
+      dinastia: "madkid",
+      dynastia: "madkid",
+      capricorn: "cyberpunk",
+      pochita: "csm",
+      levi: "aot",
+      anteiku: "tokyoghoul",
+      anteyku: "tokyoghoul",
+      hollowpurple: "jjk",
+      shinji: "bleach",
+      eurobeat: "initiald",
 
-      misato: "misato",
-      beer: "misato",
+      bokunopiko: "hentai",
+      tsfmonogatari: "hentai",
+      itadakiseiki: "hentai",
+      overflow: "hentai",
+      kaedetosuzu: "hentai",
+      redoofhealer: "hentai",
+      onichichi: "hentai",
+      timestopsatschool: "hentai",
+      euphoria: "hentai",
+      bibleblack: "hentai",
+      "177013": "hentai",
 
-      nerv: "eva",
-      shiji: "eva",
+      ibn5100: "steinsgate",
+      scarymonsters: "jojo",
 
-      week: "uma_ch",
-      specialweek: "uma_ch",
-      silence: "uma_ch",
-      silencesuzuka: "uma_ch",
-      oguri: "uma_ch",
-      oguricap: "uma_ch",
-      urara: "uma_ch",
-      haruurara: "uma_ch",
-      agnes: "uma_ch",
-      agnestachyon: "uma_ch",
+      zoltraak: "frieren",
+      zaltrak: "frieren",
+      zoltrak: "frieren",
+      zoltrac: "frieren",
+      zaltrac: "frieren",
 
-      umamusume: "umamusume",
-      mambo: "umamusume",
+      deidara: "naruto",
+      daidara: "naruto",
+      sasaikudasai: "konosuba",
+      kessoku: "bocchi",
+      summertime: "summertime",
+      zombieland: "zombieland",
+      adzumanga: "azumanga",
 
-      bang: "bebop",
+      ppoe: "luckystar",
+      popoe: "luckystar",
+      pupoe: "luckystar",
+      pupe: "luckystar",
 
-      mayuri: "steinsgate",
-      mayri: "steinsgate",
-      mayushi: "steinsgate",
-      mayishi: "steinsgate",
-      tuturu: "steinsgate",
-
-      misaki: "nhk",
-
-      school: "gto",
-      onizuka: "gto",
-      gto: "gto",
-
-      linkinpark: "lp",
-
-      meteora: "meteora",
-      hybridtheory: "hybridtheory",
-
-      maka: "souleater",
-
-      hentai: "hentai",
-      dxd: "dxd",
-
-      torfin: "vinland_theme",
-      torphin: "vinland_theme",
-
-      limpbizkit: "rock_band",
-      gorillaz: "rock_band",
-      eminem: "rock_band",
-
-      rapeme: "nirvana",
+      zom100: "zom100",
+      akira: "akira",
+      idol: "oshinoko",
+      ladno: "ladno",
 
       default: "default",
       reset: "default"
@@ -2019,29 +2354,37 @@
     ];
 
     const RANDOM_CLUES = [
-      { id: "jojo_stand", text: "Секрет: стенды одного типа" },
-      { id: "misato", text: "Секрет: работница NERV (или её любимый напиток)" },
-      { id: "nerv", text: "Секрет: организация, отражающая атаки ангелов" },
-      { id: "week", text: "Секрет: Special ####" },
-      { id: "silence", text: "Секрет: ####### Suzuka" },
-      { id: "oguri", text: "Секрет: ##### Cap" },
-      { id: "urara", text: "Секрет: Haru #####" },
-      { id: "agnes", text: "Секрет: ##### Tachyon" },
-      { id: "bang", text: "Секрет: последнее слово Шпигеля" },
-      { id: "mayuri", text: "Секрет: заложница безумного Хооина Кёмы (или её фирменное ######)" },
-      { id: "misaki", text: "Секрет: Японская Организация Хиккикомори победила. ОНА не придёт" },
-      { id: "gto", text: "Секрет: Крутой Учитель (или место его работы)" },
-      { id: "meteora", text: "Секрет: Faint альбом" },
-      { id: "hybridtheory", text: "Секрет: In the end альбом" },
-      { id: "maka", text: "Секрет: лучший персонаж, пользующийся косой" },
-      { id: "hentai", text: "Секрет: жанр этти с большими подробностями" },
-      { id: "dxd", text: "Секрет: это точно просто этти? ещё и столько серий..." },
+      { id: "soulresonance", text: "Секрет: дыхания душ синхронизированы" },
+      { id: "eclipsefirst", text: "Секрет: ####### ##### - the rest nowhere" },
+      { id: "goldship", text: "Секрет: золотой корабль? я бы так сына назвал" },
+      { id: "tors", text: "Секрет: где твой меч?" },
+      { id: "demondays", text: "Секрет: лучший альбом 2005 года (не обсуждается)" },
+      { id: "kurtcobain", text: "Секрет: спустил курок" },
+      { id: "chester", text: "Секрет: Это певец? Я думал это персонаж из бравл старс" },
+      { id: "dinastia", text: "Секрет: ######## ! первый миллион..." },
+      { id: "capricorn", text: "Секрет: лучшая цифровая энграмма? Киану Ривз покруче будет" },
+      { id: "pochita", text: "Секрет: техасская резня...собачкой" },
+      { id: "levi", text: "Секрет: сильнейший солдат человечества" },
+      { id: "anteiku", text: "Секрет: для тех кто человечине предпочитает кофе" },
+      { id: "hollowpurple", text: "Секрет: синий и красный и так мощные, куда ещё сильнее?" },
+      { id: "shinji", text: "Секрет: добро пожаловать в перевёрнутый мир" },
+      { id: "eurobeat", text: "Секрет: этот жанр стал популярным из-за дрифта или наоборот?" },
+      { id: "hentai", text: "Секрет: лучший хентай?" },
+      { id: "ibn5100", text: "Секрет: этот древний компьютер точно защитит от Организации" },
+      { id: "scarymonsters", text: "Секрет: ##### ######## ! *начинает играть estrellar*" },
+      { id: "zoltraak", text: "Секрет: обычное атакующее заклинание, в эпоху людей им никого не удивишь" },
+      { id: "deidara", text: "Секрет: Взрыв!" },
+      { id: "sasaikudasai", text: "Секрет: это мой идеальный клинок, так что имя у него..." },
+      { id: "kessoku", text: "Секрет: название группы в честь того, что мы вместе" },
+      { id: "summertime", text: "Секрет: конец света 24 июля, у меня есть три дня" },
+      { id: "zombieland", text: "Секрет: Саге нужны айдолы!!!" },
+      { id: "adzumanga", text: "Секрет: брэйнрот в чистом виде" },
+      { id: "ppoe", text: "Секрет: щва..щвабодняя касса" },
+      { id: "zom100", text: "Секрет: зомбиапокалипсис - нормальная причина не идти на работу" },
+      { id: "akira", text: "Секрет: вы даже не представляете насколько эта культовая полнометражка важна, можно почитать" },
+      { id: "idol", text: "Секрет: Daremo ga me wo ubawareteku Kimi wa kanpeki de kyuukyoku no aidoru" },
+      { id: "ladno", text: "Секрет: ладно" },
       { id: "timeline", text: "Секрет: «этонемоявременнаялиния»" },
-      { id: "torfin", text: "Секрет: «Я, ######, сын Торса, воин Исландии»" },
-      { id: "limpbizkit", text: "Секрет: ladies and gentlemans, introducing The chocolate starfish and a hotdog flavoured water" },
-      { id: "gorillaz", text: "Секрет: сами догадаетесь, очевидно что я добавил их" },
-      { id: "eminem", text: "Секрет: белоснежка зачитывает" },
-      { id: "rapeme", text: "Секрет: начало этой песни похоже на Smells like teen spirit" },
       { id: "bakabaka", text: "Секрет: Четырежды дурак! Не прощу!" },
       { id: "smasher", text: "Секрет: Тот самый #### ###### ? Не думал, что ты существуешь" },
       { id: "mob", text: "Секрет: его сила высвобождается с его эмоциями (название аниме)" },
@@ -2101,10 +2444,10 @@
     const KONAMI_COOLDOWN = 17;
 
     const TIERS = [
-      { minPage: 1, maxPage: 16, weight: 42 },
-      { minPage: 17, maxPage: 40, weight: 30 },
-      { minPage: 41, maxPage: 75, weight: 18 },
-      { minPage: 76, maxPage: 115, weight: 7 },
+      { minPage: 1, maxPage: 18, weight: 40 },
+      { minPage: 19, maxPage: 45, weight: 32 },
+      { minPage: 46, maxPage: 80, weight: 18 },
+      { minPage: 81, maxPage: 115, weight: 7 },
       { minPage: 116, maxPage: 150, weight: 3 }
     ];
 
@@ -2120,6 +2463,23 @@
       /\byong sheng\b/i, /\bxingchen bian\b/i
     ];
 
+    function loadSessionHistory() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_HISTORY_KEY);
+        if (!raw) return { animeIds: [], charIds: [], animeLastType: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          animeIds: Array.isArray(parsed.animeIds) ? parsed.animeIds.slice(-ANIME_COOLDOWN_SIZE) : [],
+          charIds: Array.isArray(parsed.charIds) ? parsed.charIds.slice(-CHAR_COOLDOWN_SIZE) : [],
+          animeLastType: (parsed.animeLastType && typeof parsed.animeLastType === "object") ? parsed.animeLastType : {}
+        };
+      } catch (_) {
+        return { animeIds: [], charIds: [], animeLastType: {} };
+      }
+    }
+
+    const initialSessionHistory = loadSessionHistory();
+
     let state = {
       round: 1,
       score: 0,
@@ -2129,8 +2489,10 @@
       pageCache: new Map(),
       rolesCache: new Map(),
       relatedCache: new Map(),
-      usedAnimeIds: new Set(),
-      usedCharIds: new Set(),
+      recentAnimeIds: initialSessionHistory.animeIds,
+      recentCharIds: initialSessionHistory.charIds,
+      animeLastType: initialSessionHistory.animeLastType,
+      recentQuestionTypes: [],
       preloadedQuestion: null,
       isLoading: false,
       currentTheme: "default",
@@ -2155,9 +2517,59 @@
       groqLoreQueue: [],
       groqFetching: false,
       groqStatusState: "idle",
-      groqUsedAnimeIds: new Set(),
+      groqUsedAnimeIds: [],
+      groqModelsCycleIdx: 0,
       nextShouldBeLore: false
     };
+
+    function saveSessionHistory() {
+      try {
+        sessionStorage.setItem(SESSION_HISTORY_KEY, JSON.stringify({
+          animeIds: state.recentAnimeIds.slice(-ANIME_COOLDOWN_SIZE),
+          charIds: state.recentCharIds.slice(-CHAR_COOLDOWN_SIZE),
+          animeLastType: state.animeLastType
+        }));
+      } catch (_) {}
+    }
+
+    function recordRecentAnime(animeId, qType) {
+      if (!animeId) return;
+      state.recentAnimeIds = state.recentAnimeIds.filter(id => id !== animeId);
+      state.recentAnimeIds.push(animeId);
+      if (state.recentAnimeIds.length > ANIME_COOLDOWN_SIZE) {
+        state.recentAnimeIds = state.recentAnimeIds.slice(-ANIME_COOLDOWN_SIZE);
+      }
+      if (qType) {
+        state.animeLastType[String(animeId)] = qType;
+      }
+      saveSessionHistory();
+    }
+
+    function recordRecentChar(charId) {
+      if (!charId) return;
+      state.recentCharIds = state.recentCharIds.filter(id => id !== charId);
+      state.recentCharIds.push(charId);
+      if (state.recentCharIds.length > CHAR_COOLDOWN_SIZE) {
+        state.recentCharIds = state.recentCharIds.slice(-CHAR_COOLDOWN_SIZE);
+      }
+      saveSessionHistory();
+    }
+
+    function isAnimeOnCooldown(animeId) {
+      return state.recentAnimeIds.includes(animeId);
+    }
+
+    function isCharOnCooldown(charId) {
+      return state.recentCharIds.includes(charId);
+    }
+
+    function normalizeTextKey(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[^a-z0-9а-я]+/gi, " ")
+        .trim();
+    }
 
     let toastTimer = null;
     let kiraInterval = null;
@@ -2216,7 +2628,7 @@
     function updateLpHint() {
       const el = document.getElementById("lpLyricHint");
       if (!el) return;
-      if (state.unlockedThemes.has("lp")) {
+      if (state.unlockedThemes.has("linkinpark")) {
         el.classList.add("hidden");
         return;
       }
@@ -2324,6 +2736,17 @@
       if (e.target.id === "eggStage" && state.stageClosable) {
         closeEggStage();
       }
+    }
+
+    function triggerVinlandNoEnemies() {
+      markSecretFound("tors");
+      openEggStage(`
+        <div style="background:linear-gradient(135deg,#b8860b 0%,#ffd700 48%,#daa520 100%);color:#1a1204;border:3px solid #fff3b0;border-radius:16px;padding:34px 36px;box-shadow:0 0 50px rgba(255,215,0,0.65),0 20px 50px rgba(0,0,0,0.85);max-width:740px;margin:0 auto;">
+          <div style="font-size:28px;font-weight:900;letter-spacing:0.4px;line-height:1.4;">
+            You have no enemies. No one has any enemies.
+          </div>
+        </div>
+      `, 3400, true, true);
     }
 
     function triggerDivergenceOverlay(customCaption = "ВЫ ДОСТИГЛИ ВРАТ ШТЕЙНА", clueKey = "timeline") {
@@ -3183,17 +3606,6 @@
       const bgArt = document.getElementById("bgArt");
       curtain.classList.add("active");
 
-      const minFadePromise = new Promise(r => setTimeout(r, 240));
-      const maxWaitPromise = new Promise(r => setTimeout(() => r("timeout"), 1500));
-      const imagePromise = preloadThemeImage(effectiveBg);
-
-      const [loadedUrl] = await Promise.all([
-        Promise.race([imagePromise, maxWaitPromise]),
-        minFadePromise
-      ]);
-
-      if (transitionId !== themeTransitionId) return;
-
       if (themeKey === "default") {
         delete document.body.dataset.theme;
       } else {
@@ -3217,14 +3629,26 @@
       document.getElementById("lblStreak").textContent = theme.labels[2];
       document.getElementById("nextBtn").textContent = theme.nextText;
 
-      if (!effectiveBg || !loadedUrl || loadedUrl === "timeout") {
+      if (!effectiveBg) {
         bgArt.classList.remove("active");
+        bgArt.style.backgroundImage = "";
         document.body.classList.remove("has-art");
       } else {
-        bgArt.style.backgroundImage = `url("${loadedUrl}")`;
+        const cacheBustedUrl = `${effectiveBg}?v=${transitionId}`;
+        bgArt.style.backgroundImage = `url("${effectiveBg}")`;
         bgArt.classList.add("active");
         document.body.classList.add("has-art");
+        preloadThemeImage(cacheBustedUrl).then((loaded) => {
+          if (transitionId === themeTransitionId && loaded) {
+            bgArt.style.backgroundImage = `url("${effectiveBg}")`;
+            bgArt.classList.add("active");
+            document.body.classList.add("has-art");
+          }
+        });
       }
+
+      await new Promise(r => setTimeout(r, 180));
+      if (transitionId !== themeTransitionId) return;
 
       requestAnimationFrame(() => curtain.classList.remove("active"));
 
@@ -3266,22 +3690,56 @@
       document.getElementById("groqModal").classList.remove("open");
     }
 
+    function isTextChatModel(id) {
+      if (!id) return false;
+      return !/(whisper|guard|tts|embed|orpheus|playai|distil-whisper|moderation|vision-preview)/i.test(id);
+    }
+
     async function detectGroqModel() {
       const keyVal = document.getElementById("groqKeyInput").value.trim() || state.groqApiKey;
-      if (!keyVal) return;
+      if (!keyVal) {
+        showToast("Нужен ключ", "Сначала вставь Groq API ключ");
+        return;
+      }
       try {
         const resp = await fetch(GROQ_MODELS_URL, {
           headers: { "Authorization": `Bearer ${keyVal}` }
         });
-        if (!resp.ok) return;
-        const payload = await resp.json();
-        const models = Array.isArray(payload?.data) ? payload.data.map(m => m.id).filter(Boolean) : [];
-        const preferred = models.find(id => !/whisper|guard|tts|embed/i.test(id)) || models[0];
-        if (preferred) {
-          document.getElementById("groqModelInput").value = preferred;
-          showToast("Модель найдена", preferred);
+        if (!resp.ok) {
+          showToast("Ошибка Groq", `Статус ответа: ${resp.status}`);
+          return;
         }
-      } catch (_) {}
+        const payload = await resp.json();
+        const rawModels = Array.isArray(payload?.data) ? payload.data.map(m => m.id).filter(Boolean) : [];
+        const chatModels = rawModels.filter(isTextChatModel);
+        if (chatModels.length === 0) {
+          showToast("Модели не найдены", "Подходящих текстовых моделей нет");
+          return;
+        }
+
+        const priorityOrder = [
+          "openai/gpt-oss-120b",
+          "qwen/qwen3-32b",
+          "qwen/qwen3.8-27b",
+          "llama-3.3-70b-versatile",
+          "openai/gpt-oss-20b"
+        ];
+        chatModels.sort((a, b) => {
+          const ia = priorityOrder.indexOf(a);
+          const ib = priorityOrder.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.localeCompare(b);
+        });
+
+        const chosen = chatModels[state.groqModelsCycleIdx % chatModels.length];
+        state.groqModelsCycleIdx += 1;
+        document.getElementById("groqModelInput").value = chosen;
+        showToast("Текстовая модель", chosen);
+      } catch (_) {
+        showToast("Ошибка сети", "Не удалось запросить список моделей Groq");
+      }
     }
 
     function saveGroqKey() {
@@ -3322,10 +3780,13 @@
 
     async function collectTop200Animes() {
       const pool = [];
+      const usedSet = new Set(state.groqUsedAnimeIds);
+      const cooldownSet = new Set(state.recentAnimeIds);
+
       for (const [pageNum, items] of state.pageCache.entries()) {
         if (pageNum >= 1 && pageNum <= GROQ_TOP200_MAX_PAGE) {
           for (const a of items) {
-            if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
+            if (!usedSet.has(a.id) && !cooldownSet.has(a.id) && !pool.some(x => x.id === a.id)) {
               pool.push(a);
             }
           }
@@ -3339,12 +3800,24 @@
           try {
             const list = await fetchAnimePage(p);
             for (const a of list) {
-              if (!state.groqUsedAnimeIds.has(a.id) && !pool.some(x => x.id === a.id)) {
+              if (!usedSet.has(a.id) && !cooldownSet.has(a.id) && !pool.some(x => x.id === a.id)) {
                 pool.push(a);
               }
             }
           } catch (_) {}
-          if (pool.length >= GROQ_BATCH_SIZE) break;
+          if (pool.length >= GROQ_BATCH_SIZE * 2) break;
+        }
+      }
+
+      if (pool.length < GROQ_BATCH_SIZE) {
+        state.groqUsedAnimeIds = state.groqUsedAnimeIds.slice(-30);
+        const freshUsed = new Set(state.groqUsedAnimeIds);
+        for (const items of state.pageCache.values()) {
+          for (const a of items) {
+            if (!freshUsed.has(a.id) && !pool.some(x => x.id === a.id)) {
+              pool.push(a);
+            }
+          }
         }
       }
 
@@ -3355,11 +3828,21 @@
       if (!item || !item.question || !Array.isArray(item.options) || item.options.length !== 4) {
         return false;
       }
+      const qText = String(item.question).trim();
+      if (qText.length < 12 || qText.length > 220) return false;
+
+      if (/кто\s+(является\s+)?главн(ый|ым)\s+геро(й|ем)/i.test(qText)) {
+        return false;
+      }
+
       const cIdx = Number(item.correctIndex);
       if (!Number.isInteger(cIdx) || cIdx < 0 || cIdx > 3) return false;
 
-      const normalizedOpts = item.options.map(o => String(o || "").trim().toLowerCase());
-      if (normalizedOpts.some(o => !o || o.length > 90)) return false;
+      const rawOpts = item.options.map(o => String(o || "").trim());
+      if (rawOpts.some(o => !o || o.length > 95)) return false;
+
+      const normalizedOpts = rawOpts.map(normalizeTextKey);
+      if (normalizedOpts.some(o => !o)) return false;
 
       const uniqueSet = new Set(normalizedOpts);
       if (uniqueSet.size < 4) return false;
@@ -3382,12 +3865,13 @@
         }));
 
         const systemPrompt =
-          "Ты составитель точной викторины по канонному лору популярных аниме (топ-200) на русском языке. " +
-          "СТРОГИЕ ПРАВИЛА: " +
-          "1) Опирайся ТОЛЬКО на общеизвестные канонные факты из указанного аниме. Ничего не выдумывай и не путай персонажей между тайтлами. " +
-          "2) Все 4 варианта ответа должны быть РАЗНЫМИ по смыслу и формулировке — не делай синонимов или двух подходящих ответов, и не инвертируй смысл вопроса. " +
-          "3) Вопрос должен быть однозначным и проверяемым по сюжету/миру тайтла. " +
-          'Верни СТРОГО валидный JSON формата: {"questions":[{"animeId":1,"question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
+          "Ты составитель викторины по канонному лору популярных аниме на естественном, грамотном русском языке. " +
+          "ПРАВИЛА: " +
+          "1) Задавай разнообразные вопросы именно по лору и сюжету: правила мира, способности, артефакты, организации, ключевые события, термины, мотивации (например: «Что нужно для создания Философского камня в «Стальной алхимик»?»). НЕ задавай примитивные вопросы «кто главный герой». " +
+          "2) Опирайся ТОЛЬКО на общеизвестные бесспорные канонные факты указанного тайтла. Если не уверен в детали на 100% — возьми другой общеизвестный факт из этого аниме. Не путай персонажей и роли (например, кто капитан/пилот корабля, а кто пилот истребителя). " +
+          "3) Сначала мысленно зафиксируй точный канонный факт и верный ответ, затем составь 3 правдоподобных, но заведомо НЕВЕРНЫХ варианта из той же вселенной или жанра. " +
+          "4) Все 4 варианта ответа должны быть разными по смыслу, без синонимов, на грамотном русском языке без машинного перевода и кривых падежей. " +
+          'Верни СТРОГО валидный JSON: {"questions":[{"animeId":1,"fact":"краткий канонный факт","question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."}]}';
 
         const resp = await fetch(GROQ_API_URL, {
           method: "POST",
@@ -3397,7 +3881,7 @@
           },
           body: JSON.stringify({
             model: GROQ_MODEL,
-            temperature: 0.3,
+            temperature: 0.18,
             response_format: { type: "json_object" },
             messages: [
               { role: "system", content: systemPrompt },
@@ -3429,7 +3913,10 @@
           if (!animeObj) continue;
 
           const cIdx = Number(item.correctIndex);
-          state.groqUsedAnimeIds.add(animeObj.id);
+          state.groqUsedAnimeIds.push(animeObj.id);
+          if (state.groqUsedAnimeIds.length > 140) {
+            state.groqUsedAnimeIds = state.groqUsedAnimeIds.slice(-140);
+          }
 
           const rawOpts = item.options.map((text, idx) => ({
             title: String(text).trim(),
@@ -3439,6 +3926,7 @@
 
           state.groqLoreQueue.push({
             isLore: true,
+            qType: "groq_lore",
             anime: animeObj,
             imageUrl: "",
             meta: `Оценка: ${animeObj.score || "—"}`,
@@ -3476,6 +3964,21 @@
         if (roll < acc) return item;
       }
       return pool[pool.length - 1];
+    }
+
+    function pickNextQuestionType(preferredAvoidType = null) {
+      let candidates = QUESTION_TYPES.slice();
+      const lastTwo = state.recentQuestionTypes.slice(-2);
+      if (lastTwo.length === 2 && lastTwo[0] === lastTwo[1]) {
+        candidates = candidates.filter(t => t !== lastTwo[0]);
+      }
+      if (preferredAvoidType && candidates.length > 1) {
+        const withoutSameForAnime = candidates.filter(t => t !== preferredAvoidType);
+        if (withoutSameForAnime.length > 0) {
+          candidates = withoutSameForAnime;
+        }
+      }
+      return candidates[randInt(0, candidates.length - 1)];
     }
 
     function isValidImage(imgObj) {
@@ -3553,10 +4056,11 @@
       return parsed;
     }
 
-    async function tryPickRelatedPair(seedAnime, excludeAnimeId, targetTitle) {
+    async function tryPickRelatedPair(seedAnime, excludeAnimeId, usedTitleKeys) {
       try {
         const relList = await fetchRelatedList(seedAnime.id);
         if (relList.length === 0) return [];
+        const seedTitleKey = normalizeTextKey(getDisplayTitle(seedAnime));
         const candidates = relList
           .map(r => r && r.anime)
           .filter(a => {
@@ -3564,7 +4068,8 @@
             if (!isValidImage(a.image)) return false;
             const kind = a.kind || "";
             if (!["tv", "movie", "ova", "ona", "special"].includes(kind)) return false;
-            if (getDisplayTitle(a) === targetTitle) return false;
+            const tKey = normalizeTextKey(getDisplayTitle(a));
+            if (!tKey || tKey === seedTitleKey || usedTitleKeys.has(tKey)) return false;
             return true;
           });
         if (candidates.length === 0) return [];
@@ -3599,7 +4104,7 @@
       return parsed;
     }
 
-    async function getNeighborAnimes(page, excludeId, minCount = 8) {
+    async function getNeighborAnimes(page, excludeId, minCount = 10) {
       const pool = [];
       const neighborPages = [
         page,
@@ -3623,37 +4128,54 @@
     }
 
     function pickCharacterForTier(chars, page) {
-      const fresh = chars.filter(c => !state.usedCharIds.has(c.id));
+      if (!chars || chars.length === 0) return null;
+      const fresh = chars.filter(c => !isCharOnCooldown(c.id));
       const basePool = fresh.length > 0 ? fresh : chars;
-      if (basePool.length === 0) return null;
       const mainChars = basePool.filter(c => c.isMain);
 
-      if (page > 75) {
+      if (page > 80) {
         const strictPool = mainChars.length > 0 ? mainChars : basePool.slice(0, Math.min(2, basePool.length));
         return strictPool[randInt(0, strictPool.length - 1)];
       }
-      if (page > 40) {
-        if (mainChars.length > 0 && Math.random() < 0.80) {
+      if (page > 45) {
+        if (mainChars.length > 0 && Math.random() < 0.78) {
           return mainChars[randInt(0, mainChars.length - 1)];
         }
-        const midPool = basePool.slice(0, Math.min(3, basePool.length));
+        const midPool = basePool.slice(0, Math.min(4, basePool.length));
         return midPool[randInt(0, midPool.length - 1)];
       }
-      const topSlice = basePool.slice(0, Math.min(6, basePool.length));
+      const topSlice = basePool.slice(0, Math.min(9, basePool.length));
       return topSlice[randInt(0, topSlice.length - 1)];
     }
 
     async function buildWrongAnimeSet(target, neighborPool, targetKey) {
-      const distinctFranchise = neighborPool.filter(x => getBaseFranchiseKey(x) !== targetKey);
-      const source = distinctFranchise.length >= 3 ? distinctFranchise : neighborPool;
-      const targetTitle = getDisplayTitle(target);
+      const targetTitleKey = normalizeTextKey(getDisplayTitle(target));
+      const distinctFranchise = neighborPool.filter(x =>
+        getBaseFranchiseKey(x) !== targetKey &&
+        normalizeTextKey(getDisplayTitle(x)) !== targetTitleKey
+      );
+      const source = distinctFranchise.length >= 3
+        ? distinctFranchise
+        : neighborPool.filter(x => normalizeTextKey(getDisplayTitle(x)) !== targetTitleKey);
+
+      const usedTitleKeys = new Set([targetTitleKey]);
 
       if (Math.random() < 0.16 && source.length >= 2) {
         const shuffledSeeds = shuffle(source);
         for (const seed of shuffledSeeds.slice(0, 3)) {
-          const pair = await tryPickRelatedPair(seed, target.id, targetTitle);
+          const seedKey = normalizeTextKey(getDisplayTitle(seed));
+          if (!seedKey || usedTitleKeys.has(seedKey)) continue;
+          const pair = await tryPickRelatedPair(seed, target.id, usedTitleKeys);
           if (pair.length === 2) {
-            const third = source.find(x => x.id !== pair[0].id && x.id !== pair[1].id);
+            const pairKeys = new Set([
+              targetTitleKey,
+              normalizeTextKey(getDisplayTitle(pair[0])),
+              normalizeTextKey(getDisplayTitle(pair[1]))
+            ]);
+            const third = source.find(x => {
+              const xk = normalizeTextKey(getDisplayTitle(x));
+              return x.id !== pair[0].id && x.id !== pair[1].id && xk && !pairKeys.has(xk);
+            });
             if (third) {
               return shuffle([pair[0], pair[1], third]);
             }
@@ -3661,11 +4183,30 @@
         }
       }
 
-      return shuffle(source).slice(0, 3);
+      const result = [];
+      for (const item of shuffle(source)) {
+        const key = normalizeTextKey(getDisplayTitle(item));
+        if (!key || usedTitleKeys.has(key)) continue;
+        usedTitleKeys.add(key);
+        result.push(item);
+        if (result.length >= 3) break;
+      }
+      return result;
+    }
+
+    function hasUniqueOptionTitles(options) {
+      if (!Array.isArray(options) || options.length !== 4) return false;
+      const seen = new Set();
+      for (const opt of options) {
+        const key = normalizeTextKey(opt.title);
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+      }
+      return true;
     }
 
     async function buildQuestion() {
-      for (let attempt = 0; attempt < 8; attempt++) {
+      for (let attempt = 0; attempt < 10; attempt++) {
         const tier = pickTier();
         const page = randInt(tier.minPage, tier.maxPage);
         let list = await fetchAnimePage(page);
@@ -3675,11 +4216,17 @@
         }
         if (!list || list.length === 0) continue;
 
-        let unused = list.filter(a => !state.usedAnimeIds.has(a.id));
-        if (unused.length === 0) unused = list;
+        let unused = list.filter(a => !isAnimeOnCooldown(a.id));
+        if (unused.length === 0) {
+          const lastShownId = state.recentAnimeIds[state.recentAnimeIds.length - 1];
+          unused = list.filter(a => a.id !== lastShownId);
+          if (unused.length === 0) unused = list;
+        }
         const target = unused[randInt(0, unused.length - 1)];
 
-        const qType = QUESTION_TYPES[randInt(0, QUESTION_TYPES.length - 1)];
+        const prevTypeForAnime = state.animeLastType[String(target.id)] || null;
+        const qType = pickNextQuestionType(prevTypeForAnime);
+
         const neighborPool = await getNeighborAnimes(page, target.id, 10);
         if (neighborPool.length < 3) continue;
 
@@ -3693,8 +4240,11 @@
             subtitle: getSubTitle(item),
             isCorrect: item.id === target.id
           }));
+          if (!hasUniqueOptionTitles(options)) continue;
 
+          recordRecentAnime(target.id, qType);
           return {
+            qType,
             anime: target,
             imageUrl: resolveImageUrl(target.image),
             meta: `Оценка: ${target.score || "—"}`,
@@ -3713,8 +4263,12 @@
             subtitle: getSubTitle(item),
             isCorrect: item.id === target.id
           }));
+          if (!hasUniqueOptionTitles(options)) continue;
 
+          recordRecentAnime(target.id, qType);
+          recordRecentChar(chosenChar.id);
           return {
+            qType,
             anime: target,
             character: chosenChar,
             imageUrl: chosenChar.image,
@@ -3729,16 +4283,25 @@
           const chosenChar = pickCharacterForTier(chars, page);
           if (!chosenChar) continue;
 
+          const usedNameKeys = new Set([normalizeTextKey(chosenChar.name)]);
           const wrongChars = [];
-          for (const c of chars) {
-            if (c.id !== chosenChar.id && c.name !== chosenChar.name) wrongChars.push(c);
+
+          for (const c of shuffle(chars)) {
+            const nk = normalizeTextKey(c.name);
+            if (c.id !== chosenChar.id && nk && !usedNameKeys.has(nk)) {
+              usedNameKeys.add(nk);
+              wrongChars.push(c);
+            }
             if (wrongChars.length >= 3) break;
           }
+
           if (wrongChars.length < 3) {
             for (const otherAnime of wrongAnimes) {
               const otherChars = await fetchCharactersForAnime(otherAnime.id);
-              for (const c of otherChars.slice(0, 4)) {
-                if (c.id !== chosenChar.id && !wrongChars.some(x => x.name === c.name)) {
+              for (const c of otherChars.slice(0, 5)) {
+                const nk = normalizeTextKey(c.name);
+                if (c.id !== chosenChar.id && nk && !usedNameKeys.has(nk)) {
+                  usedNameKeys.add(nk);
                   wrongChars.push(c);
                 }
                 if (wrongChars.length >= 3) break;
@@ -3753,8 +4316,12 @@
             subtitle: (c.romaji && c.romaji !== c.name) ? c.romaji : "",
             isCorrect: c.id === chosenChar.id
           }));
+          if (!hasUniqueOptionTitles(options)) continue;
 
+          recordRecentAnime(target.id, qType);
+          recordRecentChar(chosenChar.id);
           return {
+            qType,
             anime: target,
             character: chosenChar,
             imageUrl: chosenChar.image,
@@ -3765,17 +4332,43 @@
         }
 
         if (qType === "odd_char") {
-          const mainChars = await fetchCharactersForAnime(target.id);
-          if (mainChars.length < 3) continue;
-          const threeFromTarget = shuffle(mainChars.slice(0, Math.min(8, mainChars.length))).slice(0, 3);
+          const targetChars = await fetchCharactersForAnime(target.id);
+          if (targetChars.length < 3) continue;
+
+          const targetCharIds = new Set(targetChars.map(c => c.id));
+          const targetCharNameKeys = new Set(targetChars.map(c => normalizeTextKey(c.name)).filter(Boolean));
+
+          const candidatePool = targetChars.slice(0, Math.min(9, targetChars.length));
+          const threeFromTarget = [];
+          const usedOptNames = new Set();
+
+          for (const c of shuffle(candidatePool)) {
+            const nk = normalizeTextKey(c.name);
+            if (!nk || usedOptNames.has(nk)) continue;
+            usedOptNames.add(nk);
+            threeFromTarget.push(c);
+            if (threeFromTarget.length >= 3) break;
+          }
           if (threeFromTarget.length < 3) continue;
 
           let oddChar = null;
           let oddAnime = null;
+
           for (const otherAnime of wrongAnimes) {
             const otherChars = await fetchCharactersForAnime(otherAnime.id);
-            if (otherChars.length > 0) {
-              oddChar = otherChars[randInt(0, Math.min(4, otherChars.length - 1))];
+            const validOddCandidates = otherChars.slice(0, 6).filter(c => {
+              const nk = normalizeTextKey(c.name);
+              return (
+                !targetCharIds.has(c.id) &&
+                nk &&
+                !targetCharNameKeys.has(nk) &&
+                !usedOptNames.has(nk)
+              );
+            });
+            if (validOddCandidates.length > 0) {
+              const freshOdd = validOddCandidates.filter(c => !isCharOnCooldown(c.id));
+              const oddPool = freshOdd.length > 0 ? freshOdd : validOddCandidates;
+              oddChar = oddPool[randInt(0, oddPool.length - 1)];
               oddAnime = otherAnime;
               break;
             }
@@ -3794,8 +4387,14 @@
               isCorrect: false
             }))
           ]);
+          if (!hasUniqueOptionTitles(options)) continue;
+
+          recordRecentAnime(target.id, qType);
+          recordRecentChar(oddChar.id);
+          threeFromTarget.forEach(c => recordRecentChar(c.id));
 
           return {
+            qType,
             anime: target,
             character: oddChar,
             imageUrl: resolveImageUrl(target.image),
@@ -3813,8 +4412,13 @@
       state.answered = false;
       state.roundAttemptsLeft = 1;
       state.currentQuestion = q;
-      state.usedAnimeIds.add(q.anime.id);
-      if (q.character) state.usedCharIds.add(q.character.id);
+
+      if (q.qType && q.qType !== "groq_lore") {
+        state.recentQuestionTypes.push(q.qType);
+        if (state.recentQuestionTypes.length > 6) {
+          state.recentQuestionTypes = state.recentQuestionTypes.slice(-6);
+        }
+      }
 
       document.getElementById("promptText").textContent = q.prompt;
 
@@ -3840,6 +4444,15 @@
         img.style.display = "block";
         img.style.opacity = "0.35";
         img.onload = () => { img.style.opacity = "1"; };
+        img.onerror = () => {
+          img.style.opacity = "1";
+          if (q.anime && q.anime.image) {
+            const fallbackUrl = resolveImageUrl(q.anime.image);
+            if (fallbackUrl && img.src !== fallbackUrl) {
+              img.src = fallbackUrl;
+            }
+          }
+        };
         img.src = q.imageUrl;
       }
 
@@ -3978,6 +4591,7 @@
       if (isGroqActive() && state.nextShouldBeLore && state.groqLoreQueue.length > 0) {
         const loreQ = state.groqLoreQueue.shift();
         state.nextShouldBeLore = false;
+        recordRecentAnime(loreQ.anime.id, "groq_lore");
         renderQuestion(loreQ);
         state.isLoading = false;
         if (state.groqLoreQueue.length <= 2) refillGroqLoreBatch();
@@ -4015,6 +4629,7 @@
     }
 
     function nextRound() {
+      if (state.isLoading) return;
       loadRound(false);
     }
 
@@ -4105,7 +4720,7 @@
       }
 
       if (e.key.length === 1 && /[a-zA-Zа-яА-ЯёЁ0-9]/.test(e.key)) {
-        state.keyBuffer = (state.keyBuffer + pressedLower).slice(-36);
+        state.keyBuffer = (state.keyBuffer + pressedLower).slice(-48);
         const buf = state.keyBuffer;
 
         for (const bad of ANTI_TROLL_CODES) {
@@ -4116,45 +4731,27 @@
           }
         }
 
-        for (const [code, themeKey] of Object.entries(THEME_CODE_MAP)) {
+        const matchedCodes = Object.keys(THEME_CODE_MAP).sort((a, b) => b.length - a.length);
+        for (const code of matchedCodes) {
           if (buf.endsWith(code)) {
+            const themeKey = THEME_CODE_MAP[code];
             state.keyBuffer = "";
-            if (code === "starplatinum" || code === "theworld") markSecretFound("jojo_stand");
-            if (code === "misato" || code === "beer") markSecretFound("misato");
-            if (code === "nerv") markSecretFound("nerv");
-            if (code === "week" || code === "specialweek") markSecretFound("week");
-            if (code === "silence" || code === "silencesuzuka") markSecretFound("silence");
-            if (code === "oguri" || code === "oguricap") markSecretFound("oguri");
-            if (code === "urara" || code === "haruurara") markSecretFound("urara");
-            if (code === "agnes" || code === "agnestachyon") markSecretFound("agnes");
-            if (code === "bang") markSecretFound("bang");
-            if (["mayuri", "mayri", "mayushi", "mayishi", "tuturu"].includes(code)) markSecretFound("mayuri");
-            if (code === "misaki") markSecretFound("misaki");
-            if (code === "school" || code === "onizuka") markSecretFound("gto");
-            if (code === "meteora") markSecretFound("meteora");
-            if (code === "hybridtheory") markSecretFound("hybridtheory");
-            if (code === "maka") markSecretFound("maka");
-            if (code === "hentai") markSecretFound("hentai");
-            if (code === "dxd") markSecretFound("dxd");
-            if (code === "torfin" || code === "torphin") markSecretFound("torfin");
-            if (code === "limpbizkit") markSecretFound("limpbizkit");
-            if (code === "gorillaz") markSecretFound("gorillaz");
-            if (code === "eminem") markSecretFound("eminem");
-            if (code === "rapeme") {
-              markSecretFound("rapeme");
-              applyTheme(themeKey, THEME_BG_OVERRIDES[code] || null);
-              showToast("Nirvana", "привет, Ростик");
-              return;
+            if (["soulresonance", "eclipsefirst", "goldship", "tors", "demondays", "kurtcobain", "chester", "dinastia", "dynastia", "capricorn", "pochita", "levi", "anteiku", "anteyku", "hollowpurple", "shinji", "eurobeat", "ibn5100", "scarymonsters", "deidara", "daidara", "sasaikudasai", "kessoku", "summertime", "zombieland", "adzumanga", "zom100", "akira", "idol", "ladno"].includes(code)) {
+              markSecretFound(code);
+            }
+            if (["bokunopiko", "tsfmonogatari", "itadakiseiki", "overflow", "kaedetosuzu", "redoofhealer", "onichichi", "timestopsatschool", "euphoria", "bibleblack", "177013"].includes(code)) {
+              markSecretFound("hentai");
+            }
+            if (["zoltraak", "zaltrak", "zoltrak", "zoltrac", "zaltrac"].includes(code)) {
+              markSecretFound("zoltraak");
+            }
+            if (["ppoe", "popoe", "pupoe", "pupe"].includes(code)) {
+              markSecretFound("ppoe");
             }
 
-            applyTheme(themeKey, THEME_BG_OVERRIDES[code] || null);
-            if (code === "torfin" || code === "torphin") {
-              openEggStage(
-                `<div style="font-size:22px;font-weight:800;color:#fef3c7;text-shadow:0 2px 16px rgba(0,0,0,0.95);">«Я, Торфинн, сын Торса, воин Исландии»</div>`,
-                2800,
-                true,
-                true
-              );
+            applyTheme(themeKey);
+            if (code === "tors") {
+              triggerVinlandNoEnemies();
             }
             return;
           }
