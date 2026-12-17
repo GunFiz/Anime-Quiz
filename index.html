@@ -3144,114 +3144,88 @@
       markSecretFound("trigun");
       openEggStage(`
         <div class="trigun-stage-wrap">
-  <div class="trigun-gun-mover" id="trigunGunMover">
-    <svg viewBox="0 0 520 260" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="vashShroudGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#cbd5e1" />
-          <stop offset="16%" stop-color="#94a3b8" />
-          <stop offset="48%" stop-color="#64748b" />
-          <stop offset="78%" stop-color="#475569" />
-          <stop offset="100%" stop-color="#1e293b" />
-        </linearGradient>
+          <div class="trigun-gun-mover" id="trigunGunMover">
+            <svg viewBox="0 0 480 230" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="aglSilver" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="22%" stop-color="#cbd5e1" />
+                  <stop offset="58%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                <linearGradient id="aglDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="55%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="aglGrip" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#451a03" />
+                  <stop offset="55%" stop-color="#292524" />
+                  <stop offset="100%" stop-color="#0c0a09" />
+                </linearGradient>
+              </defs>
 
-        <linearGradient id="vashFrameGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#b4c0ce" />
-          <stop offset="35%" stop-color="#7c8a9c" />
-          <stop offset="72%" stop-color="#4b5563" />
-          <stop offset="100%" stop-color="#1f2937" />
-        </linearGradient>
+              <!-- Рукоять Вэша -->
+              <path d="M52,212 C42,172 56,128 84,102 L126,102 L114,202 C108,216 80,222 52,212 Z"
+                    fill="url(#aglGrip)" stroke="#0f172a" stroke-width="2.5" />
+              <path d="M62,198 C56,168 68,136 90,114" stroke="#78350f" stroke-width="1.4" stroke-opacity="0.55" />
+              <circle cx="88" cy="188" r="5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2" />
 
-        <linearGradient id="vashCylinderGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e2e8f0" />
-          <stop offset="26%" stop-color="#94a3b8" />
-          <stop offset="66%" stop-color="#475569" />
-          <stop offset="100%" stop-color="#1e293b" />
-        </linearGradient>
+              <!-- Курок (низко у оси) -->
+              <path d="M110,96 C98,84 86,78 78,84 C88,92 94,100 98,108 L120,108 Z"
+                    fill="url(#aglDark)" stroke="#0f172a" stroke-width="2" />
 
-        <linearGradient id="vashGripGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#33373d" />
-          <stop offset="40%" stop-color="#1b1d21" />
-          <stop offset="100%" stop-color="#0a0b0d" />
-        </linearGradient>
+              <!-- Верхняя переломная часть рамки -->
+              <path d="M110,56 L246,56 L246,72 L132,72 L110,88 Z"
+                    fill="url(#aglSilver)" stroke="#0f172a" stroke-width="2.4" />
+              <rect x="116" y="48" width="18" height="8" rx="1" fill="url(#aglDark)" stroke="#0f172a" stroke-width="1.6" />
 
-        <linearGradient id="vashFluteRecess" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0f172a" />
-          <stop offset="50%" stop-color="#334155" />
-          <stop offset="100%" stop-color="#090d16" />
-        </linearGradient>
+              <!-- Массивный барабан (6 камор) -->
+              <rect x="142" y="70" width="76" height="64" rx="5" fill="url(#aglDark)" stroke="#0f172a" stroke-width="2.6" />
+              <rect x="150" y="76" width="60" height="11" rx="4" fill="#0f172a" opacity="0.72" />
+              <rect x="150" y="96" width="60" height="11" rx="4" fill="#0f172a" opacity="0.72" />
+              <rect x="150" y="116" width="60" height="11" rx="4" fill="#0f172a" opacity="0.72" />
+              <line x1="168" y1="70" x2="168" y2="134" stroke="#94a3b8" stroke-width="1" opacity="0.3" />
+              <line x1="194" y1="70" x2="194" y2="134" stroke="#94a3b8" stroke-width="1" opacity="0.3" />
 
-        <pattern id="vashGrime" width="24" height="24" patternUnits="userSpaceOnUse">
-          <circle cx="4" cy="6" r="0.8" fill="#ffffff" fill-opacity="0.14" />
-          <circle cx="15" cy="14" r="1.1" fill="#090d16" fill-opacity="0.22" />
-          <circle cx="20" cy="4" r="0.6" fill="#e2e8f0" fill-opacity="0.12" />
-          <line x1="2" y1="19" x2="11" y2="17" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.7" />
-        </pattern>
-      </defs>
+              <!-- Нижняя рабочая рамка -->
+              <path d="M108,118 L244,118 L244,144 L188,144 L178,158 L118,158 L108,136 Z"
+                    fill="url(#aglSilver)" stroke="#0f172a" stroke-width="2.5" />
 
-      <g id="vashGripGroup">
-        <path d="M362,154 C384,154 406,162 422,174 C432,182 436,194 432,208 L418,242 C414,250 404,254 394,250 C386,246 382,238 380,230 L368,236 C360,240 350,236 346,226 C342,216 346,204 342,194 C338,184 328,180 324,170 L342,154 Z"
-              fill="url(#vashGripGrad)" stroke="#090b0e" stroke-width="2.6" stroke-linejoin="round" />
-        <path d="M342,178 C350,178 354,184 352,190" stroke="#050608" stroke-width="2" />
-        <path d="M346,198 C354,198 358,204 356,210" stroke="#050608" stroke-width="2" />
-        <circle cx="396" cy="204" r="7.5" fill="#181a1f" stroke="#475569" stroke-width="1.2" />
-        <line x1="391" y1="202" x2="401" y2="206" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
-        <circle cx="394" cy="246" r="8" fill="#181a1f" stroke="#475569" stroke-width="1.6" />
-        <circle cx="394" cy="246" r="3.5" fill="#090b0e" />
-      </g>
+              <!-- Высокий кожух ствола (характерный для AGL Arms .45 Long Colt) -->
+              <path d="M218,56 L444,56 L450,64 L450,118 L442,126 L218,126 Z"
+                    fill="url(#aglSilver)" stroke="#0f172a" stroke-width="2.6" />
+              <!-- Верхний прицельный гребень с прорезями -->
+              <rect x="226" y="48" width="212" height="10" rx="2" fill="url(#aglDark)" stroke="#0f172a" stroke-width="2" />
+              <polygon points="424,48 436,48 434,36 426,36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+              <!-- Вентиляционные окна вдоль кожуха -->
+              <rect x="242" y="66" width="38" height="14" rx="2" fill="#0f172a" />
+              <rect x="292" y="66" width="38" height="14" rx="2" fill="#0f172a" />
+              <rect x="342" y="66" width="38" height="14" rx="2" fill="#0f172a" />
+              <rect x="392" y="66" width="38" height="14" rx="2" fill="#0f172a" />
 
-      <g id="vashFrameGroup">
-        <path d="M352,92 C360,82 372,78 380,82 C376,90 370,96 368,104 L354,104 Z"
-              fill="url(#vashFrameGrad)" stroke="#0f172a" stroke-width="2" />
-        <path d="M214,82 L358,82 L374,106 L374,158 L334,158 L326,174 L254,174 L234,142 L214,126 Z"
-              fill="url(#vashFrameGrad)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
-        <path d="M214,82 L358,82 L374,106 L374,158 L334,158 L326,174 L254,174 L234,142 L214,126 Z"
-              fill="url(#vashGrime)" />
-        <circle cx="242" cy="134" r="18" fill="url(#vashCylinderGrad)" stroke="#0f172a" stroke-width="2.2" />
-        <circle cx="242" cy="134" r="13" fill="none" stroke="#334155" stroke-width="1.2" />
-        <path d="M254,142 L254,158 C254,176 312,176 314,154 L314,142"
-              fill="#0f172a" fill-opacity="0.45" stroke="#94a3b8" stroke-width="3.2" stroke-linejoin="round" />
-        <path d="M286,142 C288,154 282,162 276,164"
-              stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round" />
-      </g>
+              <!-- Нижний рабочий ствол -->
+              <rect x="226" y="96" width="224" height="24" rx="3" fill="url(#aglDark)" stroke="#0f172a" stroke-width="2.2" />
+              <rect x="234" y="102" width="208" height="4" rx="2" fill="#cbd5e1" opacity="0.45" />
 
-      <g id="vashCylinderGroup">
-        <path d="M252,82 L336,82 C348,82 356,92 356,106 L356,122 C356,134 346,142 332,142 L252,142 Z"
-              fill="url(#vashCylinderGrad)" stroke="#0f172a" stroke-width="2.5" />
-        <path d="M252,82 L336,82 C348,82 356,92 356,106 L356,122 C356,134 346,142 332,142 L252,142 Z"
-              fill="url(#vashGrime)" />
-        <line x1="258" y1="96" x2="344" y2="96" stroke="#f8fafc" stroke-width="2.2" stroke-opacity="0.45" />
-        <path d="M342,112 L356,112 L356,120 L342,120 Z" fill="#0f172a" />
-        <ellipse cx="348" cy="116" rx="5" ry="7" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
-      </g>
+              <!-- Надпись-акцент на кожухе -->
+              <line x1="234" y1="88" x2="432" y2="88" stroke="#f8fafc" stroke-width="1.4" opacity="0.55" />
 
-      <g id="vashBarrelGroup">
-        <polygon points="34,12 222,88 222,134 176,134 156,116 24,62 24,24"
-                 fill="url(#vashShroudGrad)" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round" />
-        <polygon points="34,12 222,88 222,134 176,134 156,116 24,62 24,24"
-                 fill="url(#vashGrime)" />
-        <line x1="36" y1="15" x2="220" y2="90" stroke="#f8fafc" stroke-width="2" stroke-opacity="0.65" />
-        <polygon points="30,36 206,108 206,122 30,50"
-                 fill="url(#vashFluteRecess)" stroke="#0f172a" stroke-width="1.5" />
-        <line x1="32" y1="43" x2="204" y2="113" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.45" />
-        <line x1="32" y1="47" x2="204" y2="117" stroke="#090d16" stroke-width="1.4" />
-        <polygon points="24,24 35,28 35,66 24,62" fill="#334155" stroke="#0f172a" stroke-width="2" />
-        <line x1="27" y1="32" x2="33" y2="34" stroke="#cbd5e1" stroke-width="1.5" />
-        <line x1="27" y1="40" x2="33" y2="42" stroke="#cbd5e1" stroke-width="1.5" />
-        <line x1="27" y1="48" x2="33" y2="50" stroke="#cbd5e1" stroke-width="1.5" />
-        <line x1="27" y1="56" x2="33" y2="58" stroke="#cbd5e1" stroke-width="1.5" />
-        <circle cx="52" cy="27" r="1.8" fill="#1e293b" />
-        <circle cx="198" cy="87" r="1.8" fill="#1e293b" />
-      </g>
-    </svg>
+              <!-- Спусковая скоба и крючок -->
+              <path d="M128,158 C128,184 176,184 180,158" stroke="#e2e8f0" stroke-width="4.5" fill="none" />
+              <path d="M152,158 C150,170 144,172 142,175" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
 
-    <svg class="trigun-muzzle-flash" id="trigunMuzzleFlash" style="left:-46px;right:auto;top:14px;transform:scaleX(-1);" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="8,50 48,26 40,42 114,50 40,58 48,74" fill="#fef08a" />
-      <polygon points="10,50 42,34 36,45 92,50 36,55 42,66" fill="#f97316" opacity="0.85" />
-      <polygon points="12,50 32,42 64,50 32,58" fill="#ffffff" />
-    </svg>
-  </div>
-</div>
+              <!-- Дульный срез (ниже, чем у обычного револьвера) -->
+              <rect x="444" y="96" width="12" height="24" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+            </svg>
+
+            <svg class="trigun-muzzle-flash" id="trigunMuzzleFlash" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="8,50 48,26 40,42 114,50 40,58 48,74" fill="#fef08a" />
+              <polygon points="10,50 42,34 36,45 92,50 36,55 42,66" fill="#f97316" opacity="0.85" />
+              <polygon points="12,50 32,42 64,50 32,58" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
       `, 2700, true, true);
 
       const gun = document.getElementById("trigunGunMover");
@@ -3281,8 +3255,8 @@
         for (let s = 0; s < 3; s++) {
           const smoke = document.createElement("div");
           smoke.className = "trigun-smoke";
-          smoke.style.left = `${rect.left + 22 + randInt(-8, 12)}px`;
-          smoke.style.top = `${rect.top + 48 + randInt(-14, 14)}px`;
+          smoke.style.left = `${rect.right - 26 + randInt(-6, 10)}px`;
+          smoke.style.top = `${rect.top + 82 + randInt(-14, 14)}px`;
           smoke.style.animationDelay = `${(s * 0.05).toFixed(2)}s`;
           document.body.appendChild(smoke);
           setTimeout(() => smoke.remove(), 1200);
